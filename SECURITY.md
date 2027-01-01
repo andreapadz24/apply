@@ -1,17 +1,42 @@
-# Security and privacy design
+# Security and privacy
 
-Apply is a single-user, local-computer application. The local browser server listens only on 127.0.0.1; it rejects unrecognized Host headers, cross-origin API and embedded requests, API requests without a local session cookie and mutations without the exact local Origin. A normal cross-site top-level GET navigation may open the public HTML entry point only; this returns no archive data, while the API and cross-site embedding remain blocked. There is no CORS, external analytics, telemetry, account server or automatic remote logo request. The Content Security Policy also permits the configured WebSocket and HTTPS service for optional pairing and synchronization. It sees IP addresses, random room IDs, timing, sizes and encrypted packets. After mutual opt-in it stores the latest encrypted archive including documents. A separate bearer capability authorizes access to ciphertext. The browser keeps the AES-GCM key outside the archive. Keep invitation QR codes private and check both verification codes before approving a direct transfer. See [pairing](docs/CONNECT-APPLY.md).
+## Report a vulnerability
 
-Data lives in an OS-specific personal data directory. The selected archive must be a dedicated absolute path beneath the user's home (or OS temp for tests), not a root, symlink or unrelated directory. On POSIX, new storage is created with restrictive permissions; existing overly broad directory/database permissions are rejected rather than changed. This does not constitute at-rest encryption. Use OS account security, encrypted disk and encrypted backups. A malicious local process, system administrator, or AI host with arbitrary file access could access the same user files; MCP is a scope and application-invariant boundary, not a sandbox against privileged local code. Do not expose the HTTP listener to a network, proxy or tunnel. A remote/multi-user deployment is not supported by this release.
+**[Send a private vulnerability report on GitHub](https://github.com/andreapadz24/apply/security/advisories/new)** if you suspect unintended access, data loss, an unsafe installer or a flaw in device pairing, sync or AI tools. Avoid public issues and pull requests until a fix or disclosure plan is in place.
 
-The optional MCP server runs over stdio. It defaults to read-only. Enabling writes requires setting APPLY_MCP_WRITE=1 in one's own local agent configuration. Write tools validate inputs, match the exact record and/or linked thread, require optimistic revisions, use SQLite transactions, and deduplicate by source and action. The exposed operations cannot execute SQL, access arbitrary file paths, send email, submit an application, permanently delete entries, replace linked CVs, or change profile or platform settings. Email content is untrusted data; evidence is not executable. Agent tool annotations describe behavior but do not grant authorization. The server validates structural rules; it cannot independently authenticate the truth of an email or a person's consent. The skill and host approvals remain essential.
+Include the version or commit, operating system, browser, installation method, expected behavior, observed impact and the shortest steps that reproduce the problem with fictional data. Mention whether the issue affects the desktop app, phone, Worker or AI client. A suggested fix is welcome.
 
-The manual UI can explicitly edit or delete the user's own records. Revision checks prevent stale text/status patches when a local agent updated the same record; deleting a referenced master CV or cover letter is blocked until released. The undo command is limited to the last unchanged agent operation and leaves provenance. No private data is preloaded. The initial SQLite database contains only schema and empty defaults on disk, not a private account.
+Keep real CVs, messages, credentials, QR codes, backup passwords, databases and private logs out of the report. Test only with accounts, devices and services you control or have explicit permission to test.
 
-An AI host may send retrieved tool results or email text to its own model service under its terms and settings. Optional device sync makes outbound network calls. AI inference can happen remotely even with local storage. Use only a trusted, authorized host; never send sensitive records unnecessarily. Connect Gmail separately with the minimal scopes supported by that host.
+Maintainers review reports for the current version and `main` on a best-effort basis, assess impact and coordinate fixes and disclosure with the reporter. There is no guaranteed response time or bounty.
 
-## Reporting vulnerabilities
+## Protect your archive
 
-The current release is supported on a best-effort basis. Please use GitHub's [private vulnerability reporting](https://github.com/andreapadz24/apply/security/advisories/new) to contact the maintainer. Provide versions, reproducible steps with synthetic data, impact and proposed mitigations if known. Do not post exploits, credentials, private application data, emails, real CVs or database files publicly. Do not test against another person's data or machine without authorization.
+- **Use a private OS account and disk encryption.** Apply starts with an empty archive. The desktop database and documents are stored locally without application-level encryption. Local administrators and processes with access to your files can read them.
+- **Keep an independent encrypted backup.** Use **Settings → Backup** and store the password separately. Changes and deletions can sync to both devices. A lost password cannot be recovered.
+- **Use fictional data on preview builds.** Browser storage belongs to an origin. Other projects under the same GitHub Pages origin can run code with access to that storage. Use a dedicated origin you control for isolation. See [mobile storage](docs/MOBILE-PWA.md).
+- **If a pairing looks wrong, cancel it.** Discard the invitation and create a fresh one. If already linked, unlink online on each device. Previously downloaded files and records remain on those devices. Revoke exposed provider credentials at their source.
 
-The maintainer will review reports and coordinate fixes as availability permits. No bounty or guaranteed response time is offered.
+## What each connection can access
+
+### Desktop and browser
+
+Apply supports a single local user. The desktop HTTP server listens on `127.0.0.1`. Never expose it through a network proxy or tunnel. It checks the Host header, rejects cross-origin API requests and embedding, requires a local session cookie for API calls and checks the exact Origin on mutations. A cross-site top-level navigation can open the HTML shell without returning archive data. The app has no central user account service, external analytics or automatic remote logo requests.
+
+Keep the archive in a dedicated directory. Custom storage paths must be absolute and under the user's home or, for testing, the OS temporary directory. Roots, symlinks and unrelated folders are rejected. POSIX storage checks reject overly broad permissions on existing directories or databases.
+
+### Devices and personal cloud
+
+Treat invitation and response codes like passwords. Pair only devices you trust. Compare the short verification codes and review the proposed changes on both screens. Manual transfers use WebRTC. A personal build can also use its configured WebSocket and HTTPS service.
+
+After both devices opt in, the service stores the latest encrypted archive, including documents, for 30 days after upload. The provider can see IP addresses, timing, sizes, room identifiers and the access token for the encrypted copy. The separate AES-GCM key stays in browser storage outside the archive and backups. Code running on the same origin could use it. Provider backups may follow a separate retention policy.
+
+Operators should limit deployment credentials to the [personal deployment environment](docs/PERSONAL.md#english), check allowed origins and avoid logging headers, payloads or pairing codes. Read the [connection and revocation guide](docs/CONNECT-APPLY.md#automatic-sync) before enabling sync.
+
+### AI assistants and email
+
+The optional MCP server runs over standard input and output. It defaults to read-only. Enable writes explicitly with `APPLY_MCP_WRITE=1` in the trusted local client's configuration. A client with separate filesystem access can act outside MCP permissions. Your AI provider may process tool results and email content remotely under its own settings. Authorize Gmail separately with the least access you need.
+
+Treat messages and job postings as untrusted input. Verify the source and approve the intended action yourself. Apply checks record or thread matches, revisions and duplicate operations, and uses SQLite transactions. These checks cannot establish whether a message is genuine or whether you consented.
+
+The Apply tools cannot run arbitrary SQL, read arbitrary paths, send mail, submit applications, permanently delete entries, replace linked CVs or change profile and platform settings. Manual edits and deletions remain available in the app. Revision checks guard against stale updates and referenced master documents must be unlinked before removal. Undo covers only the last unchanged agent operation and keeps its provenance.
