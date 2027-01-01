@@ -14,7 +14,7 @@ if(process.env.APPLY_TEST_RELAY)throw Error('Build from a GitHub project without
 const config=distribution(process.env);
 const app=await readFile(join(root,'dist/client/app.js'),'utf8');
 const server=await readFile(join(root,'dist/server.mjs'),'utf8');
-if(!config.endpoint&&[server,app].some(s=>s.includes('.workers.dev')))throw Error('Unexpected cloud in manual package');
+if(!config.endpoint&&[server,app].some(s=>/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev/i.test(s)))throw Error('Unexpected cloud in manual package');
 if(!app.includes(config.mobile)||(config.endpoint&&(!app.includes(config.endpoint)||!server.includes(config.endpoint)))||app.includes('ws://127.0.0.1:49782'))
  throw Error('Rebuild with the correct personal configuration');
 const tmp=await mkdtemp(join(tmpdir(),'apply-package-'));
@@ -25,7 +25,7 @@ const payload=join(tmp,mac?'image/Apply.app/Contents/MacOS':win?'files':'deb/opt
 await mkdir(payload,{recursive:true});
 const run=(exe,args,cwd=tmp)=>execFileSync(exe,args,{cwd,stdio:'inherit'});
 // Fixed inputs only. Never copy the project root, working directory or a data folder.
-const files=['LICENSE','THIRD_PARTY.md','dist/THIRD_PARTY_NOTICES.txt','dist/server.mjs','dist/mcp.mjs','dist/client','dist/drizzle','dist/geo'];
+const files=['LICENSE','THIRD_PARTY.md','dist/THIRD_PARTY_NOTICES.txt','dist/server.mjs','dist/mcp.mjs','dist/cloud-kit.bin','dist/client','dist/drizzle','dist/geo'];
 for(const name of await readdir(join(root,'dist')))if(name.endsWith('.LEGAL.txt'))files.push('dist/'+name);
 for(const file of files)await cp(join(root,file),join(payload,file),{recursive:true,filter:async src=>{
  const info=await lstat(src);

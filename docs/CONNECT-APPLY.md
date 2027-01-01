@@ -4,9 +4,9 @@ Apply works manually with no account, central database or AI subscription. All r
 
 ## Connect a phone and computer
 
-**Downloaded the standard installer?** Use [manual pairing with two QR codes](#manual-pairing-with-two-qr-codes) for every transfer. Automatic sync requires [a personal build with your own Worker](PERSONAL.md#english) on both devices.
+Open **Settings → Connections**. Starting with 0.7.0-beta.3, the standard desktop app can [set up automatic sync on your own Cloudflare account](PERSONAL.md#english). To stay offline, choose [manual pairing with two QR codes](#manual-pairing-with-two-qr-codes) for each transfer.
 
-### Pair a personal build
+### Pair with your personal cloud
 
 Use the same Wi-Fi with Internet access and open Apply in the browser or installation you plan to use every day.
 
@@ -43,7 +43,7 @@ Start on the same Wi-Fi. On different networks the optional STUN setting can att
 
 ### Operator notes
 
-Deploy both modules in `server/pair-service.mjs` and `server/cloud-store.mjs` with a SQLite-backed PairRoom binding named ROOMS. [Personal builds](PERSONAL.md#english) bind both clients to the fork and its own Worker at build time. Plain builds default to manual transfer. The Worker accepts WSS /v1 for direct signaling and HTTPS /v2 for encrypted storage. Four bounded shards share the Workers Free quotas. Quota exhaustion can interrupt delivery. Do not log request headers, payloads or QR codes. Review allowed origins before deploying. An empty endpoint builds manual mode only. For isolated tests set `APPLY_TEST_RELAY=1` for both builds with the Worker simulator on loopback port 49782. Never publish test builds.
+Deploy both modules in `server/pair-service.mjs` and `server/cloud-store.mjs` with a SQLite-backed PairRoom binding named ROOMS. [Personal builds](PERSONAL.md#english) bind both clients to the fork and its own Worker at build time. Plain builds default to manual transfer. The Worker accepts WSS /v1 for direct signaling and HTTPS /v2 for encrypted storage. Four bounded shards share the Workers Free quotas. Quota exhaustion can interrupt delivery. Do not log request headers, payloads or QR codes. Review allowed origins before deploying. A desktop build without a preset endpoint starts in manual mode and offers guided setup. The wizard deploys the phone app as Worker assets and sets the exact allowed origin to that Worker. For isolated tests set `APPLY_TEST_RELAY=1` for both builds with the Worker simulator on loopback port 49782. Never publish test builds.
 
 ## Connect an AI assistant
 

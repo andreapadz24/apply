@@ -4,7 +4,28 @@
 
 **Se vuoi solo installare Apply sul telefono, fermati qui.** Il [pacchetto standard](../README.it.md#come-iniziare) include la procedura per [installare l’app e trasferire i dati a mano](../README.it.md#collega-il-telefono). Basta lo stesso Wi-Fi e uno scambio di due QR per ogni trasferimento. Puoi usare Apply senza Cloudflare, senza account GitHub e senza AI.
 
-**Segui questa guida se vuoi che le modifiche arrivino da sole**, anche quando l’altro dispositivo è spento. Configuri il servizio una volta. GitHub prepara un programma per il computer, una pagina per l’iPhone e un servizio di sincronizzazione sul tuo account Cloudflare. I due programmi ricevono l’indirizzo del servizio durante la creazione. Per questo ti servono il programma e la pagina generati dalla stessa copia.
+## Procedura guidata dalla 0.7.0-beta.3
+
+Ti servono Apply sul computer, un account Cloudflare con **Workers Free**, Safari sull’iPhone e il Wi-Fi per il primo collegamento. Dopo aver scaricato il programma, puoi fare tutto da Apply e Cloudflare. Se hai ancora la beta.2, usa la procedura avanzata qui sotto o passa a una versione che include la procedura guidata.
+
+1. **Prima salva una copia.** Se usi già Apply, esporta un backup da **Impostazioni → Backup** su ciascun dispositivo. La nuova icona del telefono usa un archivio separato. Conserva la vecchia finché non hai verificato i dati.
+2. **Sul computer** vai su **Impostazioni → Connessioni → Configura la sincronizzazione automatica**. Se è la prima volta, crea un account gratuito, verifica l’email e torna alla procedura.
+3. **Premi Crea il token su Cloudflare.** Scegli il tuo account e controlla che il [modulo precompilato](https://developers.cloudflare.com/fundamentals/api/how-to/account-owned-token-template/) richieda soltanto **Workers Scripts → Edit**. Questo permesso consente di modificare tutti i Worker di quell’account. Conferma con **Create Token**, copia il codice e incollalo solo nella finestra locale di Apply. Evita la chiave API globale. Non inviarlo in chat.
+4. **Premi Verifica account.** Se richiesto, cerca **Copy account ID** nella dashboard e incolla l’ID. Controlla che il piano sia **Workers Free** e premi **Configura il mio cloud**. Se Cloudflare chiede un indirizzo, scegli il prefisso gratuito in **Workers & Pages**, torna in Apply e riprova. Non serve comprare un dominio. Apply non modifica il piano. I progetti dello stesso account condividono le [quote gratuite](https://developers.cloudflare.com/durable-objects/platform/pricing/).
+5. **Quando vedi Cloud pronto**, apri il collegamento per revocare il token chiamato **Apply** in Cloudflare. Revocalo anche se abbandoni la configurazione. Il programma conserva l’indirizzo pubblico e l’identificativo della versione. Non salva il token. Il servizio rimane attivo dopo la revoca.
+6. **Premi Mostra il QR di installazione.** Inquadralo con Fotocamera. Apri in Safari e scegli **Condividi → Aggiungi alla schermata Home → Aggiungi**. Apri la nuova icona, poi **Altro → Connessioni**. Se hai dati solo sul vecchio telefono, importa il backup nella nuova app prima del collegamento.
+7. **Collega i dispositivi.** Sul PC premi **Ho installato Apply. Collega il telefono**. Dentro Apply sull’iPhone premi **Scansiona il QR**. Controlla i codici brevi, conferma su entrambi, leggi le anteprime e premi **Sincronizza e ricorda**. Per la prova usa dati fittizi. Attendi **Copia cloud aggiornata** prima di chiudere.
+
+<p align="center">
+  <img src="screenshots/cloud-access-it.png" width="46%" alt="Primo passaggio con il pulsante per creare il token su Cloudflare">
+  <img src="screenshots/cloud-confirm-it.png" width="46%" alt="Secondo passaggio con account dimostrativo e conferma del piano Workers Free">
+</p>
+
+Se la pagina tarda ad attivarsi, premi **Verifica di nuovo**. Apply riprende la verifica dello stesso servizio. La pagina pubblica contiene il programma. Dopo il collegamento la copia cifrata resta disponibile per 30 giorni dall’ultimo invio. L’aggiornamento del computer da solo non ripubblica l’app mobile. Conserva backup indipendenti.
+
+## Alternativa avanzata con GitHub
+
+Per i pacchetti personalizzati e la beta.2 puoi usare il metodo seguente. GitHub prepara un programma per il computer, una pagina per l’iPhone e un servizio di sincronizzazione sul tuo account Cloudflare. I due programmi ricevono l’indirizzo del servizio durante la creazione. Per questo ti servono il programma e la pagina generati dalla stessa copia.
 
 > **Beta per dati fittizi.** Il codice e la pagina di installazione sono pubblici. Gli archivi locali restano sui dispositivi. La copia cloud è cifrata. Gli altri progetti GitHub Pages dello stesso proprietario possono condividere l’origine nel browser. [Dettagli sulla sicurezza](../SECURITY.md)
 
@@ -94,7 +115,23 @@ Per aggiornare il programma, controlla le modifiche, usa **Sync fork**, riesegui
 
 **Just want Apply on your iPhone?** Use the [standard download](../README.md#get-started) and [manual transfer](../README.md#connect-your-phone). Connect both devices to the same Wi-Fi and exchange two QR codes per transfer. No GitHub login, Cloudflare account or AI required.
 
-**For automatic sync**, complete the setup below once. GitHub builds your desktop installer and phone app with the address of your own Cloudflare sync service. You need both builds from the same fork. After an upload, the other device can stay off until you open Apply online.
+### Guided setup starting with 0.7.0-beta.3
+
+Use the desktop app, Cloudflare **Workers Free**, Safari on iPhone and the same Wi-Fi for initial pairing. After downloading Apply, you only need Apply and Cloudflare. For beta.2, use the advanced instructions below or upgrade to a build with guided setup.
+
+1. Back up each device in **Settings → Backup**. The new phone icon uses separate storage. Keep the original until you verify the new copy.
+2. On your computer, open **Settings → Connections → Set up automatic sync**. If necessary, create a free account, verify your email and return to Apply.
+3. Select **Create token on Cloudflare**, choose your account and check the [prefilled form](https://developers.cloudflare.com/fundamentals/api/how-to/account-owned-token-template/). It only needs **Workers Scripts → Edit**. This can change every Worker in the selected account. Click **Create Token** and paste the token only into the local Apply window. Never use your global API key or send the token in chat.
+4. Click **Check account**. If prompted, search the dashboard for **Copy account ID** and paste the ID. Verify **Workers Free** and select **Set up my cloud**. If needed, choose a free workers.dev address in **Workers & Pages** and retry. Apply never changes your plan. Projects share the account’s [free quotas](https://developers.cloudflare.com/durable-objects/platform/pricing/).
+5. When the cloud is ready, follow the link to revoke the **Apply** token in Cloudflare. Revoke it if you cancel too. Apply saves the public address and build ID. The token is discarded and sync works after revocation.
+6. Select **Show installation QR code**. Scan with Camera, then open Safari and choose **Share → Add to Home Screen → Add**. Launch the new icon and open **Other → Connections**. Restore your backup first if the old phone app has unique records.
+7. On the computer select **Apply is installed. Connect phone**. Inside Apply on iPhone choose **Scan QR code**. Compare the short codes, confirm on both devices, review the previews and select **Sync and remember**. Test with fictional records and wait for **Cloud copy up to date** before closing.
+
+If activation takes time, click **Check again** to verify the same service. The installation page contains public app files. After pairing, encrypted copies expire 30 days after the last upload. Updating the computer alone does not redeploy the phone app. Keep independent backups.
+
+### Advanced GitHub alternative
+
+For custom builds and beta.2, use the following steps. GitHub builds your desktop installer and phone app with the address of your own Cloudflare sync service. You need both builds from the same fork. After an upload, the other device can stay off until you open Apply online.
 
 ### Before you start
 

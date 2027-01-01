@@ -1,3 +1,4 @@
+import {CloudSetup} from './cloud-setup';
 import {mobileEdition} from '../../lib/apply/mobile-runtime';
 import {PhoneSetup} from './phone-setup';
 import {makeInvite,pairOnce,parseInvite} from '../../lib/apply/quick-pair';
@@ -148,10 +149,12 @@ export function DeviceSyncSettings({auto,registerLeave,notify}:{auto:AutoStatus|
  <div className="connection-device-grid"><button type="button" className="connection-device-choice" aria-label={tr('Mostra QR')} onClick={create} disabled={busy}><span className="connection-device-icon"><QrCode size={25}/></span><strong>{tr('Mostra QR')}</strong><span>{tr('Genera un invito su questo dispositivo.')}</span><ChevronRight size={17} className="connection-device-chevron"/></button><button type="button" className="connection-device-choice" aria-label={tr('Scansiona QR')} onClick={startScan} disabled={busy}><span className="connection-device-icon"><ScanLine size={25}/></span><strong>{tr('Scansiona QR')}</strong><span>{tr('Apri la fotocamera e inquadra l’altro dispositivo.')}</span><ChevronRight size={17} className="connection-device-chevron"/></button></div>
  <p className="connection-caption connection-wifi-hint">{tr('Consigliato: entrambi sulla stessa rete Wi-Fi. Puoi iniziare da qualsiasi dispositivo.')}</p>
  <details className="connection-technical connection-network-settings" open={advanced} onToggle={e=>setAdvanced(e.currentTarget.open)}><summary>{tr('Impostazioni di rete facoltative')}</summary><p>{tr('Per iniziare, usa preferibilmente la stessa rete Wi-Fi. Non verrà inviato nulla finché non confermi entrambi i dispositivi.')}</p><label className="device-check connection-network-toggle"><input type="checkbox" checked={remote} onChange={e=>setRemote(e.target.checked)}/><span>{tr('Prova il collegamento da reti diverse (STUN Google).')}</span></label><p>{tr('Su alcune reti mobili serve un relay TURN. Non è incluso un servizio relay.')}</p><p>{tr('La sincronizzazione trasferisce anche i documenti: su rete mobile usa dati, solo quando la avvii.')}</p><div className="connection-network-fields"><label className="connection-field"><span>{tr('Indirizzo relay')}</span><input placeholder="turns:relay.example:5349" value={turn} onChange={e=>setTurn(e.target.value)}/></label><label className="connection-field"><span>{tr('Nome utente relay')}</span><input value={turnUser} onChange={e=>setTurnUser(e.target.value)}/></label><label className="connection-field"><span>{tr('Password relay')}</span><input type="password" autoComplete="off" value={turnPass} onChange={e=>setTurnPass(e.target.value)}/></label></div></details></>;
+ const [configure,setConfigure]=useState(false);
  const allowCancel=status?.phase!=='syncing';
  return <section className="surface settings-panel connection-panel"><div className="settings-title-row"><span className="profile-section-icon"><Link2 size={24}/></span><div><h2>{tr('Sincronizza dispositivi')}</h2></div></div>
+ {!mobileEdition&&!mode&&!auto&&!pairingEnabled&&configure?<CloudSetup close={()=>setConfigure(false)}/>:<>
  {!mode&&auto&&<LinkedDevice status={auto}/>}
- {!mobileEdition&&!mode&&!auto&&<PhoneSetup automatic={pairingEnabled} begin={()=>pairingEnabled?quickPair():create()}/>}
+ {!mobileEdition&&!mode&&!auto&&<PhoneSetup configure={()=>setConfigure(true)} automatic={pairingEnabled} begin={()=>pairingEnabled?quickPair():create()}/>}
  {!mode&&!auto&&(pairingEnabled?<><div className="connection-explanation"><span className="connection-mini-icon"><LockKeyhole size={17}/></span><p>{tr('Per iniziare, apri Apply su computer e telefono. Collegali alla stessa rete Wi-Fi con Internet.')}</p></div>
  <div className="connection-device-grid">
   <button type="button" className="connection-device-choice" aria-label={tr('Mostra il QR')} onClick={()=>quickPair()} disabled={busy}><span className="connection-device-icon"><QrCode size={25}/></span><strong>{tr('Mostra il QR')}</strong><span>{tr('Sul computer')}</span><ChevronRight size={17} className="connection-device-chevron"/></button>
@@ -159,6 +162,7 @@ export function DeviceSyncSettings({auto,registerLeave,notify}:{auto:AutoStatus|
  </div>
  <p className="connection-caption">{tr('Il primo scambio avviene direttamente. Dopo la conferma, Cloudflare conserva una copia cifrata e vede gli indirizzi IP.')}</p>
  <details className="connection-technical"><summary>{tr('Collegamento manuale con due QR')}</summary>{manual}</details></>:manual)}
+ </>}
  {mode&&<div className="connection-detail connection-pairing-workflow">
  <ConnectionProgress labels={pairLabels} step={step} complete={status?.phase==='done'}/>
  {mode==='join'&&!out&&!ended&&!busy&&(!status||!quick&&status.phase==='waiting')&&supported()&&<><div className="connection-step"><span className="connection-mini-icon"><ScanLine size={18}/></span><div><strong>{tr('Inquadra il QR dell’altro dispositivo')}</strong><p>{tr('Il codice verrà letto automaticamente.')}</p></div></div>{scanOptions(quick?quickPair:join)}</>}

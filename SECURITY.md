@@ -31,7 +31,9 @@ Treat invitation and response codes like passwords. Pair only devices you trust.
 
 After both devices opt in, the service stores the latest encrypted archive, including documents, for 30 days after upload. The provider can see IP addresses, timing, sizes, room identifiers and the access token for the encrypted copy. The separate AES-GCM key stays in browser storage outside the archive and backups. Code running on the same origin could use it. Provider backups may follow a separate retention policy.
 
-Operators should limit deployment credentials to the [personal deployment environment](docs/PERSONAL.md#english), check allowed origins and avoid logging headers, payloads or pairing codes. Read the [connection and revocation guide](docs/CONNECT-APPLY.md#automatic-sync) before enabling sync.
+The [desktop wizard](docs/PERSONAL.md#english) uses a Cloudflare token with Workers Scripts edit access across the selected account. Paste it only into the local app. The loopback server requires its session cookie and matching origin. It sends the token directly to the Cloudflare API and stores only the public origin and build ID. Revoke the token after setup or cancellation. The installation QR contains a public URL. Cloudflare serves the code running on your phone, so protect access to that account.
+
+Operators using the advanced GitHub workflow should limit credentials to its deployment environment, check allowed origins and avoid logging headers, payloads or pairing codes. Read the [connection and revocation guide](docs/CONNECT-APPLY.md#automatic-sync) before enabling sync.
 
 ### AI assistants and email
 

@@ -27,6 +27,16 @@ Integrated Windows Chromium tests covered 140 route/locale/viewport combinations
 
 Nine automated suites, including 138 real HTTP/MCP calls, verified strict salary basis/currency/range validation, delayed and unknown application dates, exact record matching, rejected contradictory sources, idempotency, revisions and unchanged original document bytes. Unverified or non-base compensation stays in notes. Manual UI/API behavior and local-only storage are unchanged.
 
+## Guided setup (0.7.0-beta.3)
+
+Use isolated profiles, synthetic data and mocked Cloudflare API calls. The automated setup tests check token handling, permission failures, consent, asset integrity, upload batches, retries, allowed origins and local request protections.
+
+1. Open Settings → Connections in the standard desktop build. Cancel once and verify manual transfer is still available.
+2. Use the fixture token, check the selected account and verify that publishing requires the Workers Free confirmation. Inspect the installation QR for the public URL only.
+3. Run the uploaded modules and static files in a local Workers simulator with SQLite Durable Objects. Install the PWA in an isolated phone profile. Pair with the phone camera only.
+4. Close the desktop, add a fictional record on mobile and wait for the cloud copy to finish. Close mobile, restart the same desktop profile and check that the new record arrives without another scan.
+5. For a live smoke test, use a separately authorized Workers Free account. Check the template, account discovery, first workers.dev setup, token revocation and Safari Home Screen install on an actual iPhone.
+
 ## Remembered device checks (0.7.0-beta.2)
 
 Use an isolated desktop data directory and two fresh persistent browser profiles. Use synthetic data exclusively. For local integration run the worker in a simulator bound to 127.0.0.1 port 49782 with a SQLite-backed PairRoom binding named ROOMS. Set APPLY_TEST_RELAY=1 for the desktop and mobile builds in that test shell only. Serve the static package on a loopback port and keep the desktop server on its own loopback port.

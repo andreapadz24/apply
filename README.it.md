@@ -9,13 +9,13 @@
 </p>
 
 <p align="center">
-  <strong>Scarica Apply</strong> · <a href="https://github.com/andreapadz24/apply/releases/tag/v0.7.0-beta.2">0.7.0-beta.2</a><br>
+  <strong>Scarica Apply</strong> · <a href="https://github.com/andreapadz24/apply/releases/tag/v0.7.0-beta.3">0.7.0-beta.3</a><br>
   <sub>Beta senza firma digitale · Usa solo dati fittizi</sub>
 </p>
 <p align="center">
-  <a href="https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.2/Apply-0.7.0-beta.2-win32-x64-Setup.exe"><img src="docs/download/windows.svg" width="202" alt="Scarica Apply per Windows x64"></a>
-  <a href="https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.2/Apply-0.7.0-beta.2-darwin-arm64.dmg"><img src="docs/download/mac.svg" width="202" alt="Scarica Apply per macOS · Apple silicon"></a>
-  <a href="https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.2/Apply-0.7.0-beta.2-linux-x64.deb"><img src="docs/download/linux.svg" width="202" alt="Scarica Apply per Linux · Debian / Ubuntu x64"></a>
+  <a href="https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.3/Apply-0.7.0-beta.3-win32-x64-Setup.exe"><img src="docs/download/windows.svg" width="202" alt="Scarica Apply per Windows x64"></a>
+  <a href="https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.3/Apply-0.7.0-beta.3-darwin-arm64.dmg"><img src="docs/download/mac.svg" width="202" alt="Scarica Apply per macOS · Apple silicon"></a>
+  <a href="https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.3/Apply-0.7.0-beta.3-linux-x64.deb"><img src="docs/download/linux.svg" width="202" alt="Scarica Apply per Linux · Debian / Ubuntu x64"></a>
 </p>
 <p align="center">
   <sub>Download standard · Scambio manuale con il telefono · <a href="docs/PERSONAL.md">Attiva la sincronizzazione automatica</a></sub>
@@ -79,9 +79,9 @@ Usa il pacchetto standard e Safari sull’iPhone. Per aggiornare le due copie, a
 
 **Computer e iPhone con sincronizzazione automatica**
 
-Ti servono un account GitHub, un account Cloudflare con Workers Free e le [versioni personali per entrambi i dispositivi](docs/PERSONAL.md). Li colleghi una sola volta. Dopo l’invio al cloud, l’altro dispositivo può restare spento fino alla prossima apertura di Apply con Internet.
+Con la **0.7.0-beta.3** puoi [configurare Cloudflare da Apply](docs/PERSONAL.md) con un account Workers Free. Colleghi i dispositivi una sola volta. Dopo ogni invio, l’altro dispositivo può restare spento fino alla prossima apertura online. La beta.2 richiede ancora la procedura avanzata.
 
-Hai già installato la versione standard? Fai un backup su ogni dispositivo prima di passare alle app del tuo fork. L’AI e la posta sono facoltative in tutti e tre i casi.
+Hai già usato Apply? Fai un backup su ogni dispositivo prima di installare la nuova icona sul telefono. L’AI e la posta sono facoltative in tutti e tre i casi.
 
 ## Dentro Apply
 
@@ -163,9 +163,9 @@ In **Modifica dati → Panoramica → Aggiungi sezione** puoi preparare una list
 
 ### Installa Apply su iPhone
 
-Se vuoi la sincronizzazione automatica, [prepara prima la tua versione personale](docs/PERSONAL.md). Il QR del computer apre la pagina giusta per la versione che hai installato.
+Se vuoi la sincronizzazione automatica, [configura prima il cloud dal computer](docs/PERSONAL.md). Il QR del computer apre la pagina giusta per la versione che hai installato.
 
-1. **Sul computer** apri **Impostazioni → Connessioni → Installa Apply sul telefono**. Leggi la scritta sotto il pulsante. **Scambio manuale · Senza cloud** indica il pacchetto standard. **Cloud personale · Sincronizzazione automatica** indica la versione configurata per il tuo cloud.
+1. **Sul computer** apri **Impostazioni → Connessioni → Installa Apply sul telefono**. Leggi la scritta sotto il pulsante. **Scambio manuale · Senza cloud** indica che il cloud è disattivato. **Cloud personale · Sincronizzazione automatica** indica la versione configurata per il tuo cloud.
 2. **Sull’iPhone** inquadra il QR con l’app Fotocamera. Se il link si apre in Chrome, copia l’indirizzo e aprilo in Safari. Scegli **Condividi → Aggiungi alla schermata Home → Apri come app web → Aggiungi**. [Guida Apple](https://support.apple.com/it-it/guide/iphone/iphea86e5236/ios)
 3. **Apri Apply dalla nuova icona** e vai su **Altro → Connessioni**. Safari e l’icona possono conservare archivi separati. Su Android usa **Chrome → Installa app** e poi apri l’icona.
 
@@ -184,8 +184,8 @@ Ripeti lo scambio quando vuoi aggiornare le due copie. L’icona rimane installa
 
 ### Sincronizzazione automatica
 
-1. **Una volta sola** crea una copia della repo su GitHub chiamata `apply` e configura Cloudflare Workers Free. Esegui **Apply personal** nel tuo fork con il prefisso `workers.dev` e la pubblicazione attiva. [Tutti i passaggi, compresi i permessi](docs/PERSONAL.md)
-2. **Usa la stessa copia su entrambi.** Installa il programma prodotto dal tuo fork e usa il suo QR per aggiungere Apply alla Home. Se hai già dati, fai prima un backup da ogni dispositivo.
+1. **Sul computer, dalla beta.3**, apri **Impostazioni → Connessioni → Configura la sincronizzazione automatica**. Accedi a Cloudflare, crea il token proposto e incollalo in Apply. Verifica l’account e il piano Workers Free, poi premi **Configura il mio cloud**. [Guida e permessi](docs/PERSONAL.md)
+2. **Installa la tua copia sul telefono.** Revoca il token da Cloudflare. Se hai già dati, fai un backup su ogni dispositivo. Premi **Mostra il QR di installazione** e aggiungi la nuova app alla Home da Safari. L’icona precedente conserva un archivio separato.
 3. **Collega i dispositivi** sullo stesso Wi-Fi con Internet. Sul computer premi **Ho installato Apply. Collega il telefono** o **Mostra il QR**. Nell’app sull’iPhone premi **Scansiona il QR**. Inquadra il nuovo codice entro tre minuti. Basta la fotocamera dell’iPhone.
 4. Se i codici brevi coincidono, premi **Conferma collegamento**, controlla l’anteprima e scegli **Sincronizza e ricorda** su entrambi.
 
@@ -247,11 +247,11 @@ Scegli il pulsante in alto oppure usa i link qui sotto. Il programma include gi�
 
 | Computer | Scarica | Come installare |
 | --- | --- | --- |
-| Windows x64 | [Setup.exe](https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.2/Apply-0.7.0-beta.2-win32-x64-Setup.exe) | Apri il file, conferma l’installazione e avvia Apply dal menu Start. |
-| Mac · Apple silicon | [DMG](https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.2/Apply-0.7.0-beta.2-darwin-arm64.dmg) | Apri il file e trascina Apply nella cartella Applicazioni. |
-| Ubuntu / Debian x64 | [DEB](https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.2/Apply-0.7.0-beta.2-linux-x64.deb) | Apri il file con il gestore dei pacchetti e scegli Installa. |
+| Windows x64 | [Setup.exe](https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.3/Apply-0.7.0-beta.3-win32-x64-Setup.exe) | Apri il file, conferma l’installazione e avvia Apply dal menu Start. |
+| Mac · Apple silicon | [DMG](https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.3/Apply-0.7.0-beta.3-darwin-arm64.dmg) | Apri il file e trascina Apply nella cartella Applicazioni. |
+| Ubuntu / Debian x64 | [DEB](https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.3/Apply-0.7.0-beta.3-linux-x64.deb) | Apri il file con il gestore dei pacchetti e scegli Installa. |
 
-Gli installer beta non sono firmati. Rispetta gli avvisi di sicurezza. [Note della versione, codici di verifica e ZIP portatile](https://github.com/andreapadz24/apply/releases/tag/v0.7.0-beta.2)
+Gli installer beta non sono firmati. Rispetta gli avvisi di sicurezza. [Note della versione, codici di verifica e ZIP portatile](https://github.com/andreapadz24/apply/releases/tag/v0.7.0-beta.3)
 
 Apri Apply dal menu delle applicazioni. Il programma gira sul tuo computer e si apre nel browser. Scegli la lingua e poi **Nuova candidatura**. Puoi usarlo senza un account Apply e senza abbonamenti AI.
 
