@@ -1,0 +1,35 @@
+node_modules/
+dist/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+data/
+.env
+.env.*
+!.env.example
+*.log
+*.zip
+*.tgz
+.DS_Store
+.vscode/
+
+# Never commit real application files or credentials
+release/
+*.pdf
+*.docx
+*.pem
+*.key
+*.p12
+*.pfx
+*.kdbx
+.npmrc
+credentials*.json
+token*.json
+.openai/
+
+# Local-only temporary official GeoNames input dumps
+/.geo-import/
+
+# Personal encrypted device backups are never repository content.
+*.apply

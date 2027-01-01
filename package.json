@@ -1,0 +1,49 @@
+{
+  "name": "apply-career-tracker",
+  "version": "0.7.0-beta.1",
+  "private": true,
+  "type": "module",
+  "description": "Local-first personal job application tracker, optional MCP and AI workflow.",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs && node scripts/notices.mjs",
+    "start": "node dist/server.mjs",
+    "mcp": "node dist/mcp.mjs",
+    "dev": "npm run build && npm start",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test",
+    "mcp:config": "node scripts/mcp-config.mjs",
+    "plugin:package": "node scripts/package-plugin.mjs",
+    "audit:privacy": "node scripts/audit-privacy.mjs",
+    "release:package": "npm run build && npm run build:mobile && npm run plugin:package && npm run audit:privacy && node scripts/package-release.mjs",
+    "package:desktop": "node scripts/desktop/package.mjs",
+    "build:mobile": "node scripts/build-mobile.mjs",
+    "check:mobile": "npm run build:mobile && node --test tests/mobile-build.test.mjs"
+  },
+  "dependencies": {
+    "@base-ui/react": "1.7.0",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "drizzle-orm": "0.45.2",
+    "jsqr": "1.4.0",
+    "lucide-react": "1.31.0",
+    "pako": "3.0.3",
+    "qrcode": "1.5.4",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "sql.js": "1.17.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.13",
+    "@types/qrcode": "1.5.6",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@types/sql.js": "1.16.1",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  },
+  "license": "MIT"
+}

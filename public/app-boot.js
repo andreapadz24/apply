@@ -1,0 +1,1 @@
+(()=>{try{const theme=localStorage.getItem("apply.theme");document.documentElement.dataset.theme=theme==="dark"||theme==="system"&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";const locale=localStorage.getItem("apply.language");if(["it","en","fr","es","de"].includes(locale))document.documentElement.lang=locale;}catch{}})();

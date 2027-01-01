@@ -1,0 +1,13 @@
+{
+  "source": "https://download.geonames.org/export/dump/",
+  "license": "CC BY 4.0",
+  "snapshot": "2026-12-31",
+  "cities": 238212,
+  "countries": 252,
+  "inputSHA256": {
+    "cities500.txt": "a6d0b88a4633459b84b3308ebd4108e94049ef54574743a4487248da553a0bfd",
+    "countryInfo.txt": "79f8f59ea01cbb40438bf1856dd6c2ff201f03f8fc72d0530b2646aaf603ef04",
+    "admin1CodesASCII.txt": "f8f097f17c62ce2d751a235be3cae5ca5d099c5794d8eab3afb0385f08f05813"
+  },
+  "uncompressedSHA256": "4efe3877b112ead837dacf4762468576b538e2dfe527aec2741f6f62c857630b"
+}

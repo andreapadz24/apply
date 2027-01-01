@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.sh text eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.gz binary
+*.ico binary
+*.woff2 binary
+*.ttf binary
+*.wasm binary
+*.bcmap binary
+*.pfb binary
+public/vendor/** -text
+public/fonts/** -text

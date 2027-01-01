@@ -1,0 +1,1 @@
+ALTER TABLE `applications` ADD `overview_layout` text;

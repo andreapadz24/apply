@@ -1,0 +1,15 @@
+import {cp,mkdir,readFile,writeFile,rm,copyFile} from "node:fs/promises";
+import {resolve} from "node:path";
+import {fileURLToPath} from "node:url";
+const root=fileURLToPath(new URL("../",import.meta.url)),dest=resolve(root,"dist/plugin");
+await rm(dest,{recursive:true,force:true});await mkdir(resolve(dest,"dist"),{recursive:true});
+for(const f of ["plugin.json","LICENSE","README.md","README.it.md","SECURITY.md","AUTHORS.md","THIRD_PARTY.md"])await copyFile(resolve(root,f),resolve(dest,f));
+await cp(resolve(root,"assets"),resolve(dest,"assets"),{recursive:true});
+await cp(resolve(root,"skills"),resolve(dest,"skills"),{recursive:true});
+await cp(resolve(root,"dist/drizzle"),resolve(dest,"dist/drizzle"),{recursive:true});
+await copyFile(resolve(root,"dist/mcp.mjs"),resolve(dest,"dist/mcp.mjs"));
+await copyFile(resolve(root,"dist/mcp.mjs.LEGAL.txt"),resolve(dest,"dist/mcp.mjs.LEGAL.txt")).catch(()=>{});
+await copyFile(resolve(root,"dist/THIRD_PARTY_NOTICES.txt"),resolve(dest,"THIRD_PARTY_NOTICES.txt"));
+const cfg=JSON.parse(await readFile(resolve(root,"mcp.json"),"utf8"));if(process.argv.includes("--write"))cfg.mcpServers.apply.env.APPLY_MCP_WRITE="1";
+await writeFile(resolve(dest,"mcp.json"),JSON.stringify(cfg,null,2)+"\n");
+console.log("Local desktop plugin packaged at dist/plugin (write mode "+cfg.mcpServers.apply.env.APPLY_MCP_WRITE+")");

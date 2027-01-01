@@ -1,0 +1,57 @@
+import {useEffect,useRef,useState} from 'react';
+import {Bot,BrainCircuit,Check,ChevronRight,Copy,ExternalLink,Laptop,LockKeyhole,Settings2,Sparkles,Terminal,Plug,X,RefreshCw} from 'lucide-react';
+import {api,errorText} from '../../lib/apply/client';
+import {tr} from '../../lib/apply/i18n';
+import {desktopDownload,mobileEdition} from '../../lib/apply/mobile-runtime';
+import {agentConfiguration,agentSetupCommand,type AgentSetup} from '../../lib/apply/agent-setup';
+import {ConnectionNotice,ConnectionProgress} from './connection-elements';
+
+const agents=[
+ {id:'codex',name:'Codex',detail:'Client locale',icon:Terminal,tone:'mint',local:true,docs:'https://developers.openai.com/codex/mcp/'},
+ {id:'claude',name:'Claude',detail:'Desktop / Code',icon:Sparkles,tone:'peach',local:true,docs:'https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers'},
+ {id:'gemini',name:'Gemini CLI',detail:'Terminale',icon:BrainCircuit,tone:'blue',local:true,docs:'https://geminicli.com/docs/tools/mcp-server/'},
+ {id:'other',name:'Altro client MCP',detail:'MCP locale',icon:Plug,tone:'purple',local:false,docs:'https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers'}
+] as const;
+type AgentId=typeof agents[number]['id'];
+const verifyPrompt='Connect to the configured Apply MCP server. Call apply_policy and apply_dashboard without modifying any data. Confirm the connection and permissions. If Gmail is connected with my permission, preview only verified application email changes before updating; never send an email or submit an application.';
+type CopyFallback={key:string;label:string;value:string};
+export function AgentConnectionSettings(){
+ const [selected,setSelected]=useState<AgentId|null>(null),[setup,setSetup]=useState<AgentSetup|null>(null),[loading,setLoading]=useState(false),[error,setError]=useState(''),[write,setWrite]=useState(false),[copied,setCopied]=useState(''),[showConfig,setShowConfig]=useState(false),[retry,setRetry]=useState(0),[fallback,setFallback]=useState<CopyFallback|null>(null);
+ const agent=agents.find(a=>a.id===selected),copyAttempt=useRef(0),detail=useRef<HTMLDivElement>(null),requestedProvider=useRef<AgentId|null>(null);
+ useEffect(()=>{if(!selected||mobileEdition||setup)return;let active=true;setLoading(true);setError('');void api<AgentSetup>('agent/setup').then(x=>{if(active)setSetup(x);},e=>{if(active)setError(errorText(e));}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};},[selected,setup,retry]);
+ useEffect(()=>{if(!selected||!detail.current||!requestedProvider.current)return;requestedProvider.current=null;const panel=detail.current;const frame=requestAnimationFrame(()=>{const box=panel.getBoundingClientRect();if(box.top>window.innerHeight-180)panel.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});return()=>cancelAnimationFrame(frame);},[selected]);
+ const clearCopy=()=>{copyAttempt.current++;setCopied('');setFallback(null);};
+ const select=(id:AgentId|null)=>{requestedProvider.current=id;clearCopy();setWrite(false);setSelected(id===selected?null:id);setShowConfig(false);setError('');};
+ const permission=(allow:boolean)=>{if(write===allow)return;clearCopy();setWrite(allow);};
+ const copy=async(value:string,key:string,label:string)=>{const attempt=++copyAttempt.current;setFallback(null);setCopied('');try{if(!navigator.clipboard?.writeText)throw Error('clipboard');await navigator.clipboard.writeText(value);if(copyAttempt.current===attempt)setCopied(key);}catch{if(copyAttempt.current===attempt)setFallback({key,label,value});}};
+ const command=setup&&agent?agentSetupCommand(setup,agent.id,write):null;
+ const json=setup?agentConfiguration(setup,write):'';
+ const primary=command?'Copia comando':'Copia configurazione';
+ const progress=copied==='prompt'?2:copied?1:0;
+ const copyIcon=(key:string)=>copied===key?<Check size={17}/>:<Copy size={17}/>;
+ const manualCopy=(key:string)=>fallback?.key===key?<div className="connection-copy-fallback"><ConnectionNotice>{tr('La copia automatica non è disponibile. Seleziona e copia il testo qui sotto.')}</ConnectionNotice><label className="connection-field"><span>{tr(fallback.label)}</span><textarea rows={5} readOnly className="connection-code" value={fallback.value} onFocus={e=>e.currentTarget.select()}/></label></div>:null;
+ return <section className="settings-panel surface connection-panel agent-connection"><div className="settings-title-row"><span className="profile-section-icon connection-agent-icon"><Sparkles size={24}/></span><div><h2>{tr('Assistente AI')}</h2><p>{tr('Fai lavorare il tuo agente sulle candidature, non sui file dell’app.')}</p></div></div>
+ <div className="connection-explanation"><span className="connection-mini-icon"><LockKeyhole size={17}/></span><p>{tr('L’agente si collega al computer tramite MCP. Gmail si autorizza separatamente nel proprio agente.')}</p></div>
+ <div className="connection-provider-grid" role="group" aria-label={tr('Scegli assistente AI')}>{agents.map(({id,name,detail:caption,icon:Icon,tone})=><button type="button" className={'connection-provider'+(selected===id?' active':'')} aria-label={tr(name)} key={id} onClick={()=>select(id)} aria-pressed={selected===id}><span className={'connection-provider-icon provider-tone-'+tone}><Icon size={20}/></span><span className="connection-provider-label"><strong className="connection-provider-name">{tr(name)}</strong><small>{tr(caption)}</small></span>{selected===id?<Check size={16} className="connection-provider-check"/>:<ChevronRight size={15} className="connection-provider-check"/>}</button>)}</div>
+ {agent&&<div className="connection-detail connection-agent-detail" ref={detail}>
+ <div className="connection-detail-head"><div className="connection-detail-title"><span className={'connection-provider-icon provider-tone-'+agent.tone}><agent.icon size={20}/></span><div><strong>{tr(agent.name)}</strong><small>{tr(agent.local?'Configurazione locale':'Verifica supporto MCP locale')}</small></div></div><button className="button secondary connection-close" type="button" onClick={()=>select(null)}><X size={15}/><span>{tr('Chiudi')}</span></button></div>
+ {!agent.local&&<ConnectionNotice>{tr('Compatibile se il client supporta MCP locale (stdio). Un servizio solo cloud richiede un collegamento autorizzato separato.')}</ConnectionNotice>}{mobileEdition?<><div className="connection-step"><span className="connection-mini-icon"><Laptop size={18}/></span><div><strong>{tr('Continua sul computer')}</strong><p>{tr('Apri Apply sul PC e torna in Connessioni → Assistente AI. Il telefono non deve configurare un server MCP.')}</p></div></div>
+ <a href={desktopDownload} target="_blank" rel="noreferrer" className="button primary connection-wide"><Laptop size={17}/>{tr('Versione desktop')}</a><ConnectionNotice>{tr('La sincronizzazione richiede una versione desktop compatibile. Le app solo cloud non accedono direttamente al tuo archivio locale.')}</ConnectionNotice></>:<>
+ <ConnectionProgress labels={['Permessi','Configurazione','Verifica']} step={progress}/>
+
+ <div className="connection-step"><span className="connection-mini-icon"><Settings2 size={18}/></span><div><strong>{tr('Scegli i permessi')}</strong><p>{tr('Decidi se l’agente può soltanto leggere oppure anche aggiornare le candidature.')}</p></div></div>
+ <div className="connection-mode" role="group" aria-label={tr('Permessi agente')}><button type="button" className={!write?'active':''} aria-pressed={!write} onClick={()=>permission(false)}><LockKeyhole size={17}/><span>{tr('Solo lettura')}</span></button><button type="button" className={write?'active':''} aria-pressed={write} onClick={()=>permission(true)}><Sparkles size={17}/><span>{tr('Gestisci candidature')}</span></button></div>
+ <p className="connection-caption">{tr(write?'L’agente potrà modificare le candidature tramite i comandi consentiti.':'Impostazione consigliata per il primo collegamento.')}</p>
+ {loading&&<ConnectionNotice tone="loading">{tr('Attendi…')}</ConnectionNotice>}
+ {setup&&<>
+ <div className="connection-step"><span className="connection-mini-icon"><Terminal size={18}/></span><div><strong>{agent.id==='codex'||agent.id==='gemini'?tr('Copia il comando di collegamento'):tr('Copia la configurazione MCP')}</strong><p>{agent.id==='codex'||agent.id==='gemini'?tr('Incollalo nel terminale del computer con il client già installato.'):agent.id==='claude'?tr('In Claude Desktop, apri Impostazioni → Sviluppatore → Modifica configurazione. Aggiungi Apply senza rimuovere gli altri server.'):tr('Aggiungi Apply nelle impostazioni MCP del client, senza sostituire gli altri server.')}</p></div></div>
+ <button type="button" className={'button primary connection-wide'+(copied==='config'?' connection-copied':'')} onClick={()=>void copy(command??json,'config',primary)}>{copyIcon('config')}{tr(copied==='config'?'Copiato':primary)}</button>{manualCopy('config')}
+ <details open={showConfig} onToggle={e=>setShowConfig(e.currentTarget.open)} className="connection-technical"><summary>{tr('Configurazione avanzata')}</summary><textarea readOnly aria-label={tr('Configurazione MCP')} className="connection-code" value={command??json} rows={4} onFocus={e=>e.currentTarget.select()}/>{command&&<button type="button" className="button secondary" onClick={()=>void copy(json,'json','Copia JSON MCP')}>{copyIcon('json')}{tr(copied==='json'?'Copiato':'Copia JSON MCP')}</button>}{manualCopy('json')}{agent.id==='claude'&&<button type="button" className="button secondary" onClick={()=>void copy(agentSetupCommand(setup,'claude-code',write)!,'cli','Copia comando Claude Code')}>{copied==='cli'?<Check size={16}/>:<Terminal size={16}/>} {tr(copied==='cli'?'Copiato':'Copia comando Claude Code')}</button>}{manualCopy('cli')}</details>
+ <div className="connection-step"><span className="connection-mini-icon"><Check size={18}/></span><div><strong>{tr('Verifica nell’agente')}</strong><p>{tr('Riavvia o aggiorna i server MCP nel client. Poi usa questo messaggio per verificare il collegamento senza modificare dati.')}</p></div></div>
+ <button type="button" className={'button secondary connection-wide'+(copied==='prompt'?' connection-copied':'')} onClick={()=>void copy(verifyPrompt,'prompt','Copia messaggio di verifica')}>{copyIcon('prompt')}{tr(copied==='prompt'?'Copiato':'Copia messaggio di verifica')}</button>
+ {manualCopy('prompt')}
+ </>}
+ {error&&<><ConnectionNotice tone="error">{error}</ConnectionNotice><button type="button" className="button secondary connection-wide" onClick={()=>{setError('');setRetry(x=>x+1);}}><RefreshCw size={17}/>{tr('Riprova')}</button></>}
+ </>}{agent.docs&&<a href={agent.docs} target="_blank" rel="noreferrer" className="connection-doc-link">{tr('Guida ufficiale')} <ExternalLink size={14}/></a>}</div>}
+ </section>;
+}

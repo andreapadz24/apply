@@ -1,0 +1,38 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "apply-career-tracker",
+  "version": "0.7.0-beta.1",
+  "description": "Operate a private local job application tracker with verified email workflows and safe, scoped tools.",
+  "author": {
+    "name": "Andrea Padolecchia and Apply contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "career",
+    "productivity",
+    "local-first",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "Apply",
+        "shortDescription": "Your local career tracker",
+        "longDescription": "Review and update local job applications, document associations and follow-ups with controlled commands. No email sending or application submission.",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "Check my local Apply dashboard.",
+          "Review relevant application emails and preview updates."
+        ],
+        "brandColor": "#6550D6",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}
