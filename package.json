@@ -24,7 +24,7 @@
     "check:mobile": "npm run build:mobile && node --test tests/mobile-build.test.mjs"
   },
   "dependencies": {
-    "@base-ui/react": "1.7.0",
+    "@base-ui/react": "1.10.0",
     "@modelcontextprotocol/sdk": "1.32.3",
     "drizzle-orm": "0.45.2",
     "jsqr": "1.4.0",
