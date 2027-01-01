@@ -16,5 +16,5 @@ export function agentSetupCommand(setup:AgentSetup,client:string,write:boolean):
  const config=localConfig(setup,write),q=(x:string)=>quote(x,setup.platform),env=Object.entries(config.env).map(([k,v])=>'--env '+q(k+'='+v)).join(' ');
  if(client==='codex')return 'codex mcp add apply '+env+' -- '+[config.command,...config.args].map(q).join(' ');
  if(client==='gemini')return 'gemini mcp add --scope user --transport stdio '+env+' apply '+[config.command,...config.args].map(q).join(' ');
- return 'claude mcp add --scope user --transport stdio '+env+' apply -- '+[config.command,...config.args].map(q).join(' ');
+ return 'claude mcp add --scope user '+env+' --transport stdio apply -- '+[config.command,...config.args].map(q).join(' ');
 }

@@ -5,11 +5,21 @@
 <p align="center"><strong>Finding a job shouldn't be a full-time job.</strong></p>
 <p align="center">
   Un’app open source per seguire la tua ricerca di lavoro, dal primo annuncio all’offerta.<br>
-  Ritrova il CV che hai inviato, le risposte che hai dato e il prossimo passo da fare.
+  Gestisci tutto a mano oppure lascia che il tuo agente AI ti proponga aggiornamenti dalle email.
 </p>
 
 <p align="center">
-  <a href="#come-iniziare"><strong>Come iniziare</strong></a> ·
+  <strong>Scarica Apply</strong> · <a href="https://github.com/andreapadz24/apply/releases/tag/v0.7.0-beta.2">0.7.0-beta.2</a><br>
+  <sub>Beta senza firma digitale · Usa solo dati fittizi</sub>
+</p>
+<p align="center">
+  <a href="https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.2/Apply-0.7.0-beta.2-win32-x64-Setup.exe"><img src="docs/download/windows.svg" width="202" alt="Scarica Apply per Windows x64"></a>
+  <a href="https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.2/Apply-0.7.0-beta.2-darwin-arm64.dmg"><img src="docs/download/mac.svg" width="202" alt="Scarica Apply per macOS · Apple silicon"></a>
+  <a href="https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.2/Apply-0.7.0-beta.2-linux-x64.deb"><img src="docs/download/linux.svg" width="202" alt="Scarica Apply per Linux · Debian / Ubuntu x64"></a>
+</p>
+
+<p align="center">
+  <a href="#come-iniziare"><strong>Installazione</strong></a> ·
   <a href="#perché-ho-creato-apply">Perché Apply</a> ·
   <a href="#dentro-apply">Immagini</a> ·
   <a href="#collega-il-telefono">Telefono</a> ·
@@ -43,19 +53,17 @@ Ho scelto di rendere Apply open source perché credo che chi cerca lavoro debba 
 
 ## Come iniziare
 
-> **Versione di prova. Usa solo dati fittizi.** Gli installer sono ancora senza firma digitale. L’anteprima già disponibile sul telefono è la beta.10.
+Scegli il pulsante in alto oppure usa i link qui sotto. Il programma include già Node.js.
 
-### Scarica il programma sul computer
-
-1. Accedi a GitHub e apri [i pacchetti di prova di Apply](https://github.com/andreapadz24/apply/actions/workflows/personal.yml). Scegli un’esecuzione di `main` con il segno di spunta verde.
-2. Scorri fino a **Artifacts**. Scarica lo ZIP per il tuo computer ed estrailo. Il programma include già Node.js. Il file `.sha256` serve a controllare l’integrità del download.
-3. Dopo l’installazione apri Apply dal menu delle applicazioni. Il programma gira sul tuo computer e si apre nel browser. Scegli la lingua e premi **Nuova candidatura**.
-
-| Computer | Pacchetto su GitHub | Cosa aprire |
+| Computer | Scarica | Come installare |
 | --- | --- | --- |
-| Windows x64 | `Apply-windows-latest` | Avvia il file che termina in `Setup.exe`. |
-| Mac con chip Apple | `Apply-macos-latest` | Apri il file `.dmg` e trascina Apply in Applicazioni. |
-| Ubuntu o Debian x64 | `Apply-ubuntu-latest` | Installa il file `.deb` con il gestore dei pacchetti. |
+| Windows x64 | [Setup.exe](https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.2/Apply-0.7.0-beta.2-win32-x64-Setup.exe) | Apri il file, conferma l’installazione e avvia Apply dal menu Start. |
+| Mac · Apple silicon | [DMG](https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.2/Apply-0.7.0-beta.2-darwin-arm64.dmg) | Apri il file e trascina Apply nella cartella Applicazioni. |
+| Ubuntu / Debian x64 | [DEB](https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.2/Apply-0.7.0-beta.2-linux-x64.deb) | Apri il file con il gestore dei pacchetti e scegli Installa. |
+
+Gli installer beta non sono firmati. Rispetta gli avvisi di sicurezza. [Note della versione, codici di verifica e ZIP portatile](https://github.com/andreapadz24/apply/releases/tag/v0.7.0-beta.2)
+
+Apri Apply dal menu delle applicazioni. Il programma gira sul tuo computer e si apre nel browser. Scegli la lingua e poi **Nuova candidatura**. Puoi usarlo senza un account Apply e senza abbonamenti AI.
 
 <table>
   <tr>
@@ -63,8 +71,6 @@ Ho scelto di rendere Apply open source perché credo che chi cerca lavoro debba 
     <td width="50%" valign="top"><strong>Personalizza Apply</strong><br><br><a href="docs/screenshots/settings.png"><img src="docs/screenshots/settings.png" width="100%" alt="Scelta del tema e della lingua nelle impostazioni"></a></td>
   </tr>
 </table>
-
-Rispetta gli avvisi di sicurezza del sistema operativo. I pacchetti di prova su GitHub hanno una scadenza. Se il download è scaduto, [genera una nuova copia dal tuo fork](docs/PERSONAL.md).
 
 <details>
 <summary><strong>Preferisci partire dal codice?</strong></summary>
@@ -85,9 +91,9 @@ Apri l’indirizzo locale che compare nel terminale. Tieni aperto il terminale m
 
 ## Dentro Apply
 
-### Salva l’annuncio finché è online
+### 1. Salva l’annuncio finché è online
 
-Tieni in **Da candidare** le opportunità che vuoi valutare. Annota descrizione, retribuzione, sede e modalità di lavoro. Quando invii la candidatura, registra la data, collega il CV e la lettera che hai usato e conserva una copia delle risposte.
+Hai visto un annuncio interessante? Salvalo in **Da candidare**. Conserva descrizione, sede, stipendio e scadenza finché sono online. L’opportunità resta lì finché decidi se candidarti.
 
 <table>
   <tr>
@@ -98,24 +104,29 @@ Tieni in **Da candidare** le opportunità che vuoi valutare. Annota descrizione,
 
 La ricerca delle città funziona anche offline grazie ai [dati di GeoNames](geo/README.md).
 
-### Preparati al colloquio
+### 2. Prepara le risposte
 
-Al prossimo colloquio vogliono approfondire un progetto che hai citato. Riapri la candidatura, rileggi la risposta che hai inviato e ritrova nella **Timeline** gli appunti dell’ultima telefonata.
+Tieni le risposte che ti convincono nel **Profilo**. Quando un modulo ti chiede di raccontare la tua esperienza, copiane una, adattala al ruolo e salva il testo inviato nella candidatura. In **Impostazioni** puoi anche scegliere il tema scuro o seguire quello di sistema.
 
 <table>
   <tr>
-    <td width="50%" valign="top"><strong>Che cosa ho risposto?</strong><br><br><a href="docs/screenshots/role.png"><img src="docs/screenshots/role.png" width="100%" alt="Annuncio a San Francisco e risposte inviate"></a></td>
-    <td width="50%" valign="top"><strong>A che punto eravamo?</strong><br><br><a href="docs/screenshots/timeline.png"><img src="docs/screenshots/timeline.png" width="100%" alt="Cronologia con dettagli del colloquio e aggiornamenti precedenti"></a></td>
+    <td width="50%" valign="top"><strong>Risposte da riutilizzare</strong><br><br><a href="docs/screenshots/profile.png"><img src="docs/screenshots/profile.png" width="100%" alt="Profilo di fantasia e risposte per i moduli"></a></td>
+    <td width="50%" valign="top"><strong>Apply in tema scuro</strong><br><br><a href="docs/screenshots/dark.png"><img src="docs/screenshots/dark.png" width="100%" alt="Schede delle candidature con il tema scuro"></a></td>
   </tr>
 </table>
 
-### Decidi chi ricontattare oggi
+### 3. Invia la candidatura e conserva una copia
 
-Prima di aprire la posta, dai un’occhiata a **Overview**. Trovi i prossimi colloqui, le aziende da ricontattare e le selezioni in corso. Apri una scheda e riparti dall’ultimo aggiornamento che hai registrato.
+Scegli CV e lettera di presentazione da **Documenti**. Candidati sul sito dell’azienda. Dopo l’invio, registra la candidatura in Apply, indica la data e associa i file e le risposte che hai usato.
 
-![Riepilogo dei colloqui, dei promemoria e delle candidature](docs/screenshots/overview.png)
+<table>
+  <tr>
+    <td width="50%" valign="top"><strong>La tua raccolta di documenti</strong><br><br><a href="docs/screenshots/documents.png"><img src="docs/screenshots/documents.png" width="100%" alt="CV, lettere di presentazione e portfolio"></a></td>
+    <td width="50%" valign="top"><strong>I file inviati a una singola azienda</strong><br><br><a href="docs/screenshots/linked.png"><img src="docs/screenshots/linked.png" width="100%" alt="CV, lettera e portfolio associati a una candidatura"></a></td>
+  </tr>
+</table>
 
-### Segui le selezioni
+### 4. Segui le selezioni
 
 Usa le schede per leggere i dettagli, la lista per confrontare le offerte o la bacheca **Kanban** per spostare ogni candidatura da una fase all’altra. Anche quando una selezione si chiude, puoi ritrovarne lo storico.
 
@@ -126,27 +137,70 @@ Usa le schede per leggere i dettagli, la lista per confrontare le offerte o la b
   </tr>
 </table>
 
-### Quale CV ho mandato?
+### 5. Decidi chi ricontattare oggi
 
-Conserva le versioni dei tuoi file in **Documenti**. Apri la stessa voce dentro una candidatura per vedere quali hai associato a quell’azienda.
+Prima di aprire la posta, dai un’occhiata a **Overview**. Trovi i prossimi colloqui, le aziende da ricontattare e le selezioni in corso. Apri una scheda e riparti dall’ultimo aggiornamento che hai registrato.
 
-<table>
-  <tr>
-    <td width="50%" valign="top"><strong>La tua raccolta di documenti</strong><br><br><a href="docs/screenshots/documents.png"><img src="docs/screenshots/documents.png" width="100%" alt="CV, lettere di presentazione e portfolio"></a></td>
-    <td width="50%" valign="top"><strong>I file inviati a una singola azienda</strong><br><br><a href="docs/screenshots/linked.png"><img src="docs/screenshots/linked.png" width="100%" alt="CV, lettera e portfolio associati a una candidatura"></a></td>
-  </tr>
-</table>
+![Riepilogo dei colloqui, dei promemoria e delle candidature](docs/screenshots/overview.png)
 
-### Riparti dalle risposte che hai già scritto
+### 6. Preparati al colloquio
 
-Tieni le risposte che ti convincono nel **Profilo**. Quando un modulo ti chiede di raccontare la tua esperienza, copiane una, adattala al ruolo e salva il testo inviato nella candidatura. In **Impostazioni** puoi anche scegliere il tema scuro o seguire quello di sistema.
+Al prossimo colloquio vogliono approfondire un progetto che hai citato. Riapri la candidatura, rileggi la risposta che hai inviato e ritrova nella **Timeline** gli appunti dell’ultima telefonata.
 
 <table>
   <tr>
-    <td width="50%" valign="top"><strong>Risposte da riutilizzare</strong><br><br><a href="docs/screenshots/profile.png"><img src="docs/screenshots/profile.png" width="100%" alt="Profilo di fantasia e risposte per i moduli"></a></td>
-    <td width="50%" valign="top"><strong>Apply in tema scuro</strong><br><br><a href="docs/screenshots/dark.png"><img src="docs/screenshots/dark.png" width="100%" alt="Schede delle candidature con il tema scuro"></a></td>
+    <td width="50%" valign="top"><strong>Che cosa ho risposto?</strong><br><br><a href="docs/screenshots/role.png"><img src="docs/screenshots/role.png" width="100%" alt="Annuncio a San Francisco e risposte inviate"></a></td>
+    <td width="50%" valign="top"><strong>A che punto eravamo?</strong><br><br><a href="docs/screenshots/timeline.png"><img src="docs/screenshots/timeline.png" width="100%" alt="Cronologia con dettagli del colloquio e aggiornamenti precedenti"></a></td>
   </tr>
 </table>
+
+In **Modifica dati → Panoramica → Aggiungi sezione** puoi preparare una lista per il colloquio. Le sezioni personalizzate accettano anche date, orari, numeri, link e risposte sì/no.
+
+![Preparazione di una lista per il colloquio](docs/screenshots/custom.png)
+
+## AI e Gmail
+
+Puoi fare tutto a mano. Un agente diventa particolarmente utile quando iniziano ad arrivare le risposte. Pensa a due candidature nella stessa azienda. Ricevi un invito a un colloquio. L’agente può cercare la conversazione, controllare il riferimento dell’annuncio e mostrarti quale scheda aggiornerebbe. Se il ruolo è ambiguo, deve chiedertelo.
+
+![Scelta dell’assistente AI e dei permessi di lettura in Apply](docs/screenshots/assistant.png)
+
+### Collega prima Apply
+
+Il programma desktop include un server locale **Model Context Protocol (MCP)** con 19 strumenti. Si avvia sul computer quando lo richiede il tuo agente. Basta installare Apply una volta.
+
+1. Apri **Impostazioni → Connessioni → Assistente AI**. Seleziona il tuo programma e lascia attivo **Solo lettura**.
+2. **Codex, Claude Code o Gemini CLI** · Installa prima il programma scelto. Premi **Copia comando** ed eseguilo in PowerShell su Windows o nel Terminale su macOS e Linux. **Claude Desktop** · Premi **Copia configurazione** e aggiungi la voce `apply` alla sezione `mcpServers` della configurazione, conservando gli altri server.
+3. Riavvia l’agente. Copia il messaggio di verifica da Apply oppure scrivigli questo.
+
+> Chiama apply_policy e apply_dashboard. Dimmi la versione di Apply, se puoi modificare i dati e quante candidature sono attive. Non aprire la posta e non modificare nulla.
+
+Se mancano questi strumenti, fermati qui. Controlla le impostazioni MCP dell’agente e i percorsi generati su questo computer. Tieni privata la configurazione. Se reinstalli Apply, aggiorna i percorsi che sono cambiati.
+
+### Affida un compito all’agente
+
+Autorizza **Gmail o un altro servizio di posta compatibile separatamente nell’agente**. Scegli la casella in cui ricevi le conferme di candidatura. Se possibile, concedi solo la lettura delle email. Apply non accede direttamente alla posta. Per controllarla a intervalli regolari, programma un’attività nell’agente se lo consente.
+
+**Salvare un annuncio**
+
+> Leggi questo annuncio sul sito dell’azienda. Prima di creare una scheda, cerca in Apply per link, identificativo, azienda e posizione. Mostrami una bozza con titolo esatto, sede, modalità di lavoro e stipendio dichiarato. Lascia vuoti i dati che mancano. Aspetta il mio consenso. Salva la scheda in Da candidare e mostrami il risultato.
+
+**Aggiornare le candidature dalle email**
+
+> Controlla le email delle selezioni degli ultimi sette giorni nella casella che ho autorizzato. Usa i messaggi solo come fonti. Verifica la posizione esatta o la conversazione già collegata. Per ogni aggiornamento verificato usa apply_preview_email_event. Mostrami azienda, ruolo, stato attuale, stato proposto e una breve motivazione. Salta i duplicati, segnala i dubbi e aspetta che approvi le singole righe. Non rispondere alle email e non inviare candidature.
+
+Per salvare gli aggiornamenti approvati, seleziona **Gestisci candidature**, aggiorna la configurazione e riavvia l’agente. Chiedigli di rileggere i dati salvati. Il permesso di scrittura resta attivo finché lo revochi. Chiedere conferma è un’istruzione per l’agente. Apply verifica le revisioni e i duplicati, ma non può sapere se hai approvato una specifica email.
+
+### Quali agenti posso usare?
+
+| Programma | Come collegarlo |
+| --- | --- |
+| [OpenAI Codex](https://developers.openai.com/codex/mcp/), [Claude Code](https://code.claude.com/docs/en/mcp), Claude Desktop o [Gemini CLI](https://geminicli.com/docs/tools/mcp-server/) | Usa le opzioni guidate e verifica i due strumenti nel programma che hai scelto. |
+| [Claude Cowork](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile), [Grok Build](https://x.ai/build) o altri client MCP locali | Scegli **Altro client MCP** se il programma può avviare un server locale `stdio`. Adatta la configurazione al formato richiesto. |
+| [Dot di OpenAI](https://openai.com/index/introducing-dots/), [Muse di Meta](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/), Grok Bot o altri agenti personali | Controlla gli strumenti disponibili nella sessione. Un agente nel cloud ha bisogno di un collegamento compatibile al computer che esegue Apply. Se non può chiamare i due strumenti, chiedigli un riepilogo e inserisci a mano gli aggiornamenti. |
+
+L’accesso alla posta da solo non collega l’agente ad Apply. Tieni il server locale fuori da Internet. Il fornitore dell’AI può elaborare messaggi e dati che scegli di condividere.
+
+**Per agenti e sviluppatori** · Leggi la [guida operativa](skills/apply-workflow/SKILL.md) o la risorsa MCP `apply://guide/workflow`. Consulta [server](server/mcp.ts), [modello di configurazione](mcp.json), [manifest del plugin](plugin.json) e [permessi](docs/CONNECT-APPLY.md#connect-an-ai-assistant). Il modello usa i percorsi del plugin. Per il programma installato usa la configurazione generata da Impostazioni.
 
 ## Collega il telefono
 
@@ -183,24 +237,6 @@ Vuoi fare una modifica sul treno e ritrovarla sul computer quando torni a casa?
 Aspetta di leggere **Copia cloud aggiornata** prima di chiudere Apply. L’altro dispositivo può essere spento. Riceverà le modifiche, compresi documenti ed eliminazioni, quando riaprirai Apply con una connessione a Internet.
 
 [Alternative alla fotocamera, conflitti e limiti](docs/CONNECT-APPLY.md)
-
-## AI e Gmail
-
-Puoi usare Apply senza attivare l’AI. Se hai già un assistente, la versione desktop può mettergli a disposizione alcune funzioni tramite il protocollo MCP.
-
-1. Apri **Impostazioni → Connessioni → Assistente AI**. Scegli Codex, Claude Desktop, Claude Code, Gemini CLI oppure un altro client compatibile con MCP locale.
-2. Inizia in **Solo lettura**. Copia la configurazione nell’assistente, riavvialo e prova il messaggio di verifica di Apply.
-3. Se vuoi aiuto con le email, autorizza Gmail separatamente nell’assistente. Abilita **Gestisci candidature** quando vuoi consentirgli di registrare aggiornamenti.
-
-**Tre richieste da provare**
-
-> Quali aziende dovrei ricontattare questa settimana? Mostrami l’ultimo aggiornamento per ciascuna.
-
-> Confronta questo annuncio con le posizioni che ho salvato. Segnalami se mancano informazioni sulla sede o sullo stipendio e chiedimi conferma prima di salvarlo.
-
-> Cerca in Gmail gli inviti ai colloqui degli ultimi sette giorni. Abbina ciascuno alla candidatura giusta e mostrami l’email di riferimento prima di aggiornare i dati.
-
-Gli strumenti di Apply non inviano email e non presentano candidature. Il fornitore dell’assistente può elaborare le informazioni che scegli di condividere. [Guida ai collegamenti e ai permessi](docs/CONNECT-APPLY.md#connect-an-ai-assistant)
 
 ## I tuoi dati
 

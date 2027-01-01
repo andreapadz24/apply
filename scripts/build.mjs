@@ -15,5 +15,6 @@ await cp(resolve(root,"geo"),resolve(out,"geo"),{recursive:true});
 await build({absWorkingDir:root,entryPoints:["app/index.tsx"],bundle:true,outfile:"dist/client/app.js",platform:"browser",format:"esm",target:["es2022"],jsx:"automatic",minify:true,define:{...pairDefine,"process.env.NODE_ENV":JSON.stringify("production"),"__APPLY_MOBILE__":"false","__APPLY_VERSION__":JSON.stringify(version),"__APPLY_BUILD_ID__":JSON.stringify("")},external:["/fonts/*","/vendor/*"],legalComments:"linked"});
 const options={absWorkingDir:root,define:pairDefine,bundle:true,platform:"node",format:"esm",target:"node24",banner:{js:"import {createRequire} from 'node:module'; const require=createRequire(import.meta.url);"},legalComments:"linked"};
 await build({...options,entryPoints:["server/index.ts"],outfile:"dist/server.mjs"});
-await build({...options,entryPoints:["server/mcp.ts"],outfile:"dist/mcp.mjs"});
+const workflow=await readFile(resolve(root,"skills/apply-workflow/SKILL.md"),"utf8");
+await build({...options,define:{...pairDefine,__APPLY_WORKFLOW__:JSON.stringify(workflow)},entryPoints:["server/mcp.ts"],outfile:"dist/mcp.mjs"});
 console.log("Apply built in dist/ (local app and MCP)");

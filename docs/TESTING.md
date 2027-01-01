@@ -27,7 +27,7 @@ Integrated Windows Chromium tests covered 140 route/locale/viewport combinations
 
 Nine automated suites, including 138 real HTTP/MCP calls, verified strict salary basis/currency/range validation, delayed and unknown application dates, exact record matching, rejected contradictory sources, idempotency, revisions and unchanged original document bytes. Unverified or non-base compensation stays in notes. Manual UI/API behavior and local-only storage are unchanged.
 
-## Remembered device checks (0.7.0-beta.1)
+## Remembered device checks (0.7.0-beta.2)
 
 Use an isolated desktop data directory and two fresh persistent browser profiles. Use synthetic data exclusively. For local integration run the worker in a simulator bound to 127.0.0.1 port 49782 with a SQLite-backed PairRoom binding named ROOMS. Set APPLY_TEST_RELAY=1 for the desktop and mobile builds in that test shell only. Serve the static package on a loopback port and keep the desktop server on its own loopback port.
 

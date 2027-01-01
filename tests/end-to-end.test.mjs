@@ -81,6 +81,8 @@ test("Standalone HTTP + actual MCP stdio share one private database safely",{tim
   let profile=await req("profile");assert.equal(profile.profile.name,"");assert.equal(profile.profile.email,"");assert.deepEqual(profile.profile.experience,[]);
   readClient=await connect(false);assert.equal((await mcp(readClient,"apply_policy")).writeEnabled,false);assert.equal((await mcp(readClient,"apply_dashboard")).counts.submitted,0);
   await mcp(readClient,"apply_create_opportunity",{application:{company:"Fictional Labs",role:"Operations Associate"},source:source("readonly","", "manual")},true);
+  const guide=await readClient.readResource({uri:"apply://guide/workflow"});
+  assert.equal(guide.contents[0].text,await readFile("skills/apply-workflow/SKILL.md","utf8"));
   writer=await connect(true);const tools=await writer.listTools();assert.equal(tools.tools.length,19);assert.ok(tools.tools.every(tool=>tool.inputSchema.type==="object"));assert.equal((await read("apply_policy")).writeEnabled,true);
   // Create from an agent and verify the actual web API observes identical facts.
   const posting={company:"Fictional Labs",role:"Operations Associate",jobUrl:"https://example.invalid/job",salaryKind:"range",salaryMin:45000,salaryMax:55000,currency:"EUR",workMode:"remote"};

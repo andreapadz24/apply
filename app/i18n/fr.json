@@ -1514,5 +1514,17 @@
   "Scambia i QR con Apply aperto su entrambi i dispositivi. Ripeti per ogni aggiornamento.": "Échangez les QR codes avec Apply ouvert sur les deux appareils. Répétez à chaque transfert.",
   "Ho installato Apply. Collega il telefono": "Apply est installé. Connecter le téléphone",
   "Configura il cloud personale su GitHub": "Configurer le cloud personnel sur GitHub",
-  "Aggiorna il fork e scarica il pacchetto da Apply personal.": "Mettez votre fork à jour et téléchargez le paquet depuis Apply personal."
+  "Aggiorna il fork e scarica il pacchetto da Apply personal.": "Mettez votre fork à jour et téléchargez le paquet depuis Apply personal.",
+  "Testo": "Texte",
+  "Elenco": "Liste",
+  "Numero": "Nombre",
+  "Link": "Lien",
+  "Sì / No": "Oui / Non",
+  "Sì": "Oui",
+  "No": "Non",
+  "Tipo di dato": "Type de donnée",
+  "Un elemento per riga.": "Un élément par ligne.",
+  "Il valore precedente non è compatibile con questo tipo. Torna a Testo per conservarlo oppure inserisci un nuovo valore.": "La valeur précédente est incompatible avec ce type. Revenez à Texte pour la conserver ou saisissez une nouvelle valeur.",
+  "Svuota contenuto": "Effacer le contenu",
+  "Controlla il valore di {0}.": "Vérifiez la valeur de {0}."
 }
