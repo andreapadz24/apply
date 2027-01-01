@@ -82,7 +82,7 @@ export function cloudSetup(options:Options){
   if(!jwt)stop('provider');
   const metadata={
    main_module:modules[0],compatibility_date:'2025-11-11',observability:{enabled:false},
-   assets:{jwt,config:{html_handling:'auto-trailing-slash',not_found_handling:'none',headers:kit.get('_headers').toString()}},
+   assets:{jwt,config:{html_handling:'auto-trailing-slash',not_found_handling:'none',_headers:kit.get('_headers').toString()}},
    bindings:[{type:'durable_object_namespace',name:'ROOMS',class_name:'PairRoom'},
      {type:'plain_text',name:'APPLY_PAGES_ORIGIN',text:site}],
    migrations:{new_tag:'v1',new_sqlite_classes:['PairRoom']}
@@ -100,7 +100,9 @@ export function cloudSetup(options:Options){
    try{
     const opts={redirect:'error' as const,signal:AbortSignal.timeout(5000)};
     const version=await request(site+'/version.json',opts);
-    if(!version.ok||(await version.json()).build!==build)continue;
+    if(!version.ok||version.headers.get('x-frame-options')!=='DENY'||
+       !version.headers.get('content-security-policy')?.includes("frame-ancestors 'none'")||
+       (await version.json()).build!==build)continue;
     // Probe an empty mailbox with a fresh, unrelated capability.
     const response=await request(site+'/v2',{...opts,headers:{Origin:options.origin,Authorization:'Bearer '+randomBytes(32).toString('hex')}});
     if(!response.ok||response.headers.get('access-control-allow-origin')!==options.origin||(await response.json()).rev!==0)continue;

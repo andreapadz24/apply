@@ -56,8 +56,8 @@ test('real kit, simulated API, scoped credentials, multi-bucket upload and resum
    const {origin:host,pathname}=new URL(url);
    if(host===site){
     assert.ok(!JSON.stringify(opts.headers||{}).includes(token));
-    if(!online)return new Response(null,{status:503});
-    if(pathname==='/version.json')return Response.json({build:pending.build});
+    if(!online)return Response.json({build:pending.build}); // Missing security headers must block activation.
+    if(pathname==='/version.json')return Response.json({build:pending.build},{headers:{'X-Frame-Options':'DENY','Content-Security-Policy':"frame-ancestors 'none'"}});
     assert.equal(pathname,'/v2');
     assert.equal(opts.headers.Origin,origin);
     return Response.json({rev:0},{headers:{'Access-Control-Allow-Origin':origin}});
@@ -96,7 +96,7 @@ test('real kit, simulated API, scoped credentials, multi-bucket upload and resum
    assert.ok(opts.body.get(metadata.main_module));
    site=metadata.bindings[1].text;
    assert.equal(path.split('/').pop(),new URL(site).hostname.split('.')[0]);
-   assert.ok(metadata.assets.config.headers.includes(site));
+   assert.ok(metadata.assets.config._headers.includes(site));
    return ok({});
   }catch(e){errors.push(e);throw e;}
  };
