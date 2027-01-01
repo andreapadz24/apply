@@ -1,0 +1,1 @@
+Mozilla PDF.js (pdfjs-dist 5.4.624), Apache-2.0. Browser distribution from the npm package; vendored for same-origin, private document previews. Font and WASM license notices are retained in their respective directories.
