@@ -115,6 +115,7 @@ lucide-react/dist/esm/icons/clipboard-check.mjs:
 lucide-react/dist/esm/icons/clipboard-list.mjs:
 lucide-react/dist/esm/icons/clock-3.mjs:
 lucide-react/dist/esm/icons/cloud-upload.mjs:
+lucide-react/dist/esm/icons/cloud.mjs:
 lucide-react/dist/esm/icons/code-xml.mjs:
 lucide-react/dist/esm/icons/columns-3.mjs:
 lucide-react/dist/esm/icons/compass.mjs:
