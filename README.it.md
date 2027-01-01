@@ -17,13 +17,18 @@
   <a href="https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.2/Apply-0.7.0-beta.2-darwin-arm64.dmg"><img src="docs/download/mac.svg" width="202" alt="Scarica Apply per macOS · Apple silicon"></a>
   <a href="https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.2/Apply-0.7.0-beta.2-linux-x64.deb"><img src="docs/download/linux.svg" width="202" alt="Scarica Apply per Linux · Debian / Ubuntu x64"></a>
 </p>
+<p align="center">
+  <sub>Download standard · Scambio manuale con il telefono · <a href="docs/PERSONAL.md">Attiva la sincronizzazione automatica</a></sub>
+</p>
 
 <p align="center">
-  <a href="#come-iniziare"><strong>Installazione</strong></a> ·
+  <a href="#requisiti"><strong>Requisiti</strong></a> ·
+  <a href="#come-iniziare">Installa</a> ·
   <a href="#perché-ho-creato-apply">Perché Apply</a> ·
   <a href="#dentro-apply">Immagini</a> ·
   <a href="#collega-il-telefono">Telefono</a> ·
   <a href="#ai-e-gmail">AI e Gmail</a> ·
+  <a href="#migliora-apply">Contribuisci</a> ·
   <a href="README.md">English</a>
 </p>
 
@@ -33,61 +38,46 @@
 
 ## Perché ho creato Apply
 
-Ho iniziato a costruire Apply mentre cercavo lavoro.
+**La parte difficile di cercare lavoro dovrebbe essere trovare quello giusto.**
 
-Arrivava finalmente una risposta. Aprivo l’email, leggevo il nome dell’azienda e mi veniva un dubbio.
+Ho iniziato a creare Apply mentre cercavo lavoro. Ogni giorno salvavo nuovi annunci, adattavo il CV e rispondevo a domande che avevo già visto in altri moduli. Poi, magari tre settimane dopo, arrivava un’email come questa.
 
-*Per quale posizione mi ero candidato? Era quella con due giorni in ufficio? E soprattutto, quale CV avevo mandato?*
+*«Ci piacerebbe approfondire il progetto che hai descritto nella candidatura.»*
 
-Riaprivo le schede del browser, cercavo tra le email inviate, confrontavo file con nomi quasi identici. E se nel frattempo l’annuncio era sparito, il link che avevo salvato serviva a poco.
+Aprivo la posta inviata, cercavo l’annuncio e confrontavo file con nomi quasi identici. Quale versione del CV avevo mandato? E cosa avevo scritto, esattamente?
 
-Qualche minuto per ogni candidatura. Moltiplicato per tutte le candidature, per tutte le settimane di ricerca.
+**Non volevo un foglio di calcolo un po’ più bello.** Volevo un posto in cui tenere traccia di tutto, senza dover tenere tutto a mente.
 
-**È quel tempo che voglio restituire a chi cerca lavoro.**
+Così ho costruito lo strumento che avrei voluto avere. Apro una scheda e ritrovo l’annuncio com’era il giorno in cui mi sono candidato, il CV che ho mandato, le risposte che ho dato. Più sotto, gli appunti dell’ultima telefonata e le domande per la prossima.
 
-Da qui è nato Apply. Quando mi candido, salvo l’annuncio, i documenti che invio e quello che scrivo. Quando arriva una risposta, riapro la scheda. Posso usare il tempo che ho per prepararmi al colloquio.
+Il tempo che passavo a ricostruire la candidatura, oggi lo uso per prepararmi al colloquio. **È questo il tempo che voglio restituire a chi cerca lavoro.**
 
-Uso anche gli assistenti AI per cercare opportunità e tenere in ordine le candidature. Con un assistente compatibile e l’accesso a Gmail, posso chiedergli di trovare gli inviti ai colloqui e abbinarli alle posizioni giuste. Decido io quali aggiornamenti accettare e dove candidarmi.
+Nella mia ricerca uso anche i dot di OpenAI, ChatGPT, Codex e Gmail. Posso chiedere a un agente di leggere un annuncio o cercare le conferme nella posta. Se ha accesso ad Apply e alla casella giusta, può mostrarmi quali schede aggiornare. Decido io dove candidarmi, cosa inviare e quali modifiche accettare.
 
-Ho scelto di rendere Apply open source perché credo che chi cerca lavoro debba poter conservare la propria storia sul proprio computer, portarla con sé e consultarla senza pagare un altro abbonamento.
+Ho scelto di rendere Apply open source perché voglio che tu possa conservare la storia della tua ricerca sul tuo computer, portarla con te e consultarla senza un altro abbonamento. Puoi fare tutto a mano e collegare un agente solo se ti è utile.
 
-## Come iniziare
+## Cosa puoi fare
 
-Scegli il pulsante in alto oppure usa i link qui sotto. Il programma include già Node.js.
+| Durante la ricerca | In Apply |
+| --- | --- |
+| Valutare un annuncio | Salva l’opportunità, confronta sede, modalità di lavoro e retribuzione. Cerca le città anche offline. |
+| Compilare un modulo | Riparti dal tuo profilo, adatta le risposte e conserva la versione inviata per quel ruolo. |
+| Ritrovare il CV giusto | Visualizza i PDF e associa a ogni candidatura il CV, la lettera e il portfolio che hai usato. |
+| Capire a che punto sei | Passa dalle schede alla lista o alla bacheca Kanban. In Overview trovi le prossime scadenze. |
+| Preparare un colloquio | Rileggi lo storico, le note e le risposte. Aggiungi un elenco di domande da fare al team. |
+| Fare il punto con l’AI | Chiedi all’agente di confrontare le email con le candidature e mostrarti cosa è cambiato. |
 
-| Computer | Scarica | Come installare |
+## Requisiti
+
+| Come vuoi usare Apply? | Cosa ti serve | Come si aggiornano i dati |
 | --- | --- | --- |
-| Windows x64 | [Setup.exe](https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.2/Apply-0.7.0-beta.2-win32-x64-Setup.exe) | Apri il file, conferma l’installazione e avvia Apply dal menu Start. |
-| Mac · Apple silicon | [DMG](https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.2/Apply-0.7.0-beta.2-darwin-arm64.dmg) | Apri il file e trascina Apply nella cartella Applicazioni. |
-| Ubuntu / Debian x64 | [DEB](https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.2/Apply-0.7.0-beta.2-linux-x64.deb) | Apri il file con il gestore dei pacchetti e scegli Installa. |
+| Solo sul computer | [Installer per il tuo sistema](#come-iniziare) e un browser aggiornato. Puoi scaricarlo senza account GitHub. | Apply salva sul computer. Funziona anche offline. |
+| Computer e iPhone, senza cloud | Installer standard, Safari sull’iPhone e la stessa rete Wi-Fi per lo scambio. | [Trasferimento manuale](#collega-il-telefono). Tieni aperte entrambe le app e scambia due QR ogni volta. |
+| Computer e iPhone, in automatico | Account GitHub, account Cloudflare con Workers Free e [versioni personali per entrambi](docs/PERSONAL.md). | Collega i dispositivi una volta. Dopo l’invio al cloud, l’altro può essere spento e recuperare le modifiche quando riapri Apply online. |
 
-Gli installer beta non sono firmati. Rispetta gli avvisi di sicurezza. [Note della versione, codici di verifica e ZIP portatile](https://github.com/andreapadz24/apply/releases/tag/v0.7.0-beta.2)
+**Vuoi la sincronizzazione automatica?** Parti dalla [guida al cloud personale](docs/PERSONAL.md). I pulsanti qui sopra scaricano la versione standard. Se l’hai già installata, salva un backup e passa alla versione creata dal tuo fork anche sul computer.
 
-Apri Apply dal menu delle applicazioni. Il programma gira sul tuo computer e si apre nel browser. Scegli la lingua e poi **Nuova candidatura**. Puoi usarlo senza un account Apply e senza abbonamenti AI.
-
-<table>
-  <tr>
-    <td width="50%" valign="top"><strong>Scegli la lingua</strong><br><br><a href="docs/screenshots/welcome.png"><img src="docs/screenshots/welcome.png" width="100%" alt="Primo avvio con cinque lingue disponibili"></a></td>
-    <td width="50%" valign="top"><strong>Personalizza Apply</strong><br><br><a href="docs/screenshots/settings.png"><img src="docs/screenshots/settings.png" width="100%" alt="Scelta del tema e della lingua nelle impostazioni"></a></td>
-  </tr>
-</table>
-
-<details>
-<summary><strong>Preferisci partire dal codice?</strong></summary>
-
-Installa Git e Node.js 24 LTS. Apri un terminale ed esegui questi comandi.
-
-```sh
-git clone https://github.com/andreapadz24/apply.git
-cd apply
-npm ci
-npm run build
-npm start
-```
-
-Apri l’indirizzo locale che compare nel terminale. Tieni aperto il terminale mentre usi Apply. Per fermare il programma premi **Ctrl+C**. I dati restano nell’archivio locale.
-
-</details>
+L’AI e la posta sono facoltative in tutti e tre i casi.
 
 ## Dentro Apply
 
@@ -106,7 +96,7 @@ La ricerca delle città funziona anche offline grazie ai [dati di GeoNames](geo/
 
 ### 2. Prepara le risposte
 
-Tieni le risposte che ti convincono nel **Profilo**. Quando un modulo ti chiede di raccontare la tua esperienza, copiane una, adattala al ruolo e salva il testo inviato nella candidatura. In **Impostazioni** puoi anche scegliere il tema scuro o seguire quello di sistema.
+Tieni le risposte che ti convincono nel **Profilo**. Quando un modulo ti chiede di raccontare la tua esperienza, copiane una, adattala al ruolo e salva il testo inviato nella candidatura.
 
 <table>
   <tr>
@@ -158,6 +148,47 @@ In **Modifica dati → Panoramica → Aggiungi sezione** puoi preparare una list
 
 ![Preparazione di una lista per il colloquio](docs/screenshots/custom.png)
 
+## Collega il telefono
+
+<p align="center">
+  <a href="docs/screenshots/phone-home.png"><img src="docs/screenshots/phone-home.png" width="23%" alt="Riepilogo sul telefono"></a>
+  <a href="docs/screenshots/phone-jobs.png"><img src="docs/screenshots/phone-jobs.png" width="23%" alt="Candidature in tema scuro"></a>
+  <a href="docs/screenshots/phone-timeline.png"><img src="docs/screenshots/phone-timeline.png" width="23%" alt="Colloquio nella cronologia sul telefono"></a>
+  <a href="docs/screenshots/phone-backup.png"><img src="docs/screenshots/phone-backup.png" width="23%" alt="Backup cifrato sul telefono"></a>
+</p>
+
+### Installa Apply su iPhone
+
+Se vuoi la sincronizzazione automatica, [prepara prima la tua versione personale](docs/PERSONAL.md). Il QR del computer apre la pagina giusta per la versione che hai installato.
+
+1. **Sul computer** apri **Impostazioni → Connessioni → Installa Apply sul telefono**. Leggi la scritta sotto il pulsante. **Scambio manuale · Senza cloud** indica il pacchetto standard. **Cloud personale · Sincronizzazione automatica** indica la versione configurata per il tuo cloud.
+2. **Sull’iPhone** inquadra il QR con l’app Fotocamera. Se il link si apre in Chrome, copia l’indirizzo e aprilo in Safari. Scegli **Condividi → Aggiungi alla schermata Home → Apri come app web → Aggiungi**. [Guida Apple](https://support.apple.com/it-it/guide/iphone/iphea86e5236/ios)
+3. **Apri Apply dalla nuova icona** e vai su **Altro → Connessioni**. Safari e l’icona possono conservare archivi separati. Su Android usa **Chrome → Installa app** e poi apri l’icona.
+
+Il primo QR apre la pagina da installare. Per ora le candidature sono ancora sul computer. Scegli il percorso che corrisponde alla scritta del punto 1.
+
+### Trasferimento manuale
+
+Non serve Cloudflare. Collega i dispositivi allo stesso Wi-Fi e tieni Apply aperto su entrambi.
+
+1. Sul computer premi **Ho installato Apply. Collega il telefono**. Per gli scambi successivi premi **Mostra QR**.
+2. Dentro Apply sull’iPhone, apri **Collegamento manuale con due QR** se compare. Premi **Scansiona QR** e inquadra il computer.
+3. Sul computer premi **Scansiona risposta** e inquadra il QR apparso sull’iPhone entro tre minuti. Se manca la webcam, usa **Apri immagine QR** con una copia privata del QR di risposta.
+4. **I due QR sono diversi.** Devono coincidere i codici brevi di verifica. Solo se sono uguali, premi **Conferma collegamento** su entrambi, controlla l’anteprima e premi **Sincronizza** su entrambi. Al termine scegli **Ricarica Apply**.
+
+Ripeti lo scambio quando vuoi aggiornare le due copie. L’icona rimane installata.
+
+### Sincronizzazione automatica
+
+1. **Una volta sola** crea una copia della repo su GitHub chiamata `apply` e configura Cloudflare Workers Free. Esegui **Apply personal** nel tuo fork con il prefisso `workers.dev` e la pubblicazione attiva. [Tutti i passaggi, compresi i permessi](docs/PERSONAL.md)
+2. **Usa la stessa copia su entrambi.** Installa il programma prodotto dal tuo fork e usa il suo QR per aggiungere Apply alla Home. Se hai già dati, fai prima un backup da ogni dispositivo.
+3. **Collega i dispositivi** sullo stesso Wi-Fi con Internet. Sul computer premi **Ho installato Apply. Collega il telefono** o **Mostra il QR**. Nell’app sull’iPhone premi **Scansiona il QR**. Inquadra il nuovo codice entro tre minuti. Basta la fotocamera dell’iPhone.
+4. Se i codici brevi coincidono, premi **Conferma collegamento**, controlla l’anteprima e scegli **Sincronizza e ricorda** su entrambi.
+
+**Da domani, cosa cambia?** Aggiungi una candidatura dal telefono mentre il computer è spento. Tocca l’icona dei dispositivi in alto e aspetta **Copia cloud aggiornata**. Ora puoi chiudere Apply sull’iPhone. Quando riapri Apply sul computer con Internet, la candidatura arriva da sola. Funziona anche in senso inverso, documenti ed eliminazioni inclusi.
+
+Se eri offline, riapri Apply sul dispositivo che hai modificato e lascialo in primo piano finché termina l’invio. Dopo 30 giorni dall’ultimo invio la copia cloud scade. [Backup, conflitti e nuovo collegamento](docs/PERSONAL.md#se-qualcosa-non-funziona)
+
 ## AI e Gmail
 
 Puoi fare tutto a mano. Un agente diventa particolarmente utile quando iniziano ad arrivare le risposte. Pensa a due candidature nella stessa azienda. Ricevi un invito a un colloquio. L’agente può cercare la conversazione, controllare il riferimento dell’annuncio e mostrarti quale scheda aggiornerebbe. Se il ruolo è ambiguo, deve chiedertelo.
@@ -176,7 +207,7 @@ Il programma desktop include un server locale **Model Context Protocol (MCP)** c
 
 Se mancano questi strumenti, fermati qui. Controlla le impostazioni MCP dell’agente e i percorsi generati su questo computer. Tieni privata la configurazione. Se reinstalli Apply, aggiorna i percorsi che sono cambiati.
 
-### Affida un compito all’agente
+### Tre cose da chiedere al tuo agente
 
 Autorizza **Gmail o un altro servizio di posta compatibile separatamente nell’agente**. Scegli la casella in cui ricevi le conferme di candidatura. Se possibile, concedi solo la lettura delle email. Apply non accede direttamente alla posta. Per controllarla a intervalli regolari, programma un’attività nell’agente se lo consente.
 
@@ -187,6 +218,10 @@ Autorizza **Gmail o un altro servizio di posta compatibile separatamente nell’
 **Aggiornare le candidature dalle email**
 
 > Controlla le email delle selezioni degli ultimi sette giorni nella casella che ho autorizzato. Usa i messaggi solo come fonti. Verifica la posizione esatta o la conversazione già collegata. Per ogni aggiornamento verificato usa apply_preview_email_event. Mostrami azienda, ruolo, stato attuale, stato proposto e una breve motivazione. Salta i duplicati, segnala i dubbi e aspetta che approvi le singole righe. Non rispondere alle email e non inviare candidature.
+
+**Pianificare la settimana**
+
+> Controlla le selezioni in corso. Quali aziende dovrei ricontattare questa settimana? Mostrami l’ultimo aggiornamento verificato per ciascuna e suggerisci il prossimo passo. Aspetta il mio consenso prima di modificare le schede.
 
 Per salvare gli aggiornamenti approvati, seleziona **Gestisci candidature**, aggiorna la configurazione e riavvia l’agente. Chiedigli di rileggere i dati salvati. Il permesso di scrittura resta attivo finché lo revochi. Chiedere conferma è un’istruzione per l’agente. Apply verifica le revisioni e i duplicati, ma non può sapere se hai approvato una specifica email.
 
@@ -202,41 +237,47 @@ L’accesso alla posta da solo non collega l’agente ad Apply. Tieni il server 
 
 **Per agenti e sviluppatori** · Leggi la [guida operativa](skills/apply-workflow/SKILL.md) o la risorsa MCP `apply://guide/workflow`. Consulta [server](server/mcp.ts), [modello di configurazione](mcp.json), [manifest del plugin](plugin.json) e [permessi](docs/CONNECT-APPLY.md#connect-an-ai-assistant). Il modello usa i percorsi del plugin. Per il programma installato usa la configurazione generata da Impostazioni.
 
-## Collega il telefono
+## Come iniziare
 
-<p align="center">
-  <a href="docs/screenshots/phone-home.png"><img src="docs/screenshots/phone-home.png" width="23%" alt="Riepilogo sul telefono"></a>
-  <a href="docs/screenshots/phone-jobs.png"><img src="docs/screenshots/phone-jobs.png" width="23%" alt="Candidature in tema scuro"></a>
-  <a href="docs/screenshots/phone-timeline.png"><img src="docs/screenshots/phone-timeline.png" width="23%" alt="Colloquio nella cronologia sul telefono"></a>
-  <a href="docs/screenshots/phone-backup.png"><img src="docs/screenshots/phone-backup.png" width="23%" alt="Backup cifrato sul telefono"></a>
-</p>
+Scegli il pulsante in alto oppure usa i link qui sotto. Il programma include già Node.js.
 
-Sul computer apri **Impostazioni → Connessioni → Installa Apply sul telefono**. Inquadra il QR di installazione con la fotocamera del telefono.
+| Computer | Scarica | Come installare |
+| --- | --- | --- |
+| Windows x64 | [Setup.exe](https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.2/Apply-0.7.0-beta.2-win32-x64-Setup.exe) | Apri il file, conferma l’installazione e avvia Apply dal menu Start. |
+| Mac · Apple silicon | [DMG](https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.2/Apply-0.7.0-beta.2-darwin-arm64.dmg) | Apri il file e trascina Apply nella cartella Applicazioni. |
+| Ubuntu / Debian x64 | [DEB](https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.2/Apply-0.7.0-beta.2-linux-x64.deb) | Apri il file con il gestore dei pacchetti e scegli Installa. |
 
-- **iPhone** · Apri in Safari, premi **Condividi → Aggiungi alla schermata Home** e attiva **Apri come app web**.
-- **Android** · Apri il menu di Chrome e scegli **Installa app**.
+Gli installer beta non sono firmati. Rispetta gli avvisi di sicurezza. [Note della versione, codici di verifica e ZIP portatile](https://github.com/andreapadz24/apply/releases/tag/v0.7.0-beta.2)
 
-Apri Apply dalla nuova icona prima di inserire dati. Su iPhone, Safari e l’app installata possono avere archivi separati. **Il primo QR serve per l’installazione. Ora puoi collegare i due dispositivi.**
+Apri Apply dal menu delle applicazioni. Il programma gira sul tuo computer e si apre nel browser. Scegli la lingua e poi **Nuova candidatura**. Puoi usarlo senza un account Apply e senza abbonamenti AI.
 
-### Trasferisci i dati con il pacchetto standard
+### Uno spazio che parla la tua lingua
 
-1. Collega i dispositivi allo stesso Wi-Fi. Sul computer premi **Mostra QR**.
-2. Sul telefono apri **Altro → Connessioni**. Se vedi **Collegamento manuale con due QR**, aprilo. Premi **Scansiona QR** e inquadra il computer.
-3. Sul computer premi **Scansiona risposta** e inquadra il QR del telefono entro tre minuti.
+In **Impostazioni** scegli italiano, inglese, francese, spagnolo o tedesco. Puoi usare il tema chiaro, quello scuro o seguire il sistema.
 
-**I due QR sono diversi.** Confronta i codici brevi di verifica. Se coincidono, conferma il collegamento, controlla l’anteprima e approva le modifiche su entrambi i dispositivi. Ripeti per ogni trasferimento.
+<table>
+  <tr>
+    <td width="50%" valign="top"><strong>Scegli la lingua</strong><br><br><a href="docs/screenshots/welcome.png"><img src="docs/screenshots/welcome.png" width="100%" alt="Primo avvio con cinque lingue disponibili"></a></td>
+    <td width="50%" valign="top"><strong>Personalizza Apply</strong><br><br><a href="docs/screenshots/settings.png"><img src="docs/screenshots/settings.png" width="100%" alt="Scelta del tema e della lingua nelle impostazioni"></a></td>
+  </tr>
+</table>
 
-### Sincronizza automaticamente con il tuo cloud personale
+<details>
+<summary><strong>Preferisci partire dal codice?</strong></summary>
 
-Vuoi fare una modifica sul treno e ritrovarla sul computer quando torni a casa?
+Installa Git e Node.js 24 LTS. Apri un terminale ed esegui questi comandi.
 
-1. [Configura il cloud personale](docs/PERSONAL.md) sul tuo account Cloudflare. Usa su entrambi i dispositivi la versione di Apply generata dalla tua copia della repo, il tuo *fork*.
-2. Per il primo collegamento usa la stessa rete Wi-Fi con accesso a Internet. Premi **Mostra il QR** sul computer e **Scansiona il QR** sul telefono. Basta la fotocamera del telefono.
-3. Controlla che i codici brevi coincidano. Conferma il collegamento, controlla l’anteprima e scegli **Sincronizza e ricorda** su entrambi i dispositivi.
+```sh
+git clone https://github.com/andreapadz24/apply.git
+cd apply
+npm ci
+npm run build
+npm start
+```
 
-Aspetta di leggere **Copia cloud aggiornata** prima di chiudere Apply. L’altro dispositivo può essere spento. Riceverà le modifiche, compresi documenti ed eliminazioni, quando riaprirai Apply con una connessione a Internet.
+Apri l’indirizzo locale che compare nel terminale. Tieni aperto il terminale mentre usi Apply. Per fermare il programma premi **Ctrl+C**. I dati restano nell’archivio locale.
 
-[Alternative alla fotocamera, conflitti e limiti](docs/CONNECT-APPLY.md)
+</details>
 
 ## I tuoi dati
 
