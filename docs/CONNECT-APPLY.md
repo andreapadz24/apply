@@ -4,7 +4,9 @@ Apply works manually with no account, central database or AI subscription. All r
 
 ## Connect a phone and computer
 
-For automatic sync, follow [the personal setup guide](PERSONAL.md#english) first. Manual builds use the two-code option below.
+**Downloaded the standard installer?** Use [manual pairing with two QR codes](#manual-pairing-with-two-qr-codes) for every transfer. Automatic sync requires [a personal build with your own Worker](PERSONAL.md#english) on both devices.
+
+### Pair a personal build
 
 Use the same Wi-Fi with Internet access and open Apply in the browser or installation you plan to use every day.
 
@@ -31,7 +33,7 @@ Start on the same Wi-Fi. On different networks the optional STUN setting can att
 
 **New pair** — choose **Sync and remember** in the single-scan flow on both devices to enable encrypted cloud sync. Use the same Wi-Fi with Internet access for the initial direct exchange. With a previous version on either device, the pair stays in direct mode.
 
-**Already paired** — update both browsers, open Connections on both while on the same Wi-Fi and choose **Enable cloud sync** on each. Keep both open until the encrypted copy is up to date. No additional QR is required. Manual pairs can opt into direct reconnection using the checkbox on both previews. Direct mode still needs both apps open together.
+**Already paired** — update both browsers, open Connections on both while on the same Wi-Fi and choose **Enable cloud sync** on each. Keep both open until the encrypted copy is up to date. No additional QR is required. The direct reconnection checkbox is available only when both builds have a pairing service configured. Standard desktop downloads have no pairing service. Direct mode still needs both apps open together.
 
 - Select the devices button next to the theme switch and wait for **Cloud copy up to date** before closing. Choose **Manage devices** to open Connections. This confirms the server copy. The other device can be powered off and will fetch the changes when Apply next opens online. Keep using the same profile or Home Screen installation. A suspended iOS app cannot guarantee an unfinished upload. After an offline edit, reopen online and wait for green.
 - While open, Apply checks for local edits every 2.5 seconds and for remote changes about every 12 seconds. In-app saves trigger a check immediately. Each change can transfer the full archive, including documents and deletions, over mobile data. An encrypted copy is limited to 72 MiB. Keep an independent backup.
