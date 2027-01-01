@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0-beta.4
+
+- Update React and React DOM together to 19.3.1 and check that the client loads before shipping.
+- Update Base UI to 1.10.0 and verify that dropdowns keep their accessible label and selected form value.
+- Upgrade to TypeScript 7.1.2 and keep the translation checks working with its new compiler API.
+
 ## 0.7.0-beta.3
 
 - Set up a personal Cloudflare Worker and phone installation page from Settings → Connections on desktop.
