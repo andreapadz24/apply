@@ -9,13 +9,13 @@
 </p>
 
 <p align="center">
-  <strong>Download Apply</strong> · <a href="https://github.com/andreapadz24/apply/releases/tag/v0.7.0-beta.3">0.7.0-beta.3</a><br>
+  <strong>Download Apply</strong> · <a href="https://github.com/andreapadz24/apply/releases/tag/v0.7.0-beta.4">0.7.0-beta.4</a><br>
   <sub>Unsigned preview · Use fictional data only</sub>
 </p>
 <p align="center">
-  <a href="https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.3/Apply-0.7.0-beta.3-win32-x64-Setup.exe"><img src="docs/download/windows.svg" width="202" alt="Download Apply for Windows x64"></a>
-  <a href="https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.3/Apply-0.7.0-beta.3-darwin-arm64.dmg"><img src="docs/download/mac.svg" width="202" alt="Download Apply for macOS · Apple silicon"></a>
-  <a href="https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.3/Apply-0.7.0-beta.3-linux-x64.deb"><img src="docs/download/linux.svg" width="202" alt="Download Apply for Linux · Debian / Ubuntu x64"></a>
+  <a href="https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.4/Apply-0.7.0-beta.4-win32-x64-Setup.exe"><img src="docs/download/windows.svg" width="202" alt="Download Apply for Windows x64"></a>
+  <a href="https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.4/Apply-0.7.0-beta.4-darwin-arm64.dmg"><img src="docs/download/mac.svg" width="202" alt="Download Apply for macOS · Apple silicon"></a>
+  <a href="https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.4/Apply-0.7.0-beta.4-linux-x64.deb"><img src="docs/download/linux.svg" width="202" alt="Download Apply for Linux · Debian / Ubuntu x64"></a>
 </p>
 <p align="center">
   <sub>Standard download · Manual phone transfers · <a href="docs/PERSONAL.md#english">Set up automatic sync</a></sub>
@@ -79,7 +79,7 @@ Use the standard installer and Safari on iPhone. On the same Wi-Fi, open both ap
 
 **Computer and iPhone with automatic sync**
 
-In **0.7.0-beta.3**, [set up your own cloud in Apply](docs/PERSONAL.md#english) using a Cloudflare Workers Free account. Pair once. After a successful upload, the other device can stay off until you open Apply online. Beta.2 still uses the advanced setup.
+In **0.7.0-beta.4**, [set up your own cloud in Apply](docs/PERSONAL.md#english) using a Cloudflare Workers Free account. Pair once. After a successful upload, the other device can stay off until you open Apply online. Beta.2 still uses the advanced setup.
 
 Already using Apply? Back up each device before adding the new phone icon. AI and email access are optional in all three setups.
 
@@ -247,11 +247,11 @@ Choose your installer above or use the links below. The download includes Node.j
 
 | Computer | Download | Install |
 | --- | --- | --- |
-| Windows x64 | [Setup.exe](https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.3/Apply-0.7.0-beta.3-win32-x64-Setup.exe) | Open the installer, confirm installation and use the Start menu. |
-| Mac · Apple silicon | [DMG](https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.3/Apply-0.7.0-beta.3-darwin-arm64.dmg) | Open the disk image and drag Apply into Applications. |
-| Ubuntu / Debian x64 | [DEB](https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.3/Apply-0.7.0-beta.3-linux-x64.deb) | Open with your package manager and choose Install. |
+| Windows x64 | [Setup.exe](https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.4/Apply-0.7.0-beta.4-win32-x64-Setup.exe) | Open the installer, confirm installation and use the Start menu. |
+| Mac · Apple silicon | [DMG](https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.4/Apply-0.7.0-beta.4-darwin-arm64.dmg) | Open the disk image and drag Apply into Applications. |
+| Ubuntu / Debian x64 | [DEB](https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.4/Apply-0.7.0-beta.4-linux-x64.deb) | Open with your package manager and choose Install. |
 
-These beta installers are unsigned. Respect OS warnings. [Release notes, checksums and portable ZIP](https://github.com/andreapadz24/apply/releases/tag/v0.7.0-beta.3)
+These beta installers are unsigned. Respect OS warnings. [Release notes, checksums and portable ZIP](https://github.com/andreapadz24/apply/releases/tag/v0.7.0-beta.4)
 
 Open Apply from your applications menu. It runs locally and opens in your browser. Choose a language, then **New application**. No Apply account or AI subscription is required.
 
