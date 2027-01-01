@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.7.0-beta.3 (unreleased)
+## 0.7.0-beta.3
 
 - Set up a personal Cloudflare Worker and phone installation page from Settings → Connections on desktop.
 - Verify activation before pairing and resume delayed activation without another upload. Existing manual and preconfigured builds remain available.

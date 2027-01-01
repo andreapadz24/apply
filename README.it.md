@@ -9,13 +9,13 @@
 </p>
 
 <p align="center">
-  <strong>Scarica Apply</strong> · <a href="https://github.com/andreapadz24/apply/releases/tag/v0.7.0-beta.2">0.7.0-beta.2</a><br>
+  <strong>Scarica Apply</strong> · <a href="https://github.com/andreapadz24/apply/releases/tag/v0.7.0-beta.3">0.7.0-beta.3</a><br>
   <sub>Beta senza firma digitale · Usa solo dati fittizi</sub>
 </p>
 <p align="center">
-  <a href="https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.2/Apply-0.7.0-beta.2-win32-x64-Setup.exe"><img src="docs/download/windows.svg" width="202" alt="Scarica Apply per Windows x64"></a>
-  <a href="https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.2/Apply-0.7.0-beta.2-darwin-arm64.dmg"><img src="docs/download/mac.svg" width="202" alt="Scarica Apply per macOS · Apple silicon"></a>
-  <a href="https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.2/Apply-0.7.0-beta.2-linux-x64.deb"><img src="docs/download/linux.svg" width="202" alt="Scarica Apply per Linux · Debian / Ubuntu x64"></a>
+  <a href="https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.3/Apply-0.7.0-beta.3-win32-x64-Setup.exe"><img src="docs/download/windows.svg" width="202" alt="Scarica Apply per Windows x64"></a>
+  <a href="https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.3/Apply-0.7.0-beta.3-darwin-arm64.dmg"><img src="docs/download/mac.svg" width="202" alt="Scarica Apply per macOS · Apple silicon"></a>
+  <a href="https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.3/Apply-0.7.0-beta.3-linux-x64.deb"><img src="docs/download/linux.svg" width="202" alt="Scarica Apply per Linux · Debian / Ubuntu x64"></a>
 </p>
 <p align="center">
   <sub>Download standard · Scambio manuale con il telefono · <a href="docs/PERSONAL.md">Attiva la sincronizzazione automatica</a></sub>
@@ -247,11 +247,11 @@ Scegli il pulsante in alto oppure usa i link qui sotto. Il programma include gi�
 
 | Computer | Scarica | Come installare |
 | --- | --- | --- |
-| Windows x64 | [Setup.exe](https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.2/Apply-0.7.0-beta.2-win32-x64-Setup.exe) | Apri il file, conferma l’installazione e avvia Apply dal menu Start. |
-| Mac · Apple silicon | [DMG](https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.2/Apply-0.7.0-beta.2-darwin-arm64.dmg) | Apri il file e trascina Apply nella cartella Applicazioni. |
-| Ubuntu / Debian x64 | [DEB](https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.2/Apply-0.7.0-beta.2-linux-x64.deb) | Apri il file con il gestore dei pacchetti e scegli Installa. |
+| Windows x64 | [Setup.exe](https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.3/Apply-0.7.0-beta.3-win32-x64-Setup.exe) | Apri il file, conferma l’installazione e avvia Apply dal menu Start. |
+| Mac · Apple silicon | [DMG](https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.3/Apply-0.7.0-beta.3-darwin-arm64.dmg) | Apri il file e trascina Apply nella cartella Applicazioni. |
+| Ubuntu / Debian x64 | [DEB](https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.3/Apply-0.7.0-beta.3-linux-x64.deb) | Apri il file con il gestore dei pacchetti e scegli Installa. |
 
-Gli installer beta non sono firmati. Rispetta gli avvisi di sicurezza. [Note della versione, codici di verifica e ZIP portatile](https://github.com/andreapadz24/apply/releases/tag/v0.7.0-beta.2)
+Gli installer beta non sono firmati. Rispetta gli avvisi di sicurezza. [Note della versione, codici di verifica e ZIP portatile](https://github.com/andreapadz24/apply/releases/tag/v0.7.0-beta.3)
 
 Apri Apply dal menu delle applicazioni. Il programma gira sul tuo computer e si apre nel browser. Scegli la lingua e poi **Nuova candidatura**. Puoi usarlo senza un account Apply e senza abbonamenti AI.
 
