@@ -69,15 +69,19 @@ Ho scelto di rendere Apply open source perché voglio che tu possa conservare la
 
 ## Requisiti
 
-| Come vuoi usare Apply? | Cosa ti serve | Come si aggiornano i dati |
-| --- | --- | --- |
-| Solo sul computer | [Installer per il tuo sistema](#come-iniziare) e un browser aggiornato. Puoi scaricarlo senza account GitHub. | Apply salva sul computer. Funziona anche offline. |
-| Computer e iPhone, senza cloud | Installer standard, Safari sull’iPhone e la stessa rete Wi-Fi per lo scambio. | [Trasferimento manuale](#collega-il-telefono). Tieni aperte entrambe le app e scambia due QR ogni volta. |
-| Computer e iPhone, in automatico | Account GitHub, account Cloudflare con Workers Free e [versioni personali per entrambi](docs/PERSONAL.md). | Collega i dispositivi una volta. Dopo l’invio al cloud, l’altro può essere spento e recuperare le modifiche quando riapri Apply online. |
+**Solo sul computer**
 
-**Vuoi la sincronizzazione automatica?** Parti dalla [guida al cloud personale](docs/PERSONAL.md). I pulsanti qui sopra scaricano la versione standard. Se l’hai già installata, salva un backup e passa alla versione creata dal tuo fork anche sul computer.
+[Scarica il programma](#come-iniziare) e usa un browser aggiornato. Puoi scaricarlo senza account GitHub. Apply salva sul computer e funziona anche offline.
 
-L’AI e la posta sono facoltative in tutti e tre i casi.
+**Computer e iPhone con trasferimento manuale**
+
+Usa il pacchetto standard e Safari sull’iPhone. Per aggiornare le due copie, apri entrambe le app sullo stesso Wi-Fi e [scambia due QR](#trasferimento-manuale) ogni volta. Non serve Cloudflare.
+
+**Computer e iPhone con sincronizzazione automatica**
+
+Ti servono un account GitHub, un account Cloudflare con Workers Free e le [versioni personali per entrambi i dispositivi](docs/PERSONAL.md). Li colleghi una sola volta. Dopo l’invio al cloud, l’altro dispositivo può restare spento fino alla prossima apertura di Apply con Internet.
+
+Hai già installato la versione standard? Fai un backup su ogni dispositivo prima di passare alle app del tuo fork. L’AI e la posta sono facoltative in tutti e tre i casi.
 
 ## Dentro Apply
 

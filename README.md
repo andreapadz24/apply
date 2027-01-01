@@ -69,15 +69,19 @@ I made Apply open source so you can keep your job history on your computer, take
 
 ## Requirements
 
-| How do you want to use Apply? | What you need | How updates work |
-| --- | --- | --- |
-| Computer only | [An installer for your system](#get-started) and a current browser. No GitHub login required to download. | Apply saves on your computer and works offline. |
-| Computer and iPhone, no cloud | The standard installer, Safari on the iPhone and the same Wi-Fi for transfers. | [Manual transfer](#connect-your-phone). Open both apps and exchange two QR codes each time. |
-| Computer and iPhone, automatic sync | GitHub, a Cloudflare Workers Free account and [personal builds for both devices](docs/PERSONAL.md#english). | Pair once. After a successful upload, the other device can stay off until you open Apply online. |
+**Computer only**
 
-**Want automatic sync?** Start with the [personal cloud guide](docs/PERSONAL.md#english). The buttons above download the standard edition. If you already installed it, make a backup and switch to your fork’s build on the computer too.
+[Download the installer](#get-started) and open Apply in a current browser. No GitHub login is needed. Apply saves locally and works offline.
 
-AI and email access are optional in all three setups.
+**Computer and iPhone with manual transfers**
+
+Use the standard installer and Safari on iPhone. On the same Wi-Fi, open both apps and [exchange two QR codes](#manual-transfer) whenever you want to transfer changes. No Cloudflare account required.
+
+**Computer and iPhone with automatic sync**
+
+You need GitHub, Cloudflare Workers Free and [personal builds for both devices](docs/PERSONAL.md#english). Pair once. After a successful upload, the other device can stay off until you open Apply online.
+
+Already installed the standard download? Back up each device before switching to your fork’s builds. AI and email access are optional in all three setups.
 
 ## Inside Apply
 
