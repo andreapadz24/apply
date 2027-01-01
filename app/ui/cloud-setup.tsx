@@ -3,6 +3,7 @@ import {ArrowUpRight,Check,ChevronRight,Cloud,X} from 'lucide-react';
 import {tr} from '../../lib/apply/i18n';
 import {ConnectionNotice,ConnectionProgress} from './connection-elements';
 
+const workers='https://dash.cloudflare.com/?to=/:account/workers-and-pages';
 const tokens='https://dash.cloudflare.com/?to=/:account/api-tokens';
 const template=tokens+'&permissionGroupKeys='+encodeURIComponent(JSON.stringify([{key:'workers_scripts',type:'edit'}]))+'&name=Apply';
 type Account={id:string;name:string};
@@ -63,7 +64,7 @@ export function CloudSetup({close}:{close:()=>void}){
     {accounts.length===1?<strong>{accounts[0].name}</strong>:<select value={account} disabled={!!busy} onChange={e=>{setAccount(e.target.value);setFree(false);setError('');}}>{accounts.map(a=><option key={a.id} value={a.id}>{a.name}</option>)}</select>}
    </label>
    <p>{tr('Apply crea il servizio di sincronizzazione e una pagina pubblica per installare l’app. Nessuna candidatura verrà inviata in questo passaggio.')}</p>
-   <a className="connection-doc-link" href={'https://dash.cloudflare.com/'+account+'/workers-and-pages'} target="_blank" rel="noreferrer">{tr('Controlla il piano su Cloudflare')} <ArrowUpRight size={15}/></a>
+   <a className="connection-doc-link" href={workers} target="_blank" rel="noreferrer">{tr('Controlla il piano su Cloudflare')} <ArrowUpRight size={15}/></a>
    <label className="device-check"><input type="checkbox" checked={free} disabled={!!busy} onChange={e=>setFree(e.target.checked)}/>{tr('Ho verificato che questo account usa Workers Free.')}</label>
    <p className="connection-caption">{tr('Apply non attiva piani a pagamento. Se esaurisci la quota gratuita, la sincronizzazione può fermarsi.')}</p>
   </>}
@@ -72,7 +73,7 @@ export function CloudSetup({close}:{close:()=>void}){
    <a className="connection-doc-link" href={tokens} target="_blank" rel="noreferrer">{tr('Revoca il token Apply su Cloudflare')} <ArrowUpRight size={15}/></a>
    <p className="connection-caption">{tr('Se hai già Apply sul telefono, fai un backup prima di cambiare icona. La nuova app ha un archivio separato.')}</p>
   </>}
-  {error&&<ConnectionNotice tone="error">{message(error)}{error==='domain'&&<p><a className="connection-doc-link" href={'https://dash.cloudflare.com/'+account+'/workers-and-pages'} target="_blank" rel="noreferrer">Workers & Pages ↗</a></p>}</ConnectionNotice>}
+  {error&&<ConnectionNotice tone="error">{message(error)}{error==='domain'&&<p><a className="connection-doc-link" href={workers} target="_blank" rel="noreferrer">Workers & Pages ↗</a></p>}</ConnectionNotice>}
   {busy?<ConnectionNotice tone="loading">{busy==='publish'?tr('Preparo e verifico la tua app. Tieni aperta questa pagina…'):tr('Verifica in corso…')}</ConnectionNotice>:
    <div className="cloud-actions">
     {(step===1||step===2)&&<button type="button" className="button secondary" onClick={restart}>{tr('Indietro')}</button>}
