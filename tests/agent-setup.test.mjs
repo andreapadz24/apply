@@ -18,6 +18,8 @@ test('generated setup preserves exact local paths, defaults read-only and requir
  assert.match(agentSetupCommand(fixture,'codex',true),/^codex mcp add apply /);
  assert.match(agentSetupCommand(fixture,'codex',true),/--env 'APPLY_DATA_DIR=\/home\/Sample User\/Apply data'/);
  assert.match(agentSetupCommand(fixture,'gemini',false),/^gemini mcp add --scope user --transport stdio /);
+ assert.match(agentSetupCommand(fixture,'claude-code',false),/--env 'APPLY_MCP_WRITE=0' --transport stdio apply -- '/);
+ assert.equal(agentSetupCommand(fixture,'claude',false),null);
  assert.equal(agentSetupCommand(fixture,'grok',true),null);
  assert.equal(agentSetupCommand(fixture,'muse',true),null);
 });

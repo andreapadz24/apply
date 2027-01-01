@@ -9,9 +9,11 @@ import {SortableItems} from "./sortable";
 /** Natural height textareas with a ResizeObserver fallback, without internal scroll. */
 export function GrowingText({value,...props}:TextareaHTMLAttributes<HTMLTextAreaElement>&{value:string}){
  const ref=useRef<HTMLTextAreaElement>(null);
- useLayoutEffect(()=>{const el=ref.current;if(!el)return;let width=el.offsetWidth;
-  function fit(){if(!el)return;el.style.height="auto";const style=getComputedStyle(el);el.style.height=(el.scrollHeight+parseFloat(style.borderTopWidth||"0")+parseFloat(style.borderBottomWidth||"0"))+"px";}
-  fit();const observer=new ResizeObserver(()=>{const w=el.offsetWidth;if(w!==width){width=w;fit();}});observer.observe(el);return()=>observer.disconnect();
+ useLayoutEffect(()=>{const el=ref.current;if(!el)return;let width=el.offsetWidth,frame=0;
+  function fit(){if(!el||!el.offsetWidth)return;el.style.height="auto";const style=getComputedStyle(el);el.style.height=(el.scrollHeight+parseFloat(style.borderTopWidth||"0")+parseFloat(style.borderBottomWidth||"0"))+"px";}
+  // A dialog starts hidden; fit after its width becomes measurable. Defer writes
+  // out of the ResizeObserver delivery cycle to avoid resize-loop warnings.
+  fit();const observer=new ResizeObserver(()=>{const w=el.offsetWidth;if(w!==width){width=w;cancelAnimationFrame(frame);frame=requestAnimationFrame(fit);}});observer.observe(el);return()=>{observer.disconnect();cancelAnimationFrame(frame);};
  },[value]);
  return <textarea {...props} className={"profile-grow "+(props.className??"")} ref={ref} value={value} rows={props.rows??1}/>;
 }

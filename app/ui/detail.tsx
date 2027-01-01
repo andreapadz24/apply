@@ -144,6 +144,10 @@ function HeroFacts({app,edit}:{app:Application;edit:(target?:EditTarget)=>void})
     <article className="hero-fact hero-fact-date"><div className="hero-fact-top"><span className="hero-fact-icon"><CalendarCheck size={28}/></span><div><span className="hero-fact-label">{isOpportunity(app)?tr("Contratto"):tr("Data candidatura")}</span><strong className="hero-fact-value">{isOpportunity(app)?app.employmentType||tr("Non dichiarato"):formatDay(app.appliedDate)}</strong></div>{fieldEditButton(edit,"selection","")}</div>{!isOpportunity(app)&&app.employmentType&&<span className="hero-fact-meta">{app.employmentType}</span>}</article>
   </div>;
 }
+function ReadingParagraph({text}:{text:string}){
+  const match=text.match(/^([\p{L}][\p{L}\p{M} /&()-]{1,28}:)(\s+)([\s\S]+)$/u);
+  return <p>{match?<><strong className="overview-prose-label">{match[1]}</strong>{match[2]}{match[3]}</>:text}</p>;
+}
 function AtAGlance({ app, edit, answers }: { app: Application; edit: (target?:EditTarget) => void; answers:ReactNode }) {
   const modules=parseOverviewModules(app.overviewLayout).filter(m=>!m.hidden);
   const {chunks,referenceUrl}=descriptionReading(app);
@@ -152,10 +156,17 @@ function AtAGlance({ app, edit, answers }: { app: Application; edit: (target?:Ed
   if(city&&workDetails.toLocaleLowerCase().startsWith(city.toLocaleLowerCase()+","))workDetails=workDetails.slice(city.length+1).trim().replace(/^./,v=>v.toUpperCase());
   const payRows=[{label:tr("Bonus e commissioni"),value:app.bonus,Icon:Wallet,tone:"green"},{label:tr("Equity"),value:app.equity,Icon:CircleDollarSign,tone:"purple"},{label:tr("Benefit"),value:app.benefits,Icon:Gift,tone:"blue"},{label:tr("Dettagli della retribuzione"),value:app.compensationNotes,Icon:FileText,tone:"green"}].filter(r=>r.value?.trim());
   function moduleContent(m:OverviewModule){
-    if(m.id==="role")return <div className="overview-module-prose">{chunks.length?chunks.map((chunk,i)=><p key={i}>{chunk}</p>):<p className="overview-module-empty">{tr("Descrizione non ancora archiviata.")}</p>}{!safeHttpUrl(app.jobUrl)&&referenceUrl&&<a href={referenceUrl} target="_blank" rel="noreferrer" className="role-ref-only"><ExternalLink size={14}/> {tr("Annuncio di riferimento")}</a>}</div>;
+    if(m.id==="role")return <div className="overview-module-prose">{chunks.length?chunks.map((chunk,i)=><ReadingParagraph key={i} text={chunk}/>):<p className="overview-module-empty">{tr("Descrizione non ancora archiviata.")}</p>}{!safeHttpUrl(app.jobUrl)&&referenceUrl&&<a href={referenceUrl} target="_blank" rel="noreferrer" className="role-ref-only"><ExternalLink size={14}/> {tr("Annuncio di riferimento")}</a>}</div>;
     if(m.id==="compensation")return payRows.length?<div className="overview-pay-list">{payRows.map(({label,value,Icon,tone})=><div key={label} className={"overview-pay-row pay-"+tone}><span className="overview-pay-icon"><Icon size={20}/></span><div><h3>{label}</h3><p>{value}</p></div></div>)}</div>:<p className="overview-module-empty">{tr("Bonus e benefit non ancora indicati.")}</p>;
     if(m.id==="work")return <div className="overview-module-prose"><p className={!workDetails?"overview-module-empty":undefined}>{workDetails||tr("Nessuna condizione aggiuntiva indicata.")}</p></div>;
-    return <div className="overview-module-prose"><p className={!m.body?.trim()?"overview-module-empty":undefined}>{m.body?.trim()||tr("Sezione ancora vuota.")}</p></div>;
+    const value=m.body?.trim()??"";
+    if(!value)return <p className="overview-module-empty">{tr("Sezione ancora vuota.")}</p>;
+    if(m.kind==="date"||m.kind==="datetime")return <div className="module-value"><time dateTime={value}>{m.kind==="date"?formatDay(value):formatMoment(value)}</time></div>;
+    if(m.kind==="number")return <div className="module-value module-value-number">{value}</div>;
+    if(m.kind==="boolean")return <div className="module-value"><span className={"module-value-choice "+(value==="yes"?"choice-yes":"choice-no")}>{value==="yes"&&<Check size={17}/>} {value==="yes"?tr("Sì"):tr("No")}</span></div>;
+    if(m.kind==="link"){const url=safeHttpUrl(value);if(url)return <a className="module-value-link" href={url} target="_blank" rel="noopener noreferrer"><ExternalLink size={17}/><span>{value}</span></a>;}
+    if(m.kind==="list")return <ul className="module-value-list">{value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map((x,i)=><li key={i}>{x}</li>)}</ul>;
+    return <div className="overview-module-prose"><p>{value}</p></div>;
   }
   return <div className="overview-module-grid">
     {!modules.some(m=>m.id==="role")&&answers}

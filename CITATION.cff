@@ -6,6 +6,6 @@ authors:
   - family-names: "Padolecchia"
     given-names: "Andrea"
     alias: "andreapadz24"
-version: "0.7.0-beta.1"
+version: "0.7.0-beta.2"
 repository-code: "https://github.com/andreapadz24/apply"
 license: MIT
