@@ -2,7 +2,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import ts from 'typescript';
+import {API} from 'typescript/sync';
+import {isCallExpression,isIdentifier,isStringLiteral} from 'typescript/ast';
 
 const locales=['en','fr','es','de'];
 const catalog=Object.fromEntries(locales.map(l=>[l,JSON.parse(fs.readFileSync(new URL('../app/i18n/'+l+'.json',import.meta.url),'utf8'))]));
@@ -22,14 +23,22 @@ test('Every language has matching keys, nonempty copy, valid UTF-8 and preserved
 });
 test('Every literal translation call has a catalog entry',()=>{
  const keys=new Set(Object.keys(catalog.en).map(canonical)),missing=[];
+ const api=new API();
  const walk=p=>{for(const entry of fs.readdirSync(p,{withFileTypes:true})){
   const q=path.join(p,entry.name);if(entry.isDirectory())walk(q);else if(/\.tsx?$/.test(q)){
-   const a=ts.createSourceFile(q,fs.readFileSync(q,'utf8'),ts.ScriptTarget.Latest,true);
-   const visit=n=>{if(ts.isCallExpression(n)&&ts.isIdentifier(n.expression)&&n.expression.text==='tr'&&n.arguments.length&&ts.isStringLiteral(n.arguments[0])&&!keys.has(canonical(n.arguments[0].text)))missing.push(q+': '+n.arguments[0].text);ts.forEachChild(n,visit)};
-   visit(a);
+   const file=api.createSourceFile(q,fs.readFileSync(q,'utf8'));
+   const visit=node=>{
+    if(isCallExpression(node)&&isIdentifier(node.expression)&&node.expression.text==='tr'){
+     const key=node.arguments[0];
+     if(key&&isStringLiteral(key)&&!keys.has(canonical(key.text)))missing.push(q+': '+key.text);
+    }
+    node.forEachChild(visit);
+   };
+   try{visit(file.sourceFile);}finally{file.dispose();}
   }
  }};
- walk('app');walk('lib');assert.deepEqual(missing,[]);
+ try{walk('app');walk('lib');}finally{api.close();}
+ assert.deepEqual(missing,[]);
 });
 test("Dynamic opportunity group labels and status messages are localized",()=>{const keys=["Priorità alta","Interessanti","Altre opportunità","Dettagli: {0}, {1}","Dall’archivio","Salvataggio…","Caricamento…","Esportazione…"];for(const locale of locales)for(const key of keys)assert.ok(catalog[locale][key],locale+": "+key);});
 import {build} from "esbuild";
