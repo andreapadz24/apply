@@ -6,7 +6,10 @@ const allowed=(origin,env)=>(!!origin&&origin===env.APPLY_PAGES_ORIGIN)||/^http:
 
 export default {
  fetch(req,env){
-  if(new URL(req.url).pathname.startsWith('/v2')&&allowed(req.headers.get('Origin'),env))return cloudRequest(req,env);
+  // A phone installed on the Worker itself can omit Origin on same-origin GET.
+  const source=req.headers.get('Origin');
+  const localRead=req.method==='GET'&&!req.headers.has('Origin')&&req.headers.get('Sec-Fetch-Site')==='same-origin'&&new URL(req.url).origin===env.APPLY_PAGES_ORIGIN;
+  if(new URL(req.url).pathname.startsWith('/v2')&&(allowed(source,env)||localRead))return cloudRequest(req,env);
   const [version,room,side,extra]=protocols(req);
   const url=new URL(req.url);
   if(req.method!=='GET'||url.pathname!=='/v1'||url.search||!allowed(req.headers.get('Origin'),env)||

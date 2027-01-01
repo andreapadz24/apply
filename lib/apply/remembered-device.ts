@@ -41,8 +41,8 @@ export async function openSignal(link:Link,session:string,packet:ArrayBuffer){
 }
 
 // An existing enrollment must never follow an installer to a different cloud.
-declare const __APPLY_PAIR_SERVICE__:string;
-const trustDatabase='apply-trust-v1:'+(typeof __APPLY_PAIR_SERVICE__==='string'?__APPLY_PAIR_SERVICE__:'');
+import {endpoint} from './pair-endpoint.ts';
+const trustDatabase='apply-trust-v1:'+endpoint;
 const storeName='devices';
 export async function linkStorage(value?:Link|null,replaceRoom?:string):Promise<Link|null>{
  const db=await new Promise<IDBDatabase>((resolve,reject)=>{

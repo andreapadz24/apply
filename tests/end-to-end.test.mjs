@@ -42,6 +42,11 @@ test("Standalone HTTP + actual MCP stdio share one private database safely",{tim
  try{
   await start();
   assert.equal((await fetch(base+"/api/workspace")).status,401);
+  await req("cloud-setup","GET",undefined,400);
+  await req("cloud-setup","POST",{action:"status"},403,{origin:"https://other.invalid"});
+  await req("cloud-setup","POST",{action:"status"},401,{cookie:""});
+  await req("cloud-setup","POST",{action:"status"},400,{"content-type":"text/plain"});
+  await req("cloud-setup","POST",{action:"status",padding:"x".repeat(2050)},413);
   // Public HTML is safe to open through a normal cross-site top-level link;
   // API data and embedded requests remain unavailable to cross-site callers.
   const navigation={"sec-fetch-site":"cross-site","sec-fetch-mode":"navigate","sec-fetch-dest":"document"};

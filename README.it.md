@@ -79,9 +79,9 @@ Usa il pacchetto standard e Safari sull’iPhone. Per aggiornare le due copie, a
 
 **Computer e iPhone con sincronizzazione automatica**
 
-Ti servono un account GitHub, un account Cloudflare con Workers Free e le [versioni personali per entrambi i dispositivi](docs/PERSONAL.md). Li colleghi una sola volta. Dopo l’invio al cloud, l’altro dispositivo può restare spento fino alla prossima apertura di Apply con Internet.
+Con la **0.7.0-beta.3** puoi [configurare Cloudflare da Apply](docs/PERSONAL.md) con un account Workers Free. Colleghi i dispositivi una sola volta. Dopo ogni invio, l’altro dispositivo può restare spento fino alla prossima apertura online. La beta.2 richiede ancora la procedura avanzata.
 
-Hai già installato la versione standard? Fai un backup su ogni dispositivo prima di passare alle app del tuo fork. L’AI e la posta sono facoltative in tutti e tre i casi.
+Hai già usato Apply? Fai un backup su ogni dispositivo prima di installare la nuova icona sul telefono. L’AI e la posta sono facoltative in tutti e tre i casi.
 
 ## Dentro Apply
 
@@ -163,9 +163,9 @@ In **Modifica dati → Panoramica → Aggiungi sezione** puoi preparare una list
 
 ### Installa Apply su iPhone
 
-Se vuoi la sincronizzazione automatica, [prepara prima la tua versione personale](docs/PERSONAL.md). Il QR del computer apre la pagina giusta per la versione che hai installato.
+Se vuoi la sincronizzazione automatica, [configura prima il cloud dal computer](docs/PERSONAL.md). Il QR del computer apre la pagina giusta per la versione che hai installato.
 
-1. **Sul computer** apri **Impostazioni → Connessioni → Installa Apply sul telefono**. Leggi la scritta sotto il pulsante. **Scambio manuale · Senza cloud** indica il pacchetto standard. **Cloud personale · Sincronizzazione automatica** indica la versione configurata per il tuo cloud.
+1. **Sul computer** apri **Impostazioni → Connessioni → Installa Apply sul telefono**. Leggi la scritta sotto il pulsante. **Scambio manuale · Senza cloud** indica che il cloud è disattivato. **Cloud personale · Sincronizzazione automatica** indica la versione configurata per il tuo cloud.
 2. **Sull’iPhone** inquadra il QR con l’app Fotocamera. Se il link si apre in Chrome, copia l’indirizzo e aprilo in Safari. Scegli **Condividi → Aggiungi alla schermata Home → Apri come app web → Aggiungi**. [Guida Apple](https://support.apple.com/it-it/guide/iphone/iphea86e5236/ios)
 3. **Apri Apply dalla nuova icona** e vai su **Altro → Connessioni**. Safari e l’icona possono conservare archivi separati. Su Android usa **Chrome → Installa app** e poi apri l’icona.
 
@@ -184,8 +184,8 @@ Ripeti lo scambio quando vuoi aggiornare le due copie. L’icona rimane installa
 
 ### Sincronizzazione automatica
 
-1. **Una volta sola** crea una copia della repo su GitHub chiamata `apply` e configura Cloudflare Workers Free. Esegui **Apply personal** nel tuo fork con il prefisso `workers.dev` e la pubblicazione attiva. [Tutti i passaggi, compresi i permessi](docs/PERSONAL.md)
-2. **Usa la stessa copia su entrambi.** Installa il programma prodotto dal tuo fork e usa il suo QR per aggiungere Apply alla Home. Se hai già dati, fai prima un backup da ogni dispositivo.
+1. **Sul computer, dalla beta.3**, apri **Impostazioni → Connessioni → Configura la sincronizzazione automatica**. Accedi a Cloudflare, crea il token proposto e incollalo in Apply. Verifica l’account e il piano Workers Free, poi premi **Configura il mio cloud**. [Guida e permessi](docs/PERSONAL.md)
+2. **Installa la tua copia sul telefono.** Revoca il token da Cloudflare. Se hai già dati, fai un backup su ogni dispositivo. Premi **Mostra il QR di installazione** e aggiungi la nuova app alla Home da Safari. L’icona precedente conserva un archivio separato.
 3. **Collega i dispositivi** sullo stesso Wi-Fi con Internet. Sul computer premi **Ho installato Apply. Collega il telefono** o **Mostra il QR**. Nell’app sull’iPhone premi **Scansiona il QR**. Inquadra il nuovo codice entro tre minuti. Basta la fotocamera dell’iPhone.
 4. Se i codici brevi coincidono, premi **Conferma collegamento**, controlla l’anteprima e scegli **Sincronizza e ricorda** su entrambi.
 

@@ -1,5 +1,5 @@
 declare const __APPLY_PAIR_SERVICE__:string;
-const endpoint=typeof __APPLY_PAIR_SERVICE__==='string'?__APPLY_PAIR_SERVICE__:'';
+const bundled=typeof __APPLY_PAIR_SERVICE__==='string'?__APPLY_PAIR_SERVICE__:'';
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { createReadStream, realpathSync } from "node:fs";
@@ -14,12 +14,42 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),"client");
 const port=Number(process.env.APPLY_PORT??43721);
 if(!Number.isInteger(port)||port<1024||port>65535)throw new Error("APPLY_PORT must be 1024–65535");
 const host="127.0.0.1:"+port, origin="http://"+host;
+declare const __CLOUD_DIGEST__:string;
+import {cloudAddress,cloudSetup} from './cloudflare-setup';
+import {lstatSync,readFileSync} from 'node:fs';
+import {link,unlink,writeFile} from 'node:fs/promises';
+
+const settings=resolve(localDataPath(),'apply-cloud.json'),pending=settings+'.pending';
+function loadSite(filename:string){
+ const info=lstatSync(filename,{throwIfNoEntry:false});
+ if(!info)return;
+ if(!info.isFile()||info.isSymbolicLink()||info.size>512)throw Error('Invalid cloud file');
+ const {site,build}=JSON.parse(readFileSync(filename,'utf8'));
+ if(typeof site!=='string'||!cloudAddress.test(site)||typeof build!=='string'||!/^[a-f0-9]{64}$/.test(build))throw Error('Invalid cloud address');
+ return {site,build};
+}
+let endpoint=bundled;
+if(!endpoint){
+ try{endpoint=loadSite(settings)?.site.replace(/^https/,'wss')??'';}
+ catch{console.warn('Invalid Apply cloud settings. Manual transfer is available.');}
+}
+const setup=cloudSetup({
+ origin,digest:__CLOUD_DIGEST__,load:()=>readFile(resolve(root,'../cloud-kit.bin')),
+ read:()=>loadSite(pending),
+ save:async state=>writeFile(pending,JSON.stringify(state),{flag:'wx',mode:0o600}),
+ activate:async site=>{
+  if(loadSite(pending)?.site!==site)throw Error();
+  await link(pending,settings);
+  endpoint=site.replace(/^https/,'wss');
+  await unlink(pending).catch(()=>{});
+ }
+});
 const session=randomBytes(32).toString("base64url"), cookie="apply_local_session";
 const LIMIT=16*1024*1024;
 const sec={
  "X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer","X-Frame-Options":"DENY",
  "Cross-Origin-Resource-Policy":"same-origin","Permissions-Policy":"camera=(self), microphone=(), geolocation=()",
- "Content-Security-Policy":"default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'"+(endpoint?' '+endpoint+' '+endpoint.replace(/^ws/,'http'):'')+"; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; frame-src 'self' blob:",
+ get "Content-Security-Policy"(){return "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'"+(endpoint?' '+endpoint+' '+endpoint.replace(/^ws/,'http'):'')+"; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; frame-src 'self' blob:";},
  "Cache-Control":"no-store"
 };
 const mime:Record<string,string>={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".mjs":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".svg":"image/svg+xml",".png":"image/png",".jpg":"image/jpeg",".webp":"image/webp",".ico":"image/x-icon",".woff2":"font/woff2",".ttf":"font/ttf",".otf":"font/otf",".pfb":"application/octet-stream",".wasm":"application/wasm",".bcmap":"application/octet-stream",".txt":"text/plain; charset=utf-8",".json":"application/json"};
@@ -54,10 +84,19 @@ const server=createServer(async(req,res)=>{
       res.writeHead(200,{...sec,"Content-Type":"application/json; charset=utf-8"});res.end(JSON.stringify(setup));return;
     }
     if(method!=="GET"&&req.headers.origin!==origin){fail(res,403,"Origine richiesta per modificare i dati.");return;}
-    const limit=(url.pathname==="/api/device-sync/apply"||url.pathname==="/api/device-sync/restore")?72*1024*1024:LIMIT;
+    const cloud=url.pathname==="/api/cloud-setup";
+    if(cloud&&(method!=="POST"||url.search||req.headers["content-type"]?.split(";")[0]!=="application/json")){fail(res,400,"Invalid request");return;}
+    const limit=cloud?2048:(url.pathname==="/api/device-sync/apply"||url.pathname==="/api/device-sync/restore")?72*1024*1024:LIMIT;
     if(Number(req.headers["content-length"]??0)>limit){fail(res,413,"File troppo grande.");return;}
     const chunks:Buffer[]=[];let total=0;
     for await(const chunk of req){const b=Buffer.from(chunk);total+=b.length;if(total>limit){fail(res,413,"File troppo grande.");return;}chunks.push(b);}
+    if(cloud){
+      try{
+       const result=endpoint?{ready:true}:await setup(JSON.parse(Buffer.concat(chunks).toString()));
+       res.writeHead(200,{...sec,"Content-Type":"application/json; charset=utf-8"});res.end(JSON.stringify(result));
+      }catch{fail(res,400,"Invalid request");}
+      return;
+    }
     const headers=new Headers();for(const [k,v] of Object.entries(req.headers))if(typeof v==="string")headers.set(k,v);
     const parts=url.pathname.slice(5).split("/").filter(Boolean).map(p=>decodeURIComponent(p));
     if(parts.some(p=>p.includes("/")||p.includes("\\")||p===".."||p===".")){fail(res,400,"Percorso non valido.");return;}
@@ -67,7 +106,8 @@ const server=createServer(async(req,res)=>{
   }
   if(method!=="GET"&&method!=="HEAD"){fail(res,405,"Metodo non supportato.");return;}
   if(url.pathname==="/"||url.pathname==="/index.html"){
-    const page=await readFile(resolve(root,"index.html"));
+    let page=await readFile(resolve(root,"index.html"),"utf8");
+    if(endpoint&&!bundled)page=page.replace('<head>','<head><meta name="apply-service" content="'+endpoint+'">');
     res.writeHead(200,{...sec,"Content-Type":mime[".html"],"Set-Cookie":cookie+"="+session+"; Path=/; HttpOnly; SameSite=Strict"});
     res.end(method==="HEAD"?undefined:page);return;
   }

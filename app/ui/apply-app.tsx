@@ -113,7 +113,7 @@ export function ApplyApp({ initial, profile, timestamp, careerInitial = null }: 
   const [careerState,setCareerState]=useState(careerInitial);
   const pwa=usePwaUpdate();
   const auto=useAutoSync();
-  const [settingsPane,setSettingsPane]=useState<"general"|"profile"|"connections"|"backup">("general");
+  const [settingsPane,setSettingsPane]=useState<"general"|"profile"|"connections"|"backup">(()=>{try{if(sessionStorage.getItem("apply.show-install")==="1")return "connections";}catch{}return "general";});
   const [profileEditorStart,setProfileEditorStart]=useState<{tab:string;group?:string}>({tab:"identity"});
   const careerProfile=careerState?.profile??null;
   const [workspace, setWorkspace] = useState(initial);

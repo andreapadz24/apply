@@ -3917,8 +3917,17 @@ html[data-theme="dark"] .provider-tone-blue{--provider-color:#c3d0ff;--provider-
 .phone-setup-body p,.phone-setup-body button,.phone-setup-body .connection-notice{grid-column:1/-1}
 .phone-setup-body p{color:var(--muted);margin:0}
 @media(max-width:640px){.phone-setup-body{grid-template-columns:minmax(0,1fr)}.phone-setup-body .connection-wide{white-space:normal;height:auto;padding-block:10px}}
-.phone-cloud-guide{display:flex;align-items:center;gap:4px;width:fit-content;color:var(--accent);font-weight:600;font-size:.81rem;padding:0 14px 14px}
-.phone-cloud-guide:hover{text-decoration:underline}
+.phone-setup-toggle.cloud-start{border-bottom:1px solid var(--border);border-radius:16px 16px 0 0;background:var(--accent-soft)}
+.cloud-start .connection-mini-icon{background:var(--surface)}
+.cloud-setup{font-size:.87rem;line-height:1.5;overflow-wrap:anywhere}
+.cloud-setup p{margin:0}
+.cloud-setup .connection-detail-head strong,.cloud-setup .cloud-actions{display:flex;align-items:center;gap:8px}
+.cloud-setup .connection-detail-head button{padding:7px;line-height:1}
+.cloud-setup .cloud-actions{justify-content:flex-end;flex-wrap:wrap}
+.cloud-setup .button{white-space:normal;height:auto;min-height:42px;text-align:center;padding-block:9px}
+.cloud-setup select{padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--ink);width:100%}
+.cloud-setup .device-check{align-items:flex-start;line-height:1.5}
+.cloud-setup .device-check input{flex-shrink:0;margin-top:3px}
 
 /* One scroll area in the application editor. Fields grow with their content;
    the sortable rail never scrolls independently and its cards remain intact. */

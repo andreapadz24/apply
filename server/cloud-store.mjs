@@ -12,7 +12,7 @@ export async function cloudRequest(req,env){
  const url=new URL(req.url);
  if(url.search||!/^\/v2(?:\/(?:[0-9]|[1-7][0-9]))?$/.test(url.pathname))return invalid(403);
  const cors={
-  'Access-Control-Allow-Origin':req.headers.get('Origin'),'Vary':'Origin',
+  'Access-Control-Allow-Origin':req.headers.get('Origin')??env.APPLY_PAGES_ORIGIN,'Vary':'Origin',
   'Access-Control-Allow-Methods':'GET, PUT, DELETE, OPTIONS',
   'Access-Control-Allow-Headers':'Authorization, Content-Type, X-Revision, X-Upload, X-Parts',
   'Access-Control-Max-Age':'3600','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'

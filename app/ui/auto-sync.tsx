@@ -7,8 +7,8 @@ import {linkStorage,type Link} from '../../lib/apply/remembered-device';
 import {syncMessage} from './sync-status';
 import {ConnectionNotice} from './connection-elements';
 
-declare const __APPLY_PAIR_SERVICE__:string;
-export const endpoint=typeof __APPLY_PAIR_SERVICE__==='string'?__APPLY_PAIR_SERVICE__:'';
+import {endpoint} from '../../lib/apply/pair-endpoint';
+export {endpoint};
 export const pairingEnabled=!!endpoint;
 const event='apply-link-change';
 export async function savePair(link:Link|null,replaceRoom?:string){

@@ -79,9 +79,9 @@ Use the standard installer and Safari on iPhone. On the same Wi-Fi, open both ap
 
 **Computer and iPhone with automatic sync**
 
-You need GitHub, Cloudflare Workers Free and [personal builds for both devices](docs/PERSONAL.md#english). Pair once. After a successful upload, the other device can stay off until you open Apply online.
+In **0.7.0-beta.3**, [set up your own cloud in Apply](docs/PERSONAL.md#english) using a Cloudflare Workers Free account. Pair once. After a successful upload, the other device can stay off until you open Apply online. Beta.2 still uses the advanced setup.
 
-Already installed the standard download? Back up each device before switching to your fork’s builds. AI and email access are optional in all three setups.
+Already using Apply? Back up each device before adding the new phone icon. AI and email access are optional in all three setups.
 
 ## Inside Apply
 
@@ -163,9 +163,9 @@ Use **Edit details → Overview → Add section** to keep a checklist next to th
 
 ### Install Apply on iPhone
 
-For automatic sync, [set up your personal build first](docs/PERSONAL.md#english). The installation QR opens the phone app for the desktop edition you’re using.
+For automatic sync, [set up your cloud on the computer first](docs/PERSONAL.md#english). The installation QR opens the phone app for the desktop edition you’re using.
 
-1. **On your computer**, open **Settings → Connections → Install Apply on your phone**. Check the label. **Manual transfer · No cloud** means the standard build. **Personal cloud · Automatic sync** means the build is configured for your cloud.
+1. **On your computer**, open **Settings → Connections → Install Apply on your phone**. Check the label. **Manual transfer · No cloud** means cloud sync is off. **Personal cloud · Automatic sync** means the build is configured for your cloud.
 2. **On your iPhone**, scan the QR with Camera. If it opens in Chrome, copy the address into Safari. Choose **Share → Add to Home Screen → Open as Web App → Add**. [Apple’s guide](https://support.apple.com/guide/iphone/iphea86e5236/ios)
 3. **Launch Apply from the new icon** and open **Other → Connections**. Safari and the Home Screen app can have separate archives. On Android use **Chrome → Install app** and launch the new icon.
 
@@ -184,8 +184,8 @@ Repeat the transfer whenever you want to update both copies. The app stays insta
 
 ### Automatic sync
 
-1. **Set up once.** Create a GitHub fork named `apply` and configure Cloudflare Workers Free. Run **Apply personal** in your fork with the `workers.dev` prefix and publishing enabled. [Step-by-step setup and permissions](docs/PERSONAL.md#english)
-2. **Use the same fork on both devices.** Install its desktop package and use its QR to add Apply to the Home Screen. Back up existing records on each device before switching.
+1. **On your computer, starting with beta.3**, open **Settings → Connections → Set up automatic sync**. Sign in to Cloudflare, create the suggested token and paste it into Apply. Check the account and Workers Free plan, then select **Set up my cloud**. [Setup and permissions](docs/PERSONAL.md#english)
+2. **Install your phone copy.** Revoke the token in Cloudflare. Back up any existing records on each device. Select **Show installation QR code** and add the new app to your Home Screen from Safari. Your old icon keeps a separate archive.
 3. **Pair on the same Wi-Fi with internet access.** On the computer, choose **Apply is installed. Connect phone** or **Show QR code**. Inside Apply on the iPhone, tap **Scan QR code** and scan the new code within three minutes. Only the phone needs a camera.
 4. If the short codes match, choose **Confirm connection**, review the preview and select **Sync and remember** on both devices.
 

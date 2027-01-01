@@ -59,7 +59,7 @@ const common=["README.md","README.it.md","LICENSE","SECURITY.md","AUTHORS.md","T
 const source=[...common,".gitignore",".gitattributes",".github","AGENTS.md","CONTRIBUTING.md","CODE_OF_CONDUCT.md","SUPPORT.md","CITATION.cff","app","assets","db","docs","drizzle","geo","lib","public","scripts","server","skills","tests","mcp.json","plugin.json","package-lock.json","package.json","tsconfig.json"];
 await zip("source",root,source);
 const legal=(await readdir(resolve(root,"dist"))).filter(n=>n.endsWith(".LEGAL.txt")).map(n=>"dist/"+n);
-await zip("local",root,[...common,"AGENTS.md","docs","scripts/mcp-config.mjs","skills","dist/client","dist/drizzle","dist/geo","dist/THIRD_PARTY_NOTICES.txt","dist/server.mjs","dist/mcp.mjs",...legal]);
+await zip("local",root,[...common,"AGENTS.md","docs","scripts/mcp-config.mjs","skills","dist/client","dist/drizzle","dist/geo","dist/THIRD_PARTY_NOTICES.txt","dist/server.mjs","dist/mcp.mjs","dist/cloud-kit.bin",...legal]);
 const pluginRoot=resolve(root,"dist/plugin");
 await zip("agent-plugin",pluginRoot,await readdir(pluginRoot));
 const mobileRoot=resolve(root,"dist/mobile");
