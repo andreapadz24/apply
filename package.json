@@ -43,7 +43,7 @@
     "@types/react-dom": "19.2.3",
     "@types/sql.js": "1.16.1",
     "esbuild": "0.28.2",
-    "typescript": "5.9.3"
+    "typescript": "7.1.2"
   },
   "license": "MIT"
 }
