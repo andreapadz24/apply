@@ -124,3 +124,6 @@ const server=createServer(async(req,res)=>{
 });
 server.listen(port,"127.0.0.1",()=>{process.send?.("ready");console.log("Apply is running on "+origin+"\nLocal data: "+localDataPath()+"\nPress Ctrl+C to stop.");});
 server.on("error",(err:NodeJS.ErrnoException)=>{if(err.code==="EADDRINUSE")process.send?.("already-running");console.error("Apply could not start:",err.message);process.exitCode=1;});
+
+// An Electron parent owns this process. Never leave a stale listener behind.
+if(process.send)process.once("disconnect",()=>{server.close(()=>process.exit(0));server.closeIdleConnections();});

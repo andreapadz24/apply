@@ -413,7 +413,7 @@ export async function readDocumentFile(ownerId: string, id: string) {
   return { body: object.body, mime: doc.mime, size: doc.size, filename: doc.originalName };
 }
 
-export async function putLogo(ownerId: string, id: string, file: Blob) {
+export async function putLogo(ownerId: string, id: string, file: Blob, expectedRevision?:number) {
   await rawApplication(ownerId, id);
   const mime = await checkedMime(file, true);
   const key = "logos/" + crypto.randomUUID();
@@ -423,7 +423,7 @@ export async function putLogo(ownerId: string, id: string, file: Blob) {
   const old = await rawApplication(ownerId, id).catch(async (error) => { await cleanup(key); throw error; });
   try {
     const result = await db.update(applications).set({ logoKey: key, lastUpdated: now() }).where(
-      and(applicationScope(ownerId, id), sql`${applications.logoKey} is ${old.logoKey}`),
+      and(applicationScope(ownerId, id), expectedRevision===undefined?undefined:eq(applications.revision,expectedRevision), sql`${applications.logoKey} is ${old.logoKey}`),
     ).returning({ id: applications.id });
     if (!result.length) throw new ApplyError(409, "Il logo è cambiato in un’altra sessione. Riprova.");
   } catch (error) {

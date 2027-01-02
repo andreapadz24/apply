@@ -1,6 +1,6 @@
 import {fileURLToPath} from 'node:url';
 import {resolve,join} from 'node:path';
-import {execFileSync} from 'node:child_process';
+import {build,Platform} from 'electron-builder';
 import {cp,readFile,writeFile,mkdir,mkdtemp,chmod,readdir,lstat} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {tmpdir} from 'node:os';
@@ -21,9 +21,8 @@ const tmp=await mkdtemp(join(tmpdir(),'apply-package-'));
 const out=join(root,'dist','installers');
 await mkdir(out,{recursive:true});
 const mac=platform==='darwin',win=platform==='win32';
-const payload=join(tmp,mac?'image/Apply.app/Contents/MacOS':win?'files':'deb/opt/apply');
+const payload=join(tmp,'runtime');
 await mkdir(payload,{recursive:true});
-const run=(exe,args,cwd=tmp)=>execFileSync(exe,args,{cwd,stdio:'inherit'});
 // Fixed inputs only. Never copy the project root, working directory or a data folder.
 const files=['LICENSE','THIRD_PARTY.md','dist/THIRD_PARTY_NOTICES.txt','dist/server.mjs','dist/mcp.mjs','dist/cloud-kit.bin','dist/client','dist/drizzle','dist/geo'];
 for(const name of await readdir(join(root,'dist')))if(name.endsWith('.LEGAL.txt'))files.push('dist/'+name);
@@ -40,29 +39,32 @@ const text=await license.text();
 if(!text.includes('Permission is hereby granted')||!text.includes('Node.js'))throw Error('Invalid Node.js license');
 await writeFile(join(payload,'NODE-LICENSE.txt'),text);
 const output=join(out,'Apply-'+version+'-'+platform+'-'+arch+(win?'-Setup.exe':mac?'.dmg':'.deb'));
-if(win){
- const csc=join(process.env.SystemRoot,'Microsoft.NET','Framework64','v4.0.30319','csc.exe');
- const compile=(source,dest,extra=[])=>run(csc,['/nologo','/target:winexe','/platform:anycpu','/optimize+','/win32icon:'+join(payload,'dist/client/favicon.ico'),'/out:'+dest,...extra,join(root,'scripts','desktop',source+'.cs')]);
- compile('Apply',join(payload,'Apply.exe'));
- const zip=join(tmp,'payload.zip');
- run(join(process.env.SystemRoot,'System32','tar.exe'),['-a','-cf',zip,...await readdir(payload)],payload);
- compile('Setup',output,['/r:System.IO.Compression.dll','/r:System.IO.Compression.FileSystem.dll','/resource:'+zip+',Payload']);
-}else{
- await chmod(node,0o755);
- await cp(join(root,'scripts/desktop/launch.mjs'),join(payload,'launch.mjs'));
- const launch=join(payload,'Apply');
- await writeFile(launch,'#!/bin/sh\ncd "$(dirname "$0")" || exit 1\nunset NODE_OPTIONS\nexec ./node launch.mjs\n',{mode:0o755});
- if(mac){
-  await writeFile(resolve(payload,'../Info.plist'),'<plist version="1.0"><dict><key>CFBundleExecutable</key><string>Apply</string><key>CFBundleName</key><string>Apply</string><key>CFBundleIdentifier</key><string>io.github.apply.desktop</string><key>CFBundlePackageType</key><string>APPL</string><key>CFBundleShortVersionString</key><string>'+version.split('-')[0]+'</string></dict></plist>');
-  run('hdiutil',['create','-volname','Apply','-srcfolder',join(tmp,'image'),'-format','UDZO',output]);
- }else if(platform==='linux'){
-  const base=join(tmp,'deb');
-  await mkdir(join(base,'DEBIAN'));
-  await mkdir(join(base,'usr/share/applications'),{recursive:true});
-  await writeFile(join(base,'DEBIAN/control'),'Package: apply-desktop\nVersion: '+version.replace('-beta.','~beta.')+'\nArchitecture: '+(arch==='x64'?'amd64':'arm64')+'\nMaintainer: Apply contributors <noreply@github.com>\nDepends: xdg-utils, libc6, libstdc++6\nDescription: Apply local career tracker\n');
-  await writeFile(join(base,'usr/share/applications/apply.desktop'),'[Desktop Entry]\nType=Application\nName=Apply\nExec=/opt/apply/Apply\nIcon=/opt/apply/dist/client/pwa/icon-192.png\nCategories=Office;\nTerminal=false\n');
-  run('dpkg-deb',['--root-owner-group','--build',base,output]);
- }else throw Error('Unsupported OS');
-}
+if(!win)await chmod(node,0o755);
+const tools=join(root,'scripts','desktop');
+const projectDir=join(tmp,'shell');
+await mkdir(projectDir);
+await cp(join(tools,'main.cjs'),join(projectDir,'main.cjs'));
+const repo=process.env.APPLY_GITHUB_PROJECT||'andreapadz24/apply';
+const homepage='https://github.com/'+repo;
+await writeFile(join(projectDir,'package.json'),JSON.stringify({
+ name:'apply-desktop',version,main:'main.cjs',author:'Apply contributors',
+ description:'Local job application tracker',license:'MIT',homepage
+}));
+const icon=join(root,'public/pwa/icon-512.png');
+const electronVersion=JSON.parse(await readFile(join(tools,'package.json'),'utf8')).devDependencies.electron;
+const built=await build({projectDir,publish:'never',targets:Platform.current().createTarget(win?'nsis':mac?'dmg':'deb'),config:{
+ appId:'io.github.apply.desktop',productName:'Apply',electronVersion,
+ electronDist:join(tools,'node_modules/electron/dist'),directories:{output:join(tmp,'output')},
+ files:['main.cjs','package.json'],asar:true,npmRebuild:false,publish:null,
+ electronFuses:{runAsNode:false,enableNodeOptionsEnvironmentVariable:false,enableNodeCliInspectArguments:false,onlyLoadAppFromAsar:true,enableEmbeddedAsarIntegrityValidation:win||mac},
+ extraResources:[{from:payload,to:'runtime'}],
+ win:{icon},nsis:{oneClick:false,perMachine:false,deleteAppDataOnUninstall:false,createDesktopShortcut:true},
+ mac:{icon,identity:'-',category:'public.app-category.productivity',extendInfo:{NSCameraUsageDescription:'Scan an Apply device pairing code.'}},
+ linux:{icon,category:'Office',executableName:'apply-desktop',maintainer:'Apply contributors <noreply@github.com>'}
+}});
+const packages=built.filter(p=>p.endsWith(win?'.exe':mac?'.dmg':'.deb'));
+if(packages.length!==1)throw Error('Missing or ambiguous desktop package');
+await cp(packages[0],output);
 await writeFile(output+'.sha256',createHash('sha256').update(await readFile(output)).digest('hex')+'  '+output.slice(out.length+1)+'\n');
+if(process.env.CI==='true')await (await import('./smoke.mjs')).smoke(tmp,output);
 console.log(output);

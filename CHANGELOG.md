@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0 — Desktop Edition
+
+- Open Apply in a sandboxed Electron window on Windows, macOS and Linux. Keep the existing local database, file storage and personal cloud configuration.
+- Check for updates from the Apply menu. Downloads stay on GitHub.
+- Add six opt-in MCP tools for profile edits, verified descriptions, profile photos, company logos, document versions and letters.
+- Keep the phone's encrypted sync and manual transfer. A browser pairing belongs to its original profile. Back up both devices and pair once in Electron when switching.
+
 ## 0.7.0-beta.4
 
 - Update React and React DOM together to 19.3.1 and check that the client loads before shipping.

@@ -9,13 +9,13 @@
 </p>
 
 <p align="center">
-  <strong>Scarica Apply</strong> · <a href="https://github.com/andreapadz24/apply/releases/tag/v0.7.0-beta.4">0.7.0-beta.4</a><br>
-  <sub>Beta senza firma digitale · Usa solo dati fittizi</sub>
+  <strong>Scarica Apply</strong> · <a href="https://github.com/andreapadz24/apply/releases/tag/v0.8.0">0.8.0</a><br>
+  <sub>Desktop Edition · Senza firma digitale · Usa solo dati fittizi</sub>
 </p>
 <p align="center">
-  <a href="https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.4/Apply-0.7.0-beta.4-win32-x64-Setup.exe"><img src="docs/download/windows.svg" width="202" alt="Scarica Apply per Windows x64"></a>
-  <a href="https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.4/Apply-0.7.0-beta.4-darwin-arm64.dmg"><img src="docs/download/mac.svg" width="202" alt="Scarica Apply per macOS · Apple silicon"></a>
-  <a href="https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.4/Apply-0.7.0-beta.4-linux-x64.deb"><img src="docs/download/linux.svg" width="202" alt="Scarica Apply per Linux · Debian / Ubuntu x64"></a>
+  <a href="https://github.com/andreapadz24/apply/releases/download/v0.8.0/Apply-0.8.0-win32-x64-Setup.exe"><img src="docs/download/windows.svg" width="202" alt="Scarica Apply per Windows x64"></a>
+  <a href="https://github.com/andreapadz24/apply/releases/download/v0.8.0/Apply-0.8.0-darwin-arm64.dmg"><img src="docs/download/mac.svg" width="202" alt="Scarica Apply per macOS · Apple silicon"></a>
+  <a href="https://github.com/andreapadz24/apply/releases/download/v0.8.0/Apply-0.8.0-linux-x64.deb"><img src="docs/download/linux.svg" width="202" alt="Scarica Apply per Linux · Debian / Ubuntu x64"></a>
 </p>
 <p align="center">
   <sub>Download standard · Scambio manuale con il telefono · <a href="docs/PERSONAL.md">Attiva la sincronizzazione automatica</a></sub>
@@ -71,7 +71,7 @@ Ho scelto di rendere Apply open source perché voglio che tu possa conservare la
 
 **Solo sul computer**
 
-[Scarica il programma](#come-iniziare) e usa un browser aggiornato. Puoi scaricarlo senza account GitHub. Apply salva sul computer e funziona anche offline.
+[Scarica il programma](#come-iniziare) e apri Apply dal menu delle applicazioni. Puoi scaricarlo senza account GitHub. Apply salva sul computer e funziona anche offline.
 
 **Computer e iPhone con trasferimento manuale**
 
@@ -79,7 +79,7 @@ Usa il pacchetto standard e Safari sull’iPhone. Per aggiornare le due copie, a
 
 **Computer e iPhone con sincronizzazione automatica**
 
-Con la **0.7.0-beta.4** puoi [configurare Cloudflare da Apply](docs/PERSONAL.md) con un account Workers Free. Colleghi i dispositivi una sola volta. Dopo ogni invio, l’altro dispositivo può restare spento fino alla prossima apertura online. La beta.2 richiede ancora la procedura avanzata.
+Con la **0.8.0** puoi [configurare Cloudflare da Apply](docs/PERSONAL.md) con un account Workers Free. Colleghi i dispositivi una sola volta. Dopo ogni invio, l’altro dispositivo può restare spento fino alla prossima apertura online.
 
 Hai già usato Apply? Fai un backup su ogni dispositivo prima di installare la nuova icona sul telefono. L’AI e la posta sono facoltative in tutti e tre i casi.
 
@@ -184,7 +184,7 @@ Ripeti lo scambio quando vuoi aggiornare le due copie. L’icona rimane installa
 
 ### Sincronizzazione automatica
 
-1. **Sul computer, dalla beta.3**, apri **Impostazioni → Connessioni → Configura la sincronizzazione automatica**. Accedi a Cloudflare, crea il token proposto e incollalo in Apply. Verifica l’account e il piano Workers Free, poi premi **Configura il mio cloud**. [Guida e permessi](docs/PERSONAL.md)
+1. **Sul computer**, apri **Impostazioni → Connessioni → Configura la sincronizzazione automatica**. Accedi a Cloudflare, crea il token proposto e incollalo in Apply. Verifica l’account e il piano Workers Free, poi premi **Configura il mio cloud**. [Guida e permessi](docs/PERSONAL.md)
 2. **Installa la tua copia sul telefono.** Revoca il token da Cloudflare. Se hai già dati, fai un backup su ogni dispositivo. Premi **Mostra il QR di installazione** e aggiungi la nuova app alla Home da Safari. L’icona precedente conserva un archivio separato.
 3. **Collega i dispositivi** sullo stesso Wi-Fi con Internet. Sul computer premi **Ho installato Apply. Collega il telefono** o **Mostra il QR**. Nell’app sull’iPhone premi **Scansiona il QR**. Inquadra il nuovo codice entro tre minuti. Basta la fotocamera dell’iPhone.
 4. Se i codici brevi coincidono, premi **Conferma collegamento**, controlla l’anteprima e scegli **Sincronizza e ricorda** su entrambi.
@@ -201,7 +201,7 @@ Puoi fare tutto a mano. Un agente diventa particolarmente utile quando iniziano 
 
 ### Collega prima Apply
 
-Il programma desktop include un server locale **Model Context Protocol (MCP)** con 19 strumenti. Si avvia sul computer quando lo richiede il tuo agente. Basta installare Apply una volta.
+Il programma desktop include un server locale **Model Context Protocol (MCP)** con 25 strumenti. Si avvia sul computer quando lo richiede il tuo agente. Basta installare Apply una volta.
 
 1. Apri **Impostazioni → Connessioni → Assistente AI**. Seleziona il tuo programma e lascia attivo **Solo lettura**.
 2. **Codex, Claude Code o Gemini CLI** · Installa prima il programma scelto. Premi **Copia comando** ed eseguilo in PowerShell su Windows o nel Terminale su macOS e Linux. **Claude Desktop** · Premi **Copia configurazione** e aggiungi la voce `apply` alla sezione `mcpServers` della configurazione, conservando gli altri server.
@@ -247,13 +247,20 @@ Scegli il pulsante in alto oppure usa i link qui sotto. Il programma include gi�
 
 | Computer | Scarica | Come installare |
 | --- | --- | --- |
-| Windows x64 | [Setup.exe](https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.4/Apply-0.7.0-beta.4-win32-x64-Setup.exe) | Apri il file, conferma l’installazione e avvia Apply dal menu Start. |
-| Mac · Apple silicon | [DMG](https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.4/Apply-0.7.0-beta.4-darwin-arm64.dmg) | Apri il file e trascina Apply nella cartella Applicazioni. |
-| Ubuntu / Debian x64 | [DEB](https://github.com/andreapadz24/apply/releases/download/v0.7.0-beta.4/Apply-0.7.0-beta.4-linux-x64.deb) | Apri il file con il gestore dei pacchetti e scegli Installa. |
+| Windows x64 | [Setup.exe](https://github.com/andreapadz24/apply/releases/download/v0.8.0/Apply-0.8.0-win32-x64-Setup.exe) | Apri il file, conferma l’installazione e avvia Apply dal menu Start. |
+| Mac · Apple silicon | [DMG](https://github.com/andreapadz24/apply/releases/download/v0.8.0/Apply-0.8.0-darwin-arm64.dmg) | Apri il file e trascina Apply nella cartella Applicazioni. |
+| Ubuntu / Debian x64 | [DEB](https://github.com/andreapadz24/apply/releases/download/v0.8.0/Apply-0.8.0-linux-x64.deb) | Apri il file con il gestore dei pacchetti e scegli Installa. |
 
-Gli installer beta non sono firmati. Rispetta gli avvisi di sicurezza. [Note della versione, codici di verifica e ZIP portatile](https://github.com/andreapadz24/apply/releases/tag/v0.7.0-beta.4)
+Windows è senza firma digitale e il pacchetto Mac non è autenticato da Apple. Rispetta gli avvisi di sicurezza. [Note della versione, codici di verifica e ZIP portatile](https://github.com/andreapadz24/apply/releases/tag/v0.8.0)
 
-Apri Apply dal menu delle applicazioni. Il programma gira sul tuo computer e si apre nel browser. Scegli la lingua e poi **Nuova candidatura**. Puoi usarlo senza un account Apply e senza abbonamenti AI.
+Apri Apply dal menu delle applicazioni. Apply si apre nella sua finestra. Per cercare nuove versioni seleziona **Apply → Cerca aggiornamenti**. Scegli la lingua e poi **Nuova candidatura**. Puoi usarlo senza un account Apply e senza abbonamenti AI.
+
+### Passi dalla versione precedente?
+
+1. Completa la sincronizzazione e salva un backup cifrato su entrambi i dispositivi. Esci dalla vecchia app anche dall’area di notifica di Windows.
+2. Installa e apri Apply. Ritrovi le candidature, i documenti e la configurazione Cloudflare del programma locale. Se usavi solo la pagina web, trasferisci i dati tramite il backup. Lingua e tema possono essere richiesti di nuovo.
+3. Il collegamento con il telefono rimane nel profilo del browser. Per passare a Electron, dopo aver verificato le due copie, scollega il vecchio abbinamento e scansiona una volta il QR della nuova app dall’iPhone. Continua a usare la stessa icona sul telefono.
+4. Per usare l’AI copia di nuovo la configurazione da **Impostazioni → Connessioni → Assistente AI** nel client MCP e riavvialo. Con la scrittura abilitata e la tua conferma, il client può aggiornare profilo e descrizioni, caricare foto, loghi e documenti e salvare lettere. Gli allegati richiedono un client capace di inviare il file in base64. [Dettagli e limiti](docs/CONNECT-APPLY.md#desktop-edition)
 
 ### Uno spazio che parla la tua lingua
 

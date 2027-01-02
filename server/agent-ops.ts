@@ -10,7 +10,7 @@ import {answerContent} from "../lib/apply/answer-validation";
 import {appendVerifiedAnswers} from "./answer-storage";
 
 export const writeEnabled=()=>process.env.APPLY_MCP_WRITE==="1";
-const ensureWrite=()=>{if(!writeEnabled())throw new ApplyError(403,"Apply MCP is read-only. Enable APPLY_MCP_WRITE=1 explicitly in your local agent configuration.");};
+export const ensureWrite=()=>{if(!writeEnabled())throw new ApplyError(403,"Apply MCP is read-only. Enable APPLY_MCP_WRITE=1 explicitly in your local agent configuration.");};
 const norm=(s:string)=>s.normalize("NFKC").toLowerCase().replace(/\s+/g," ").trim();
 const normalizedUrl=(s:string|null|undefined)=>{
  if(!s)return null;
@@ -344,3 +344,8 @@ export async function getProfile(){
  return {...state,profile:{...profile,socialLinks:socialLinks?.map(({icon:_icon,...link})=>link)}};
 }
 export async function history(input:z.infer<typeof historySchema>){row(input.applicationId);return {changes:sqlite.prepare("SELECT id,action,source_key,evidence_json,before_json,after_json,after_revision,event_id,created_at,undone_at FROM agent_changes WHERE application_id=? ORDER BY created_at DESC LIMIT ?").all(input.applicationId,input.limit)};}
+
+export const descriptionSchema=z.object({...editBase,confirmed:z.literal(true),jobDescription:z.string().trim().min(1).max(240000)}).strict();
+export function setDescription(input:z.infer<typeof descriptionSchema>){
+ return edit(input,"description",()=>({job_description:input.jobDescription}),"Descrizione aggiornata","Testo verificato e approvato.");
+}

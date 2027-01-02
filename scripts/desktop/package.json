@@ -1,0 +1,14 @@
+{
+  "name": "apply-desktop-tools",
+  "private": true,
+  "version": "0.8.0",
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0"
+  },
+  "overrides": {
+    "tar": "8.2.5",
+    "minimatch@>=7": "11.0.33",
+    "semver@>=7": "7.8.6"
+  }
+}
