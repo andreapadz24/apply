@@ -41,6 +41,12 @@ await writeFile(join(payload,'NODE-LICENSE.txt'),text);
 const output=join(out,'Apply-'+version+'-'+platform+'-'+arch+(win?'-Setup.exe':mac?'.dmg':'.deb'));
 if(!win)await chmod(node,0o755);
 const tools=join(root,'scripts','desktop');
+// The macOS distribution puts these beside Electron.app. Bundle them inside the installed app.
+if(mac){
+ const dist=join(tools,'node_modules/electron/dist');
+ await cp(join(dist,'LICENSE'),join(payload,'LICENSE.electron.txt'));
+ await cp(join(dist,'LICENSES.chromium.html'),join(payload,'LICENSES.chromium.html'));
+}
 const projectDir=join(tmp,'shell');
 await mkdir(projectDir);
 await cp(join(tools,'main.cjs'),join(projectDir,'main.cjs'));

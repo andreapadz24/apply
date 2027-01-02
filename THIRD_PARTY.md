@@ -2,6 +2,7 @@
 
 The MIT license in the root covers original Apply code, not third-party materials.
 
+- Native installers include Node.js, Electron and Chromium. Their notices ship with the application as NODE-LICENSE.txt, LICENSE.electron.txt and LICENSES.chromium.html.
 - Package dependencies and transitive dependencies are locked in `package-lock.json`. Build output includes `dist/THIRD_PARTY_NOTICES.txt`, generated from the installed package licenses.
 - PDF.js and its bundled resources retain the respective upstream license notices in `public/vendor/pdfjs/`, including the notices accompanying standard fonts, maps and WebAssembly resources.
 - Inter and Newsreader retain their font notices in `public/fonts/`.
