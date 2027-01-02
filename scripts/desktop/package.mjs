@@ -49,7 +49,7 @@ if(mac){
 }
 const projectDir=join(tmp,'shell');
 await mkdir(projectDir);
-await cp(join(tools,'main.cjs'),join(projectDir,'main.cjs'));
+for(const file of ['main.cjs','preload.cjs'])await cp(join(tools,file),join(projectDir,file));
 const repo=process.env.APPLY_GITHUB_PROJECT||'andreapadz24/apply';
 const homepage='https://github.com/'+repo;
 await writeFile(join(projectDir,'package.json'),JSON.stringify({
@@ -61,7 +61,7 @@ const electronVersion=JSON.parse(await readFile(join(tools,'package.json'),'utf8
 const built=await build({projectDir,publish:'never',targets:Platform.current().createTarget(win?'nsis':mac?'dmg':'deb'),config:{
  appId:'io.github.apply.desktop',productName:'Apply',electronVersion,
  electronDist:join(tools,'node_modules/electron/dist'),directories:{output:join(tmp,'output')},
- files:['main.cjs','package.json'],asar:true,npmRebuild:false,publish:null,
+ files:['main.cjs','preload.cjs','package.json'],asar:true,npmRebuild:false,publish:null,
  electronFuses:{runAsNode:false,enableNodeOptionsEnvironmentVariable:false,enableNodeCliInspectArguments:false,onlyLoadAppFromAsar:true,enableEmbeddedAsarIntegrityValidation:win||mac},
  extraResources:[{from:payload,to:'runtime'}],
  win:{icon},nsis:{oneClick:false,perMachine:false,deleteAppDataOnUninstall:false,createDesktopShortcut:true},

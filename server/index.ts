@@ -7,7 +7,8 @@ import { dirname, extname, isAbsolute, relative, resolve, sep } from "node:path"
 import { fileURLToPath } from "node:url";
 import { randomBytes, timingSafeEqual } from "node:crypto";
 import { platform, tmpdir } from "node:os";
-import {checkAgent} from "./agent-check";
+import {connectAgent,type AgentRequest} from "./agent-connect";
+import {checkAgent,probe as probeMcp} from "./agent-check";
 import { handle } from "./api";
 import { localDataPath } from "./local-storage";
 
@@ -70,6 +71,24 @@ function authorized(req:IncomingMessage){
  if(!token||Buffer.byteLength(token)!==Buffer.byteLength(session))return false;
  return timingSafeEqual(Buffer.from(token),Buffer.from(session));
 }
+function agentSetup(){
+ const dataDir=localDataPath(),env:Record<string,string>={APPLY_DATA_DIR:dataDir,APPLY_MCP_WRITE:"0"};
+ const tempRoot=realpathSync.native(tmpdir()),tempRelative=relative(tempRoot,dataDir);
+ if(tempRelative&&!isAbsolute(tempRelative)&&tempRelative!==".."&&!tempRelative.startsWith(".."+sep)){
+  if(platform()==="win32"){env.TEMP=tempRoot;env.TMP=tempRoot;}else env.TMPDIR=tempRoot;
+ }
+ return {command:process.execPath,args:[resolve(dirname(fileURLToPath(import.meta.url)),"mcp.mjs")],env,platform:platform()};
+}
+if(process.send){
+ let queue=Promise.resolve();
+ process.on("message",(request:AgentRequest & {id:number;type:string})=>{
+  if(request?.type!=="agent"||!Number.isSafeInteger(request.id))return;
+  queue=queue.then(async()=>{
+   const result=await connectAgent(request,agentSetup(),probeMcp);
+   if(process.connected)process.send?.({type:"agent",id:request.id,result});
+  }).catch(()=>{});
+ });
+}
 const server=createServer(async(req,res)=>{
  try{
   // Reject arbitrary DNS hostnames and cross-origin requests, including DNS rebinding.
@@ -88,12 +107,7 @@ const server=createServer(async(req,res)=>{
     if(probe||url.pathname==="/api/agent/setup"){
       if(probe&&(req.headers.origin!==origin||url.search||req.headers["transfer-encoding"]||Number(req.headers["content-length"]??0)!==0)){fail(res,403,"Invalid request");return;}
       if(method!==(probe?"POST":"GET")){fail(res,405,"Metodo non supportato.");return;}
-      const dataDir=localDataPath(),env:Record<string,string>={APPLY_DATA_DIR:dataDir,APPLY_MCP_WRITE:"0"};
-      const tempRoot=realpathSync.native(tmpdir()),tempRelative=relative(tempRoot,dataDir);
-      if(tempRelative&&!isAbsolute(tempRelative)&&tempRelative!==".."&&!tempRelative.startsWith(".."+sep)){
-       if(platform()==="win32"){env.TEMP=tempRoot;env.TMP=tempRoot;}else env.TMPDIR=tempRoot;
-      }
-      const setup={command:process.execPath,args:[resolve(dirname(fileURLToPath(import.meta.url)),"mcp.mjs")],env,platform:platform()};
+      const setup=agentSetup();
       const response=probe?await checkAgent(setup).catch(()=>null):setup;
       if(!response){fail(res,503,"MCP unavailable");return;}
       res.writeHead(200,{...sec,"Content-Type":"application/json; charset=utf-8"});res.end(JSON.stringify(response));return;

@@ -9,13 +9,13 @@
 </p>
 
 <p align="center">
-  <strong>Download Apply</strong> · <a href="https://github.com/andreapadz24/apply/releases/tag/v0.8.0">0.8.0</a><br>
+  <strong>Download Apply</strong> · <a href="https://github.com/andreapadz24/apply/releases/tag/v0.9.0">0.9.0</a><br>
   <sub>Desktop Edition · Unsigned · Use fictional data only</sub>
 </p>
 <p align="center">
-  <a href="https://github.com/andreapadz24/apply/releases/download/v0.8.0/Apply-0.8.0-win32-x64-Setup.exe"><img src="docs/download/windows.svg" width="202" alt="Download Apply for Windows x64"></a>
-  <a href="https://github.com/andreapadz24/apply/releases/download/v0.8.0/Apply-0.8.0-darwin-arm64.dmg"><img src="docs/download/mac.svg" width="202" alt="Download Apply for macOS · Apple silicon"></a>
-  <a href="https://github.com/andreapadz24/apply/releases/download/v0.8.0/Apply-0.8.0-linux-x64.deb"><img src="docs/download/linux.svg" width="202" alt="Download Apply for Linux · Debian / Ubuntu x64"></a>
+  <a href="https://github.com/andreapadz24/apply/releases/download/v0.9.0/Apply-0.9.0-win32-x64-Setup.exe"><img src="docs/download/windows.svg" width="202" alt="Download Apply for Windows x64"></a>
+  <a href="https://github.com/andreapadz24/apply/releases/download/v0.9.0/Apply-0.9.0-darwin-arm64.dmg"><img src="docs/download/mac.svg" width="202" alt="Download Apply for macOS · Apple silicon"></a>
+  <a href="https://github.com/andreapadz24/apply/releases/download/v0.9.0/Apply-0.9.0-linux-x64.deb"><img src="docs/download/linux.svg" width="202" alt="Download Apply for Linux · Debian / Ubuntu x64"></a>
 </p>
 <p align="center">
   <sub>Standard download · Manual phone transfers · <a href="docs/PERSONAL.md#english">Set up automatic sync</a></sub>
@@ -79,7 +79,7 @@ Use the standard installer and Safari on iPhone. On the same Wi-Fi, open both ap
 
 **Computer and iPhone with automatic sync**
 
-In **0.8.0**, [set up your own cloud in Apply](docs/PERSONAL.md#english) using a Cloudflare Workers Free account. Pair once. After a successful upload, the other device can stay off until you open Apply online.
+In **0.9.0**, [set up your own cloud in Apply](docs/PERSONAL.md#english) using a Cloudflare Workers Free account. Pair once. After a successful upload, the other device can stay off until you open Apply online.
 
 Already using Apply? Back up each device before adding the new phone icon. AI and email access are optional in all three setups.
 
@@ -203,9 +203,11 @@ You can do every step above by hand. An agent is especially useful when the upda
 
 The desktop installer includes a local **Model Context Protocol (MCP)** server with 25 tools. It runs on your computer when your client starts it. You only need one installation of Apply.
 
-1. In Apply, open **Settings → Connections → AI assistant**. Choose your client and leave **Read only** selected.
-2. **Codex, Claude Code or Gemini CLI** · Install your chosen client first. Use **Copy command** and run it in PowerShell on Windows or Terminal on macOS and Linux. **Claude Desktop** · Use **Copy configuration** and add the `apply` entry to the existing `mcpServers` settings. Keep other servers intact.
-3. Restart the client. Copy the verification message from Apply or try this.
+1. Install the assistant on your computer. In Apply Desktop open **Settings → Connections → AI assistant**.
+2. Choose **Dot**, **Codex**, **Claude Desktop**, **Claude Code** or **Gemini CLI**. Keep **Read only** selected and click **Connect**. Apply checks its server and saves the local settings. No terminal needed.
+3. Restart your assistant and start a new conversation. To allow changes to applications, your profile and documents, choose **Manage applications → Update permissions**. Restart the assistant after changing permissions or disconnecting.
+
+**Using Dot?** Apply configures Codex for Dot. They share one connection and permission level. Open your dot’s profile in ChatGPT Desktop and choose **Computers → Your computer → Allow access**. Review the confirmation before accepting. [Computer access extends beyond Apply](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot), even with read-only MCP tools. Keep ChatGPT open and the computer online. Ask Dot to run this check in a local Codex task.
 
 > Call apply_policy and apply_dashboard. Tell me the Apply version, whether you can write, and how many applications are active. Do not open my email or change anything.
 
@@ -235,7 +237,7 @@ To let the agent save approved changes, select **Manage applications**, update t
 | --- | --- |
 | [OpenAI Codex](https://developers.openai.com/codex/mcp/), [Claude Code](https://code.claude.com/docs/en/mcp), Claude Desktop or [Gemini CLI](https://geminicli.com/docs/tools/mcp-server/) | Use the setup options above. Verify the two tools in your own client. |
 | [Claude Cowork](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile), [Grok Build](https://x.ai/build) or another local MCP client | Choose **Other MCP client** if the client can start a local `stdio` server. Adapt the configuration to its format. |
-| [OpenAI dots](https://openai.com/index/introducing-dots/), [Meta Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/), Grok Bot or another personal agent | Check what tools are available in that session. A cloud agent needs a supported connection to the computer running Apply. If it cannot call the two tools, ask for a summary and enter the changes manually. |
+| [Meta Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/), Grok Bot or another personal agent | Check what tools are available in that session. A cloud agent needs a supported connection to the computer running Apply. If it cannot call the two tools, ask for a summary and enter the changes manually. |
 
 Email access alone does not connect an agent to Apply. The installer cannot grant another service access to your computer. Never expose the local server to the internet. Your AI provider may process tool results and messages under its own terms.
 
@@ -247,11 +249,11 @@ Choose your installer above or use the links below. The download includes Node.j
 
 | Computer | Download | Install |
 | --- | --- | --- |
-| Windows x64 | [Setup.exe](https://github.com/andreapadz24/apply/releases/download/v0.8.0/Apply-0.8.0-win32-x64-Setup.exe) | Open the installer, confirm installation and use the Start menu. |
-| Mac · Apple silicon | [DMG](https://github.com/andreapadz24/apply/releases/download/v0.8.0/Apply-0.8.0-darwin-arm64.dmg) | Open the disk image and drag Apply into Applications. |
-| Ubuntu / Debian x64 | [DEB](https://github.com/andreapadz24/apply/releases/download/v0.8.0/Apply-0.8.0-linux-x64.deb) | Open with your package manager and choose Install. |
+| Windows x64 | [Setup.exe](https://github.com/andreapadz24/apply/releases/download/v0.9.0/Apply-0.9.0-win32-x64-Setup.exe) | Open the installer, confirm installation and use the Start menu. |
+| Mac · Apple silicon | [DMG](https://github.com/andreapadz24/apply/releases/download/v0.9.0/Apply-0.9.0-darwin-arm64.dmg) | Open the disk image and drag Apply into Applications. |
+| Ubuntu / Debian x64 | [DEB](https://github.com/andreapadz24/apply/releases/download/v0.9.0/Apply-0.9.0-linux-x64.deb) | Open with your package manager and choose Install. |
 
-Windows is unsigned and the Mac build is not notarized. Respect OS warnings. [Release notes, checksums and portable ZIP](https://github.com/andreapadz24/apply/releases/tag/v0.8.0)
+Windows is unsigned and the Mac build is not notarized. Respect OS warnings. [Release notes, checksums and portable ZIP](https://github.com/andreapadz24/apply/releases/tag/v0.9.0)
 
 Open Apply from your applications menu. Apply opens in its own window. Choose **Apply → Check for updates** to check GitHub for a newer release. Choose your language once. Add your first and last name, optionally include a photo, headline, LinkedIn and introduction, or select **Later**. Change languages from the flag in the header or **Settings**. Then choose **New application**. No Apply account or AI subscription is required.
 
