@@ -95,3 +95,12 @@ Choose **Test Apply’s MCP server**. Apply launches its bundled stdio server wi
 - For other local stdio clients, use the displayed command, arguments and environment in the format expected by that client.
 
 On Windows the generated commands use PowerShell quoting. If an Apply entry already exists, update its paths in the client before reconnecting. Preserve unrelated entries. The permission shown by apply_policy should match your selection.
+
+### Choosing a chat assistant
+
+- [ChatGPT Desktop](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt) can use local MCP plugins where supported. The optional Apply plugin ZIP requires a compatible plugin host and Node.js 24. Installation availability varies. Check the policy and dashboard before using it. Local tools do not follow your account into web chat.
+- [OpenAI Dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot) can delegate to a local Codex task if you enable computer access. This is a separate, broad permission. Configure Codex first and verify the actual tools in that task.
+- [Claude web and mobile](https://support.claude.com/en/articles/11725091-when-to-use-desktop-and-web-connectors) require remote connectors. Choose Claude Desktop for local configuration.
+- [Grok Bot](https://docs.grok.com/grok-bot/mcp) runs stdio on its own cloud computer. Local access from [Meta Muse](https://ai.meta.com/muse) is unverified. For either, ask for a draft based on a public posting and copy only reviewed details into Apply.
+
+Never publish your archive, paste configuration paths into a cloud chat or expose the local port. Phone sync does not grant cloud assistants access to Apply.

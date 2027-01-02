@@ -1567,5 +1567,14 @@
   "Il server MCP non risponde. Riavvia Apply e riprova.": "El servidor MCP no responde. Reinicia Apply y vuelve a intentarlo.",
   "Apply {0} risponde con {1} strumenti. Verifica ora il collegamento nel tuo assistente.": "Apply {0} respondió con {1} herramientas. Comprueba ahora la conexión en tu asistente.",
   "Apri PowerShell e incolla il comando. Il client deve essere già installato.": "Pega el comando en PowerShell con el cliente ya instalado.",
-  "Gemini disattiva MCP nelle cartelle non attendibili. Aprilo in un progetto di cui ti fidi.": "Gemini desactiva MCP en carpetas no fiables. Ábrelo en un proyecto de confianza."
+  "Gemini disattiva MCP nelle cartelle non attendibili. Aprilo in un progetto di cui ti fidi.": "Gemini desactiva MCP en carpetas no fiables. Ábrelo en un proyecto de confianza.",
+  "In ChatGPT Desktop puoi usare un plugin MCP locale se il tuo account lo consente. La chat web e il telefono non ereditano il collegamento.": "ChatGPT Desktop admite un plugin MCP local si tu cuenta lo permite. La conexión no se transfiere a la web ni al móvil.",
+  "Il plugin richiede Node.js 24 e un client che accetti plugin locali. Parte in sola lettura.": "El plugin requiere Node.js 24 y un cliente que admita plugins locales. Se inicia en modo de solo lectura.",
+  "Scarica il plugin Apply": "Descargar el plugin de Apply",
+  "Configura prima Codex. Se hai autorizzato Dot a usare questo computer, chiedigli di eseguire la verifica in un’attività Codex locale.": "Configura Codex primero. Si has autorizado a Dot a usar este equipo, pídele que ejecute la comprobación en una tarea local de Codex.",
+  "Claude sul web o sul telefono richiede un connettore remoto. Per usare l’archivio sul computer scegli Claude Desktop.": "Claude en la web o en el móvil necesita un conector remoto. Elige Claude Desktop para usar tus datos locales.",
+  "Grok Bot esegue i comandi sul suo computer cloud. Il tuo archivio è sul PC e non è collegato.": "Grok Bot ejecuta los comandos en su equipo en la nube. Tus datos están en tu PC y no están conectados.",
+  "Il collegamento diretto di Muse all’archivio locale non è verificato.": "No se ha verificado el acceso directo de Muse a tus datos locales.",
+  "Puoi anche far preparare una scheda da un annuncio pubblico. Controllala e copiala in Apply senza condividere l’archivio.": "También puedes preparar una ficha a partir de una oferta pública. Revísala y cópiala en Apply sin compartir tus datos.",
+  "Copia richiesta per una bozza": "Copiar solicitud de borrador"
 }

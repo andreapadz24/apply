@@ -1567,5 +1567,14 @@
   "Il server MCP non risponde. Riavvia Apply e riprova.": "Le serveur MCP ne répond pas. Redémarrez Apply et réessayez.",
   "Apply {0} risponde con {1} strumenti. Verifica ora il collegamento nel tuo assistente.": "Apply {0} a répondu avec {1} outils. Vérifiez la connexion dans votre assistant.",
   "Apri PowerShell e incolla il comando. Il client deve essere già installato.": "Collez la commande dans PowerShell après avoir installé le client.",
-  "Gemini disattiva MCP nelle cartelle non attendibili. Aprilo in un progetto di cui ti fidi.": "Gemini désactive MCP dans les dossiers non approuvés. Ouvrez-le dans un projet de confiance."
+  "Gemini disattiva MCP nelle cartelle non attendibili. Aprilo in un progetto di cui ti fidi.": "Gemini désactive MCP dans les dossiers non approuvés. Ouvrez-le dans un projet de confiance.",
+  "In ChatGPT Desktop puoi usare un plugin MCP locale se il tuo account lo consente. La chat web e il telefono non ereditano il collegamento.": "ChatGPT Desktop peut utiliser un plugin MCP local si votre compte le permet. Cette connexion ne se transfère ni au Web ni au téléphone.",
+  "Il plugin richiede Node.js 24 e un client che accetti plugin locali. Parte in sola lettura.": "Le plugin nécessite Node.js 24 et un client compatible avec les plugins locaux. Il démarre en lecture seule.",
+  "Scarica il plugin Apply": "Télécharger le plugin Apply",
+  "Configura prima Codex. Se hai autorizzato Dot a usare questo computer, chiedigli di eseguire la verifica in un’attività Codex locale.": "Configurez d’abord Codex. Si vous avez autorisé Dot à utiliser cet ordinateur, demandez-lui de lancer la vérification dans une tâche Codex locale.",
+  "Claude sul web o sul telefono richiede un connettore remoto. Per usare l’archivio sul computer scegli Claude Desktop.": "Claude sur le Web ou sur mobile nécessite un connecteur distant. Choisissez Claude Desktop pour utiliser vos données locales.",
+  "Grok Bot esegue i comandi sul suo computer cloud. Il tuo archivio è sul PC e non è collegato.": "Grok Bot exécute ses commandes dans le cloud. Vos données restent sur votre ordinateur et ne sont pas connectées.",
+  "Il collegamento diretto di Muse all’archivio locale non è verificato.": "La connexion directe de Muse à vos données locales n’a pas été vérifiée.",
+  "Puoi anche far preparare una scheda da un annuncio pubblico. Controllala e copiala in Apply senza condividere l’archivio.": "Vous pouvez aussi préparer une fiche à partir d’une offre publique. Relisez-la et copiez-la dans Apply sans partager vos données.",
+  "Copia richiesta per una bozza": "Copier la demande de brouillon"
 }

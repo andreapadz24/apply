@@ -1567,5 +1567,14 @@
   "Il server MCP non risponde. Riavvia Apply e riprova.": "The MCP server is unavailable. Restart Apply and try again.",
   "Apply {0} risponde con {1} strumenti. Verifica ora il collegamento nel tuo assistente.": "Apply {0} responded with {1} tools. Now verify the connection in your assistant.",
   "Apri PowerShell e incolla il comando. Il client deve essere già installato.": "Paste the command into PowerShell with the client already installed.",
-  "Gemini disattiva MCP nelle cartelle non attendibili. Aprilo in un progetto di cui ti fidi.": "Gemini disables MCP in untrusted folders. Open it in a project you trust."
+  "Gemini disattiva MCP nelle cartelle non attendibili. Aprilo in un progetto di cui ti fidi.": "Gemini disables MCP in untrusted folders. Open it in a project you trust.",
+  "In ChatGPT Desktop puoi usare un plugin MCP locale se il tuo account lo consente. La chat web e il telefono non ereditano il collegamento.": "ChatGPT Desktop can use a local MCP plugin if your account supports it. The connection does not carry over to web or mobile.",
+  "Il plugin richiede Node.js 24 e un client che accetti plugin locali. Parte in sola lettura.": "The plugin requires Node.js 24 and a client that accepts local plugins. It starts in read-only mode.",
+  "Scarica il plugin Apply": "Download the Apply plugin",
+  "Configura prima Codex. Se hai autorizzato Dot a usare questo computer, chiedigli di eseguire la verifica in un’attività Codex locale.": "Set up Codex first. If you have allowed Dot to use this computer, ask it to run the check in a local Codex task.",
+  "Claude sul web o sul telefono richiede un connettore remoto. Per usare l’archivio sul computer scegli Claude Desktop.": "Claude on the web or phone needs a remote connector. Choose Claude Desktop to use your local archive.",
+  "Grok Bot esegue i comandi sul suo computer cloud. Il tuo archivio è sul PC e non è collegato.": "Grok Bot runs commands on its cloud computer. Your archive is on your PC and is not connected.",
+  "Il collegamento diretto di Muse all’archivio locale non è verificato.": "Direct access from Muse to your local archive is unverified.",
+  "Puoi anche far preparare una scheda da un annuncio pubblico. Controllala e copiala in Apply senza condividere l’archivio.": "You can also turn a public job posting into a draft. Review it and copy it into Apply without sharing your archive.",
+  "Copia richiesta per una bozza": "Copy draft request"
 }
