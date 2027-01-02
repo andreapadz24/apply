@@ -1,4 +1,5 @@
 "use client";
+import {preparePhoto} from "./profile-photo";
 import {appUrl} from "../../lib/apply/mobile-runtime";
 
 import { groupLabel, groupDescription, fieldLabel, fieldQuestion, proficiencyLabel } from "../../lib/apply/display-labels";
@@ -83,9 +84,7 @@ export function ProfileEditor({initialTab="identity",initialGroup,state,docs,onS
  function fieldChange(i:number,j:number,patch:Partial<CareerCopyField>){setDraft(p=>changeCareerField(p,p.applicationGroups[i].fields[j].id,patch));}
  async function save(){if(socialIconBusy)return;if(!dirty){setMessage({text:tr("Nessuna modifica da salvare.")});notify(tr("Il profilo è già aggiornato."));return;}setSaving(true);setMessage(null);try{const clean={...draft,availability:tidy(draft.availability),tools:tidy(draft.tools),toolIcons:customToolIcons(tidy(draft.tools),draft.toolIcons),experience:draft.experience.map(e=>({...e,details:tidy(e.details)})),skills:draft.skills.map(g=>({...g,items:tidy(g.items)})),masterDocId:docs.some(d=>d.id===draft.masterDocId&&d.kind==="cv")?draft.masterDocId:null,masterCoverDocId:docs.some(d=>d.id===draft.masterCoverDocId&&d.kind==="cover")?draft.masterCoverDocId:null}; const result=await api<CareerProfileState>("profile","PUT",{profile:clean,revision:state.revision});onSaved(result);setDraft(clone(result.profile));setMessage({text:tr("Profilo aggiornato e salvato.")});notify(tr("Profilo aggiornato con successo."));}catch(e){setMessage({text:errorText(e),error:true});notify(tr("Profilo non salvato: ")+errorText(e),true);}finally{setSaving(false);}}
  async function photo(e:ChangeEvent<HTMLInputElement>){const file=e.target.files?.[0];e.target.value="";if(!file)return;setPhotoBusy(true);setMessage(null);try{
-  if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error(tr("Scegli una foto JPEG, PNG o WebP."));
-  let resized:Blob=file;if(file.size>480*1024){const img=await createImageBitmap(file);try{const canvas=document.createElement("canvas");canvas.width=480;canvas.height=480;const ctx=canvas.getContext("2d");if(!ctx)throw new Error(tr("Foto non leggibile."));const side=Math.min(img.width,img.height);ctx.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,480,480);resized=await new Promise<Blob>((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error(tr("Foto non leggibile."))),"image/jpeg",.88));}finally{img.close();}}
-  const form=new FormData();form.append("file",resized,resized.type==="image/png"?"foto.png":resized.type==="image/webp"?"foto.webp":"foto.jpg");const result=await api<CareerProfileState>("profile/photo","PUT",form);onSaved(result);setMessage({text:tr("Foto di profilo aggiornata.")});
+  const form=await preparePhoto(file);const result=await api<CareerProfileState>("profile/photo","PUT",form);onSaved(result);setMessage({text:tr("Foto di profilo aggiornata.")});
  }catch(err){setMessage({text:errorText(err),error:true});}finally{setPhotoBusy(false);}}
  async function removePhoto(){setPhotoBusy(true);try{const result=await api<CareerProfileState>("profile/photo","DELETE");onSaved(result);setConfirmPhoto(false);setMessage({text:tr("Foto rimossa.")});}catch(e){setMessage({text:errorText(e),error:true});}finally{setPhotoBusy(false);}}
  const cvDocs=docs.filter(d=>d.kind==="cv"),coverDocs=docs.filter(d=>d.kind==="cover"),otherDocs=docs.filter(d=>d.kind==="other");

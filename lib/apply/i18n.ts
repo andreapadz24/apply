@@ -19,7 +19,9 @@ export function isLocale(value: unknown): value is Locale {
 }
 export function savedLanguage(): Locale|null {
  if(typeof window==="undefined")return null;
- try{const value=window.localStorage.getItem(LANGUAGE_KEY);return isLocale(value)?value:null;}catch{return null;}
+ try{const value=window.localStorage.getItem(LANGUAGE_KEY);if(isLocale(value))return value;}catch{}
+ const device=typeof document==="undefined"?null:document.querySelector?.('meta[name="apply-language"]')?.getAttribute("content");
+ return isLocale(device)?device:null;
 }
 export function preferredLanguage(): Locale {
  if(typeof navigator==="undefined"||typeof window==="undefined")return "it";
@@ -33,9 +35,9 @@ export const intlLocale = (locale:Locale=language) => LOCALES.find(l=>l.id===loc
 const languageListeners=new Set<()=>void>();
 export const subscribeLanguage=(listener:()=>void)=>{languageListeners.add(listener);return ()=>{languageListeners.delete(listener);};};
 export const currentLanguage=()=>language;
-export function saveLanguage(locale:Locale):boolean {
+export function saveLanguage(locale:Locale,storedOnDevice=false):boolean {
  if(!isLocale(locale)||typeof window==="undefined")return false;
- try{window.localStorage.setItem(LANGUAGE_KEY,locale);}catch{return false;}
+ try{window.localStorage.setItem(LANGUAGE_KEY,locale);}catch{if(!storedOnDevice)return false;}
  language=locale;document.documentElement.lang=locale;
  for(const listener of languageListeners)listener();
  return true;

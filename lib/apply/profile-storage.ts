@@ -41,14 +41,17 @@ export async function readCareerPhoto(ownerId:string) {
   const bytes=Uint8Array.from(atob(row.photo_data),v=>v.charCodeAt(0));
   return {body:bytes,mime:row.photo_mime,size:bytes.byteLength,filename:"foto-profilo"};
 }
-export async function putCareerPhoto(ownerId:string,email:string,file:File) {
+export async function putCareerPhoto(ownerId:string,email:string,file:File,expected?:{revision:number;photoUpdatedAt:string|null}) {
   if(file.size>PROFILE_PHOTO_LIMIT)throw new ApplyError(413,"La foto deve essere al massimo 512 KB.");
   const mime=await checkedMime(file,true);
   if(!["image/jpeg","image/png","image/webp"].includes(mime))throw new ApplyError(415,"Usa JPEG, PNG o WebP.");
   const bytes=new Uint8Array(await file.arrayBuffer());let binary="";
   for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));
   await ensureProfile(ownerId,email);
-  await profileDb().prepare("UPDATE career_profiles SET photo_data=?,photo_mime=?,photo_updated_at=? WHERE owner_id=?").bind(btoa(binary),mime,stamp(),ownerId).run();
+  const guard=expected?" AND revision=? AND photo_updated_at IS ?":"";
+  const updated=await profileDb().prepare("UPDATE career_profiles SET photo_data=?,photo_mime=?,photo_updated_at=? WHERE owner_id=?"+guard)
+    .bind(btoa(binary),mime,stamp(),ownerId,...(expected?[expected.revision,expected.photoUpdatedAt]:[])).run();
+  if(!updated.meta.changes)throw new ApplyError(409,"The profile or photo has changed. Read the profile again.");
   return readCareerProfile(ownerId,email);
 }
 export async function deleteCareerPhoto(ownerId:string,email:string) {

@@ -7,6 +7,7 @@ import { dirname, extname, isAbsolute, relative, resolve, sep } from "node:path"
 import { fileURLToPath } from "node:url";
 import { randomBytes, timingSafeEqual } from "node:crypto";
 import { platform, tmpdir } from "node:os";
+import {checkAgent} from "./agent-check";
 import { handle } from "./api";
 import { localDataPath } from "./local-storage";
 
@@ -17,8 +18,18 @@ const host="127.0.0.1:"+port, origin="http://"+host;
 declare const __CLOUD_DIGEST__:string;
 import {cloudAddress,cloudSetup} from './cloudflare-setup';
 import {lstatSync,readFileSync} from 'node:fs';
-import {link,unlink,writeFile} from 'node:fs/promises';
+import {link,unlink,writeFile,rename} from 'node:fs/promises';
 
+const languagePath=resolve(localDataPath(),"apply-language.txt");
+const validLanguage=(value:unknown):value is string=>typeof value==="string"&&["it","en","fr","es","de"].includes(value);
+function loadLanguage(){
+ const file=lstatSync(languagePath,{throwIfNoEntry:false});
+ if(file?.isFile()&&file.size===2){
+  const value=readFileSync(languagePath,"utf8");
+  if(validLanguage(value))return value;
+ }
+ return "";
+}
 const settings=resolve(localDataPath(),'apply-cloud.json'),pending=settings+'.pending';
 function loadSite(filename:string){
  const info=lstatSync(filename,{throwIfNoEntry:false});
@@ -73,23 +84,40 @@ const server=createServer(async(req,res)=>{
   if(url.pathname.startsWith("/api/")){
     if(!authorized(req)){fail(res,401,"Ricarica Apply per iniziare una sessione locale.");return;}
     if(!["GET","POST","PUT","PATCH","DELETE"].includes(method)){fail(res,405,"Metodo non supportato.");return;}
-    if(url.pathname==="/api/agent/setup"){
-      if(method!=="GET"){fail(res,405,"Metodo non supportato.");return;}
+    const probe=url.pathname==="/api/agent/check";
+    if(probe||url.pathname==="/api/agent/setup"){
+      if(probe&&(req.headers.origin!==origin||url.search||req.headers["transfer-encoding"]||Number(req.headers["content-length"]??0)!==0)){fail(res,403,"Invalid request");return;}
+      if(method!==(probe?"POST":"GET")){fail(res,405,"Metodo non supportato.");return;}
       const dataDir=localDataPath(),env:Record<string,string>={APPLY_DATA_DIR:dataDir,APPLY_MCP_WRITE:"0"};
       const tempRoot=realpathSync.native(tmpdir()),tempRelative=relative(tempRoot,dataDir);
       if(tempRelative&&!isAbsolute(tempRelative)&&tempRelative!==".."&&!tempRelative.startsWith(".."+sep)){
        if(platform()==="win32"){env.TEMP=tempRoot;env.TMP=tempRoot;}else env.TMPDIR=tempRoot;
       }
       const setup={command:process.execPath,args:[resolve(dirname(fileURLToPath(import.meta.url)),"mcp.mjs")],env,platform:platform()};
-      res.writeHead(200,{...sec,"Content-Type":"application/json; charset=utf-8"});res.end(JSON.stringify(setup));return;
+      const response=probe?await checkAgent(setup).catch(()=>null):setup;
+      if(!response){fail(res,503,"MCP unavailable");return;}
+      res.writeHead(200,{...sec,"Content-Type":"application/json; charset=utf-8"});res.end(JSON.stringify(response));return;
     }
     if(method!=="GET"&&req.headers.origin!==origin){fail(res,403,"Origine richiesta per modificare i dati.");return;}
+    const languageRequest=url.pathname==="/api/language";
+    if(languageRequest&&(method!=="PUT"||url.search||req.headers["content-type"]?.split(";")[0]!=="application/json")){fail(res,400,"Invalid request");return;}
     const cloud=url.pathname==="/api/cloud-setup";
     if(cloud&&(method!=="POST"||url.search||req.headers["content-type"]?.split(";")[0]!=="application/json")){fail(res,400,"Invalid request");return;}
-    const limit=cloud?2048:(url.pathname==="/api/device-sync/apply"||url.pathname==="/api/device-sync/restore")?72*1024*1024:LIMIT;
+    const limit=languageRequest?64:cloud?2048:(url.pathname==="/api/device-sync/apply"||url.pathname==="/api/device-sync/restore")?72*1024*1024:LIMIT;
     if(Number(req.headers["content-length"]??0)>limit){fail(res,413,"File troppo grande.");return;}
     const chunks:Buffer[]=[];let total=0;
     for await(const chunk of req){const b=Buffer.from(chunk);total+=b.length;if(total>limit){fail(res,413,"File troppo grande.");return;}chunks.push(b);}
+    if(languageRequest){
+      let value:unknown;
+      try{value=JSON.parse(Buffer.concat(chunks).toString()).language;}catch{}
+      if(!validLanguage(value)){fail(res,400,"Invalid language");return;}
+      if(loadLanguage()!==value){
+       const tmp=languagePath+"."+randomBytes(12).toString("hex");
+       await writeFile(tmp,value,{flag:"wx",mode:0o600});
+       try{await rename(tmp,languagePath);}catch(error){await unlink(tmp).catch(()=>{});throw error;}
+      }
+      res.writeHead(200,{...sec,"Content-Type":"application/json"});res.end(JSON.stringify({language:value}));return;
+    }
     if(cloud){
       try{
        const result=endpoint?{ready:true}:await setup(JSON.parse(Buffer.concat(chunks).toString()));
@@ -107,6 +135,8 @@ const server=createServer(async(req,res)=>{
   if(method!=="GET"&&method!=="HEAD"){fail(res,405,"Metodo non supportato.");return;}
   if(url.pathname==="/"||url.pathname==="/index.html"){
     let page=await readFile(resolve(root,"index.html"),"utf8");
+    const locale=loadLanguage();
+    if(locale)page=page.replace('<head>','<head><meta name="apply-language" content="'+locale+'">');
     if(endpoint&&!bundled)page=page.replace('<head>','<head><meta name="apply-service" content="'+endpoint+'">');
     res.writeHead(200,{...sec,"Content-Type":mime[".html"],"Set-Cookie":cookie+"="+session+"; Path=/; HttpOnly; SameSite=Strict"});
     res.end(method==="HEAD"?undefined:page);return;
@@ -124,3 +154,6 @@ const server=createServer(async(req,res)=>{
 });
 server.listen(port,"127.0.0.1",()=>{process.send?.("ready");console.log("Apply is running on "+origin+"\nLocal data: "+localDataPath()+"\nPress Ctrl+C to stop.");});
 server.on("error",(err:NodeJS.ErrnoException)=>{if(err.code==="EADDRINUSE")process.send?.("already-running");console.error("Apply could not start:",err.message);process.exitCode=1;});
+
+// An Electron parent owns this process. Never leave a stale listener behind.
+if(process.send)process.once("disconnect",()=>{server.close(()=>process.exit(0));server.closeIdleConnections();});

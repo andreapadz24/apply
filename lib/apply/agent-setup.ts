@@ -18,3 +18,9 @@ export function agentSetupCommand(setup:AgentSetup,client:string,write:boolean):
  if(client==='gemini')return 'gemini mcp add --scope user --transport stdio '+env+' apply '+[config.command,...config.args].map(q).join(' ');
  return 'claude mcp add --scope user '+env+' --transport stdio apply -- '+[config.command,...config.args].map(q).join(' ');
 }
+
+export function codexConfiguration(setup:AgentSetup,write:boolean){
+ const config=localConfig(setup,write);
+ return ["[mcp_servers.apply]","command = "+JSON.stringify(config.command),"args = "+JSON.stringify(config.args),
+  "","[mcp_servers.apply.env]",...Object.entries(config.env).map(([key,value])=>key+" = "+JSON.stringify(value))].join("\n");
+}

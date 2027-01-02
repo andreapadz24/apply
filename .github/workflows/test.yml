@@ -27,6 +27,10 @@ jobs:
       - run: npm run check
       - run: npm run check:mobile
       - run: npm run audit:privacy
+      - run: npm ci --prefix scripts/desktop --ignore-scripts
+      - run: npm audit --prefix scripts/desktop --audit-level=high
+      - run: node scripts/desktop/node_modules/electron/install.js
+      - run: npm run package:desktop
       - run: npm audit --audit-level=high
       - run: npm audit --prefix scripts/worker-tools --audit-level=high
   gate:

@@ -5,7 +5,7 @@ import {mkdtemp,rm,realpath} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {resolve,join} from 'node:path';
 import {createServer} from 'node:net';
-import {agentConfiguration,agentSetupCommand} from '../lib/apply/agent-setup.ts';
+import {agentConfiguration,agentSetupCommand,codexConfiguration} from '../lib/apply/agent-setup.ts';
 import {Client} from '@modelcontextprotocol/sdk/client/index.js';
 import {StdioClientTransport} from '@modelcontextprotocol/sdk/client/stdio.js';
 
@@ -37,6 +37,10 @@ test('desktop setup API exposes only authenticated same-origin local configurati
   assert.deepEqual(Object.keys(cfg).sort(),['args','command','env','platform']);
   assert.ok(Object.keys(cfg.env).every(k=>['APPLY_DATA_DIR','APPLY_MCP_WRITE','TMPDIR','TMP','TEMP'].includes(k)));
   assert.equal((await fetch(base+'/api/agent/setup',{method:'POST',headers:{cookie,origin:base}})).status,405);
+  assert.equal((await fetch(base+'/api/agent/check',{method:'POST',headers:{cookie}})).status,403);
+  assert.equal((await fetch(base+'/api/agent/check',{method:'POST',headers:{cookie,origin:base},body:'{}'})).status,403);
+  const check=await fetch(base+'/api/agent/check',{method:'POST',headers:{cookie,origin:base}});
+  assert.equal(check.status,200);const report=await check.json();assert.equal(report.tools,25);assert.match(report.version,/^\d+\.\d+\.\d+/);
   const created=await fetch(base+'/api/applications',{method:'POST',headers:{cookie,origin:base,'content-type':'application/json'},body:JSON.stringify({company:'Synthetic configuration test',role:'Operations'})});assert.equal(created.status,201);
   // Start the real agent using exactly the generated configuration, not the
   // test's convenient inherited environment or original (possibly aliased) path.
@@ -47,4 +51,13 @@ test('desktop setup API exposes only authenticated same-origin local configurati
    const dashboard=await client.callTool({name:'apply_dashboard',arguments:{}});assert.equal(dashboard.isError,undefined);const data=dashboard.structuredContent??JSON.parse(dashboard.content.find(c=>c.type==='text').text);assert.equal(data.counts.pending,1);
   }finally{await client.close();}
  }finally{if(child.exitCode===null)await new Promise(r=>{child.once('exit',r);child.kill()});await rm(dir,{recursive:true,force:true});}
+});
+
+test("Codex uses TOML, preserves spaces and quotes, and defaults to read-only",()=>{
+ const setup={...fixture,platform:"win32",command:"C:\\Program Files\\Apply\\node.exe",args:["C:\\User's Files\\mcp.mjs"]};
+ assert.ok(agentSetupCommand(setup,"codex",false).includes("User''s Files"));
+ const toml=codexConfiguration(setup,false);
+ assert.ok(toml.includes("[mcp_servers.apply.env]"));
+ assert.ok(toml.includes("command = "+JSON.stringify(setup.command)));
+ assert.ok(toml.includes('APPLY_MCP_WRITE = "0"'));
 });

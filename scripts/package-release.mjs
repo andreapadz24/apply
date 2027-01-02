@@ -19,6 +19,7 @@ async function collect(base,paths){
  const files=[];
  async function visit(abs){
   const info=await lstat(abs),name=normalize(relative(base,abs));
+  if(name==="scripts/desktop/node_modules")return;
   if(!name||name.startsWith("../")||forbidden.test(name))throw Error("Unsafe package entry: "+name);
   if(info.isSymbolicLink())throw Error("Symlink in release: "+name);
   if(info.isDirectory()){for(const item of await readdir(abs))await visit(resolve(abs,item));}

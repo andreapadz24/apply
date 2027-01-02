@@ -25,7 +25,7 @@ export async function api<T>(path: string, method: string = "GET", data?: object
     throw new ApiError(response.status, result?.error ? tr(result.error) : (response.status === 401 || response.redirected
       ? tr("La sessione è scaduta. Ricarica la pagina per accedere.") : tr("Si è verificato un problema. Riprova.")));
   }
-  if(method!=='GET'&&path!=='device-sync/apply'&&typeof window!=='undefined')window.dispatchEvent(new Event('apply-local-change'));
+  if(method!=='GET'&&path!=='agent/check'&&path!=='device-sync/apply'&&typeof window!=='undefined')window.dispatchEvent(new Event('apply-local-change'));
   return result as T;
 }
 

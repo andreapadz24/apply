@@ -1557,5 +1557,15 @@
   "Collega il telefono una volta. Basta un account Cloudflare gratuito.": "Vincula tu teléfono una vez. Solo necesitas una cuenta gratuita de Cloudflare.",
   "Inquadra il QR con la fotocamera del telefono per aprire la tua app su Cloudflare.": "Escanea el QR con la cámara del teléfono para abrir tu app en Cloudflare.",
   "Se il token è corretto, cerca “Copy account ID” su Cloudflare e incolla qui l’ID.": "Si el token es correcto, busca “Copy account ID” en Cloudflare y pega el ID aquí.",
-  "Controlla il piano su Cloudflare": "Ver el plan de Cloudflare"
+  "Controlla il piano su Cloudflare": "Ver el plan de Cloudflare",
+  "Come ti chiami?": "¿Cómo te llamas?",
+  "Per iniziare bastano nome e cognome. Puoi completare il profilo quando vuoi.": "Para empezar, basta con tu nombre y apellido. Completa el resto cuando quieras.",
+  "Più tardi": "Más tarde",
+  "Salva e continua": "Guardar y continuar",
+  "Inserisci nome e cognome oppure scegli Più tardi.": "Escribe tu nombre y apellido o elige Más tarde.",
+  "Prova il server MCP di Apply": "Probar el servidor MCP de Apply",
+  "Il server MCP non risponde. Riavvia Apply e riprova.": "El servidor MCP no responde. Reinicia Apply y vuelve a intentarlo.",
+  "Apply {0} risponde con {1} strumenti. Verifica ora il collegamento nel tuo assistente.": "Apply {0} respondió con {1} herramientas. Comprueba ahora la conexión en tu asistente.",
+  "Apri PowerShell e incolla il comando. Il client deve essere già installato.": "Pega el comando en PowerShell con el cliente ya instalado.",
+  "Gemini disattiva MCP nelle cartelle non attendibili. Aprilo in un progetto di cui ti fidi.": "Gemini desactiva MCP en carpetas no fiables. Ábrelo en un proyecto de confianza."
 }

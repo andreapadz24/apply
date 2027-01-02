@@ -66,3 +66,32 @@ The same direct connection can be completed using an image of the other device's
 Each new agent selection starts in read-only mode. Choose write access explicitly if you want to let that local client manage your applications. If automatic clipboard access is unavailable, the exact requested command, configuration, or verification message is shown so you can select and copy it manually. Copying a command is not proof of connection: verify it in your client.
 
 **Italiano — senza fotocamera e con connessioni lente:** apri un’immagine del QR o il codice testuale. Il riconoscimento del QR avviene sul tuo dispositivo; non carica immagini online. Entrambi i dispositivi devono restare aperti. Se manca la seconda conferma finale, la sincronizzazione si interrompe senza iniziare l’applicazione delle modifiche; se la rete cade dopo la conferma di entrambi, controlla il risultato su entrambi i dispositivi prima di riprovare. Ogni nuova scelta di assistente AI parte in sola lettura; in caso di copia automatica non disponibile mostriamo il testo esatto da copiare. I client disponibili solo nel cloud non sono collegati direttamente al server MCP locale.
+
+### Desktop Edition
+
+The Electron window runs the same local archive service on loopback. Close older launchers before opening it. The optional **Apply → Open in browser** command opens this service in the default browser. Do not edit in both windows at once. The browser and Electron keep separate language, theme and pairing settings. The private pairing key cannot be exported. Finish syncing, verify both copies and back up each device before disconnecting a previous pair. Pair once from the Electron window. Keep using the same installed phone app.
+
+Use **Settings → Connections → AI assistant** again after moving the installation. Keep read-only access unless edits are needed. Confirm the preview before each write. New tools use the same local storage rules as the UI. Profile and media changes have no agent Undo. Clients may limit payload size below the application limits.
+
+| Tool | Input |
+| --- | --- |
+| apply_update_profile | Current revision and a patch. Include entire lists when changing them. |
+| apply_set_job_description | Verified text, source, application ID and current revision. |
+| apply_set_profile_photo | Current profile revision and photoUpdatedAt, PNG/JPEG/WebP up to 512 KiB. |
+| apply_set_company_logo | Application ID, current revision and raster image up to 2 MiB. |
+| apply_upload_document | Fresh UUID, kind, name and approved file up to 15 MiB. Optional baseId creates a version. |
+| apply_write_letter | Fresh UUID, name, text and optional baseId. Link the saved version separately. |
+
+Files require a plain filename and canonical base64 content, never a path. Apply cannot fetch attachments from a mailbox. A compatible agent must obtain the specific approved file. Consider your agent provider's handling of personal data first.
+
+### Test a desktop assistant
+
+Choose **Test Apply’s MCP server**. Apply launches its bundled stdio server with read-only permissions, checks the tool list and reads the policy. This verifies the local installation only. Paste the verification message in the chosen client to check that it can reach the same server.
+
+- [Codex](https://developers.openai.com/codex/mcp/) supports the generated CLI command or TOML in config.toml. Check the entry with `codex mcp get apply`.
+- [Claude Desktop](https://modelcontextprotocol.io/docs/develop/connect-local-servers) uses JSON. Merge the apply entry under mcpServers in claude_desktop_config.json and restart the app.
+- [Claude Code](https://code.claude.com/docs/en/mcp) uses the generated CLI command. Check the connection with `claude mcp get apply`.
+- [Gemini CLI](https://geminicli.com/docs/tools/mcp-server/) lists the connection with `gemini mcp list`. Run it in a project you trust. Untrusted folders may disable MCP.
+- For other local stdio clients, use the displayed command, arguments and environment in the format expected by that client.
+
+On Windows the generated commands use PowerShell quoting. If an Apply entry already exists, update its paths in the client before reconnecting. Preserve unrelated entries. The permission shown by apply_policy should match your selection.
