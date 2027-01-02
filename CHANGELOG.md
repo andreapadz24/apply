@@ -5,6 +5,7 @@
 - Remember the desktop language across restarts. Switch languages from the header and optionally create a profile at first launch.
 - Open Apply in a sandboxed Electron window on Windows, macOS and Linux. Keep the existing local database, file storage and personal cloud configuration.
 - Check for updates from the Apply menu. Downloads stay on GitHub.
+- Show client-specific icons and verification commands. Test the bundled MCP server locally without reading application records.
 - Add six opt-in MCP tools for profile edits, verified descriptions, profile photos, company logos, document versions and letters.
 - Keep the phone's encrypted sync and manual transfer. A browser pairing belongs to its original profile. Back up both devices and pair once in Electron when switching.
 

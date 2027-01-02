@@ -83,3 +83,15 @@ Use **Settings → Connections → AI assistant** again after moving the install
 | apply_write_letter | Fresh UUID, name, text and optional baseId. Link the saved version separately. |
 
 Files require a plain filename and canonical base64 content, never a path. Apply cannot fetch attachments from a mailbox. A compatible agent must obtain the specific approved file. Consider your agent provider's handling of personal data first.
+
+### Test a desktop assistant
+
+Choose **Test Apply’s MCP server**. Apply launches its bundled stdio server with read-only permissions, checks the tool list and reads the policy. This verifies the local installation only. Paste the verification message in the chosen client to check that it can reach the same server.
+
+- [Codex](https://developers.openai.com/codex/mcp/) supports the generated CLI command or TOML in config.toml. Check the entry with `codex mcp get apply`.
+- [Claude Desktop](https://modelcontextprotocol.io/docs/develop/connect-local-servers) uses JSON. Merge the apply entry under mcpServers in claude_desktop_config.json and restart the app.
+- [Claude Code](https://code.claude.com/docs/en/mcp) uses the generated CLI command. Check the connection with `claude mcp get apply`.
+- [Gemini CLI](https://geminicli.com/docs/tools/mcp-server/) lists the connection with `gemini mcp list`. Run it in a project you trust. Untrusted folders may disable MCP.
+- For other local stdio clients, use the displayed command, arguments and environment in the format expected by that client.
+
+On Windows the generated commands use PowerShell quoting. If an Apply entry already exists, update its paths in the client before reconnecting. Preserve unrelated entries. The permission shown by apply_policy should match your selection.

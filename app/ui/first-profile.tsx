@@ -8,12 +8,22 @@ import {preparePhoto} from "./profile-photo";
 import {Brand} from "./elements";
 
 export function FirstProfile({initial,done}:{initial:CareerProfileState;done:(value:CareerProfileState)=>void}){
- const [photo,setPhoto]=useState<File>(),[preview,setPreview]=useState("");
+ const [photo,setPhoto]=useState<File>(),preview=useRef<HTMLCanvasElement>(null);
  const [busy,setBusy]=useState(false),[error,setError]=useState(""),[current,setCurrent]=useState(initial);
  const input=useRef<HTMLInputElement>(null);
  useEffect(()=>{
-  if(!photo){setPreview("");return;}
-  const url=URL.createObjectURL(photo);setPreview(url);return ()=>URL.revokeObjectURL(url);
+  if(!photo)return;
+  let active=true;
+  const fail=()=>{if(active){setPhoto(undefined);setError(tr("Foto non leggibile."));}};
+  if(!["image/jpeg","image/png","image/webp"].includes(photo.type)){fail();return;}
+  void createImageBitmap(photo).then(bitmap=>{
+   try{
+    if(!active)return;
+    const side=Math.min(bitmap.width,bitmap.height);
+    preview.current?.getContext("2d")?.drawImage(bitmap,(bitmap.width-side)/2,(bitmap.height-side)/2,side,side,0,0,128,128);
+   }finally{bitmap.close();}
+  }).catch(fail);
+  return ()=>{active=false;};
  },[photo]);
  async function save(e:FormEvent<HTMLFormElement>){
   e.preventDefault();if(busy)return;
@@ -38,8 +48,8 @@ export function FirstProfile({initial,done}:{initial:CareerProfileState;done:(va
   <p>{tr("Per iniziare bastano nome e cognome. Puoi completare il profilo quando vuoi.")}</p>
   <fieldset disabled={busy}>
    <div className="first-photo">
-    <span>{preview?<img src={preview} alt={tr("Foto di profilo")}/>:<UserRound size={28}/>}</span>
-    <input hidden type="file" accept="image/jpeg,image/png,image/webp" ref={input} onChange={e=>{const file=e.target.files?.[0];if(file)setPhoto(file);e.target.value="";}}/>
+    <span>{photo?<canvas ref={preview} width={128} height={128} role="img" aria-label={tr("Foto di profilo")}/>:<UserRound size={28}/>}</span>
+    <input hidden type="file" accept="image/jpeg,image/png,image/webp" ref={input} onChange={e=>{const file=e.target.files?.[0];if(file){setError("");setPhoto(file);}e.target.value="";}}/>
     <button className="button secondary" type="button" onClick={()=>input.current?.click()}><Camera size={16}/>{photo?tr("Cambia foto"):tr("Carica foto")}</button>
     {photo&&<button type="button" className="first-skip" onClick={()=>setPhoto(undefined)}>{tr("Rimuovi")}</button>}
    </div>

@@ -1562,5 +1562,10 @@
   "Per iniziare bastano nome e cognome. Puoi completare il profilo quando vuoi.": "Vor- und Nachname reichen für den Anfang. Den Rest kannst du jederzeit ergänzen.",
   "Più tardi": "Später",
   "Salva e continua": "Speichern und weiter",
-  "Inserisci nome e cognome oppure scegli Più tardi.": "Gib deinen Vor- und Nachnamen ein oder wähle Später."
+  "Inserisci nome e cognome oppure scegli Più tardi.": "Gib deinen Vor- und Nachnamen ein oder wähle Später.",
+  "Prova il server MCP di Apply": "MCP-Server von Apply testen",
+  "Il server MCP non risponde. Riavvia Apply e riprova.": "Der MCP-Server antwortet nicht. Starte Apply neu und versuche es erneut.",
+  "Apply {0} risponde con {1} strumenti. Verifica ora il collegamento nel tuo assistente.": "Apply {0} hat mit {1} Tools geantwortet. Prüfe nun die Verbindung in deinem Assistenten.",
+  "Apri PowerShell e incolla il comando. Il client deve essere già installato.": "Installiere zuerst den Client und füge dann den Befehl in PowerShell ein.",
+  "Gemini disattiva MCP nelle cartelle non attendibili. Aprilo in un progetto di cui ti fidi.": "Gemini deaktiviert MCP in nicht vertrauenswürdigen Ordnern. Öffne es in einem vertrauenswürdigen Projekt."
 }

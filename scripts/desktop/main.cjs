@@ -64,8 +64,9 @@ function external(raw){
 async function openWindow(){
  const ses=session.defaultSession;
  const trusted=c=>Boolean(c&&c===win?.webContents&&c.getURL().startsWith(origin+'/'));
- ses.setPermissionCheckHandler((c,p,o)=>trusted(c)&&o===origin&&p==='media');
+ ses.setPermissionCheckHandler((c,p,o)=>trusted(c)&&o===origin&&(p==='media'||p==='clipboard-sanitized-write'));
  ses.setPermissionRequestHandler(async(c,p,respond,details)=>{
+  if(p==='clipboard-sanitized-write')return respond(trusted(c)&&details.isMainFrame);
   if(!trusted(c)||p!=='media'||!details.isMainFrame||details.mediaTypes?.join()!=='video')return respond(false);
   const {response}=await dialog.showMessageBox(win,{message:t('Consenti ad Apply di usare la fotocamera per leggere il QR?','Allow Apply to use the camera to scan a QR code?'),buttons:[t('Annulla','Cancel'),t('Consenti','Allow')],cancelId:0});
   respond(response===1&&trusted(c));
