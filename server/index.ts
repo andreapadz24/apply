@@ -17,8 +17,18 @@ const host="127.0.0.1:"+port, origin="http://"+host;
 declare const __CLOUD_DIGEST__:string;
 import {cloudAddress,cloudSetup} from './cloudflare-setup';
 import {lstatSync,readFileSync} from 'node:fs';
-import {link,unlink,writeFile} from 'node:fs/promises';
+import {link,unlink,writeFile,rename} from 'node:fs/promises';
 
+const languagePath=resolve(localDataPath(),"apply-language.txt");
+const validLanguage=(value:unknown):value is string=>typeof value==="string"&&["it","en","fr","es","de"].includes(value);
+function loadLanguage(){
+ const file=lstatSync(languagePath,{throwIfNoEntry:false});
+ if(file?.isFile()&&file.size===2){
+  const value=readFileSync(languagePath,"utf8");
+  if(validLanguage(value))return value;
+ }
+ return "";
+}
 const settings=resolve(localDataPath(),'apply-cloud.json'),pending=settings+'.pending';
 function loadSite(filename:string){
  const info=lstatSync(filename,{throwIfNoEntry:false});
@@ -84,12 +94,25 @@ const server=createServer(async(req,res)=>{
       res.writeHead(200,{...sec,"Content-Type":"application/json; charset=utf-8"});res.end(JSON.stringify(setup));return;
     }
     if(method!=="GET"&&req.headers.origin!==origin){fail(res,403,"Origine richiesta per modificare i dati.");return;}
+    const languageRequest=url.pathname==="/api/language";
+    if(languageRequest&&(method!=="PUT"||url.search||req.headers["content-type"]?.split(";")[0]!=="application/json")){fail(res,400,"Invalid request");return;}
     const cloud=url.pathname==="/api/cloud-setup";
     if(cloud&&(method!=="POST"||url.search||req.headers["content-type"]?.split(";")[0]!=="application/json")){fail(res,400,"Invalid request");return;}
-    const limit=cloud?2048:(url.pathname==="/api/device-sync/apply"||url.pathname==="/api/device-sync/restore")?72*1024*1024:LIMIT;
+    const limit=languageRequest?64:cloud?2048:(url.pathname==="/api/device-sync/apply"||url.pathname==="/api/device-sync/restore")?72*1024*1024:LIMIT;
     if(Number(req.headers["content-length"]??0)>limit){fail(res,413,"File troppo grande.");return;}
     const chunks:Buffer[]=[];let total=0;
     for await(const chunk of req){const b=Buffer.from(chunk);total+=b.length;if(total>limit){fail(res,413,"File troppo grande.");return;}chunks.push(b);}
+    if(languageRequest){
+      let value:unknown;
+      try{value=JSON.parse(Buffer.concat(chunks).toString()).language;}catch{}
+      if(!validLanguage(value)){fail(res,400,"Invalid language");return;}
+      if(loadLanguage()!==value){
+       const tmp=languagePath+"."+randomBytes(12).toString("hex");
+       await writeFile(tmp,value,{flag:"wx",mode:0o600});
+       try{await rename(tmp,languagePath);}catch(error){await unlink(tmp).catch(()=>{});throw error;}
+      }
+      res.writeHead(200,{...sec,"Content-Type":"application/json"});res.end(JSON.stringify({language:value}));return;
+    }
     if(cloud){
       try{
        const result=endpoint?{ready:true}:await setup(JSON.parse(Buffer.concat(chunks).toString()));
@@ -107,6 +130,8 @@ const server=createServer(async(req,res)=>{
   if(method!=="GET"&&method!=="HEAD"){fail(res,405,"Metodo non supportato.");return;}
   if(url.pathname==="/"||url.pathname==="/index.html"){
     let page=await readFile(resolve(root,"index.html"),"utf8");
+    const locale=loadLanguage();
+    if(locale)page=page.replace('<head>','<head><meta name="apply-language" content="'+locale+'">');
     if(endpoint&&!bundled)page=page.replace('<head>','<head><meta name="apply-service" content="'+endpoint+'">');
     res.writeHead(200,{...sec,"Content-Type":mime[".html"],"Set-Cookie":cookie+"="+session+"; Path=/; HttpOnly; SameSite=Strict"});
     res.end(method==="HEAD"?undefined:page);return;

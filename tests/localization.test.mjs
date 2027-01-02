@@ -64,3 +64,16 @@ test("Locale changes update existing module-level labels and formatters without 
   unsubscribe();assert.deepEqual(events,["en","fr","es","de","it"]);
  }finally{delete globalThis.window;delete globalThis.document;}
 });
+
+test("The desktop language survives an empty browser preference store",async()=>{
+ const bundle=await build({entryPoints:["lib/apply/i18n.ts"],bundle:true,format:"esm",platform:"node",write:false});
+ globalThis.document={documentElement:{},querySelector:()=>({getAttribute:()=>"es"})};
+ globalThis.window={localStorage:{getItem:()=>null,setItem:()=>{throw new Error("blocked");}}};
+ try{
+  const locale=await import("data:text/javascript;base64,"+Buffer.from(bundle.outputFiles[0].text).toString("base64"));
+  assert.equal(locale.currentLanguage(),"es");
+  assert.equal(locale.saveLanguage("it"),false);
+  assert.equal(locale.saveLanguage("it",true),true);
+  assert.equal(locale.currentLanguage(),"it");
+ }finally{delete globalThis.window;delete globalThis.document;}
+});

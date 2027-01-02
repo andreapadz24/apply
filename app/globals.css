@@ -4056,3 +4056,49 @@ html[data-theme="dark"] .module-tone-blue{--module-edit-tone:#bfd7ff;--module-ed
 .module-kind-warning p{margin:0;}
 .module-kind-warning>button{justify-self:start;min-height:30px;}
 @media (max-width:740px){.typed-module-form>.field:first-child{max-width:none;}}
+
+/* The quick switch uses the same language preference as Settings. */
+.locale-quick{position:relative;flex:none}
+.locale-flag{display:block;width:22px;height:auto;flex:none;border-radius:4px;box-shadow:0 0 0 1px #11182717;overflow:hidden}
+.locale-toggle.icon-button{width:43px;height:43px;border:1px solid var(--border);border-radius:50%;background:var(--surface);box-shadow:var(--shadow)}
+.locale-toggle:hover,.locale-toggle[aria-expanded=true]{border-color:var(--accent)}
+.locale-list{position:absolute;top:calc(100% + 9px);right:0;display:grid;gap:3px;padding:6px;border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:0 12px 35px #18194620;min-width:172px;z-index:60}
+.locale-list button{display:flex;align-items:center;gap:11px;color:var(--ink);background:none;border:0;border-radius:10px;font-size:.9rem;font-weight:600;min-height:42px;padding:0 10px}
+.locale-list button:hover,.locale-list button[aria-pressed=true]{background:var(--soft);color:var(--accent)}
+.locale-list button svg:not(.locale-flag){margin-left:auto}
+.language-card .language-options button{display:flex;align-items:center;justify-content:center;gap:7px;padding-inline:7px;min-width:115px}
+.language-card .locale-flag{width:18px;border-radius:3px}
+.first-profile{padding:clamp(12px,3vw,36px);grid-template-columns:minmax(0,1fr)}
+.first-profile .first-form{width:min(100%,550px);text-align:left;padding:clamp(20px,4vw,36px)}
+.first-form .brand{font-size:1.55rem;gap:8px}
+.first-form .brand-mark{width:32px;height:32px;border-radius:10px}
+.first-form h1{font-family:inherit;font-weight:750;letter-spacing:-.04em;font-size:clamp(1.7rem,5vw,2.1rem);line-height:1.14;margin:21px 0 0}
+.first-form p{line-height:1.5;font-size:.95rem;margin:9px 0 18px}
+.first-form fieldset,.first-form label{border:0;display:grid;min-width:0;margin:0;padding:0;gap:15px}
+.first-form label{font-size:.875rem;gap:6px;font-weight:650;color:var(--ink)}
+.first-names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.first-form input:not([hidden]),.first-form textarea{width:100%;min-width:0;border:1px solid var(--border);border-radius:11px;padding:10px 12px;background:var(--surface);color:var(--ink);font:inherit;font-weight:450;font-size:1rem;resize:vertical;min-height:44px}
+.first-form :is(input,textarea):focus{outline:2px solid var(--accent);outline-offset:1px}
+.first-photo,.first-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.first-controls{justify-content:space-between;margin-top:6px}
+.first-photo>span{display:grid;place-items:center;overflow:hidden;border-radius:50%;background:var(--accent-soft);color:var(--accent);width:64px;height:64px}
+.first-photo img{width:100%;height:100%;object-fit:cover}
+.first-skip{border:0;background:none;color:var(--muted);font-weight:600;min-height:44px;padding:0 3px}
+.first-skip:hover{color:var(--accent)}
+.first-form [role=alert]{color:var(--danger);font-size:.875rem}
+@media(min-width:961px) and (max-width:1450px){
+ .masthead .new-button-label{display:none}.masthead .new-button-short{display:inline}
+}
+@media(max-width:620px){
+ .masthead .new-button{width:42px;padding:0;min-width:42px}
+ .masthead .new-button span,.masthead-actions:has(.pair-indicator) .new-button span{display:none}
+ .locale-list{right:-66px}
+}
+@media(max-width:360px){
+ .masthead .brand{font-size:1.32rem;gap:5px}
+ .masthead .brand-mark{width:28px;height:28px}
+ .masthead-actions{gap:3px}
+ .masthead .locale-toggle,.masthead .theme-toggle,.masthead .pair-indicator,.masthead .new-button{min-width:38px;width:38px;flex-basis:38px;height:38px}
+ .first-names{grid-template-columns:1fr}
+ .first-controls{flex-direction:column-reverse;align-items:stretch}
+}

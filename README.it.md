@@ -253,7 +253,7 @@ Scegli il pulsante in alto oppure usa i link qui sotto. Il programma include gi�
 
 Windows è senza firma digitale e il pacchetto Mac non è autenticato da Apple. Rispetta gli avvisi di sicurezza. [Note della versione, codici di verifica e ZIP portatile](https://github.com/andreapadz24/apply/releases/tag/v0.8.0)
 
-Apri Apply dal menu delle applicazioni. Apply si apre nella sua finestra. Per cercare nuove versioni seleziona **Apply → Cerca aggiornamenti**. Scegli la lingua e poi **Nuova candidatura**. Puoi usarlo senza un account Apply e senza abbonamenti AI.
+Apri Apply dal menu delle applicazioni. Apply si apre nella sua finestra. Per cercare nuove versioni seleziona **Apply → Cerca aggiornamenti**. Al primo avvio scegli la lingua. Inserisci nome e cognome, aggiungi se vuoi foto, titolo, LinkedIn e presentazione oppure premi **Più tardi**. Per cambiare lingua usa la bandierina in alto a destra o **Impostazioni**. Per iniziare scegli **Nuova candidatura**. Puoi usarlo senza un account Apply e senza abbonamenti AI.
 
 ### Passi dalla versione precedente?
 

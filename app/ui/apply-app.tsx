@@ -2,7 +2,7 @@
 import { revealTheme } from "./theme-wave";
 import {SyncIndicator} from './sync-status';
 import {useAutoSync} from './auto-sync';
-import { tr, language, LOCALES, saveLanguage, subscribeLanguage, currentLanguage } from "../../lib/apply/i18n";
+import { tr, language, LOCALES, subscribeLanguage, currentLanguage } from "../../lib/apply/i18n";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import {
@@ -20,6 +20,7 @@ import { Documents, DocumentPreview } from "./documents";
 import { Brand, Busy, ErrorBox, NewButton } from "./elements";
 import { AttachDialog, ConfirmDialog, EventDialog, QuickApplication, UploadDocument, WriteLetter, type Confirmation } from "./forms";
 import { Overview, type Preset } from "./overview";
+import {LanguageButton,chooseLanguage} from "./language";
 import { ProfileView } from "./profile";
 import { Opportunities, CareerSwitcher } from "./opportunities";
 import type { CareerProfileState, CareerCopyField } from "../../lib/apply/career-profile";
@@ -92,7 +93,7 @@ export function SettingsView({ theme, choose, profile, notify, update, applyUpda
       </section>
       <section className="surface settings-panel">
         <div className="settings-title-row"><span className="profile-section-icon"><Languages size={24}/></span><div><h2>{tr("Lingua")}</h2><p>{tr("Scegli la lingua dell’interfaccia.")}</p></div></div>
-        <div className="language-options" role="group" aria-label={tr("Lingua")}>{LOCALES.map(l=><button type="button" lang={l.id} className={language===l.id?"active":""} aria-pressed={language===l.id} key={l.id} onClick={()=>{if(l.id!==language){if(!saveLanguage(l.id))notify(tr("Impossibile salvare la lingua. Riprova."),true);}}}>{l.name}</button>)}</div>
+        <div className="language-options" role="group" aria-label={tr("Lingua")}>{LOCALES.map(l=><button type="button" lang={l.id} className={language===l.id?"active":""} aria-pressed={language===l.id} key={l.id} onClick={async()=>{if(l.id!==language){if(!await chooseLanguage(l.id))notify(tr("Impossibile salvare la lingua. Riprova."),true);}}}>{l.name}</button>)}</div>
       </section>
       <section className="surface settings-panel">
         <div className="settings-title-row"><span className="profile-section-icon settings-export-icon"><ArrowDownToLine size={24}/></span><div><h2>{tr("I tuoi dati")}</h2><p>{tr("Esporta una copia delle candidature per tenerla con te.")}</p></div></div>
@@ -363,6 +364,7 @@ export function ApplyApp({ initial, profile, timestamp, careerInitial = null }: 
           </nav>
           <div className="masthead-actions">
             {auto&&<SyncIndicator status={auto} onOpen={async()=>{if(!await flush())return;setSettingsPane("connections");await navigate({section:"settings"},null,true);}}/>}
+            <LanguageButton notify={notify}/>
             <button type="button" className="icon-button theme-toggle" aria-label={dark ? tr("Passa al tema chiaro") : tr("Passa al tema scuro")} title={dark ? tr("Tema chiaro") : tr("Tema scuro")} onClick={event => chooseTheme(dark ? "light" : "dark", event.currentTarget)}>
               {dark ? <Sun size={18} /> : <Moon size={18} />}
             </button>

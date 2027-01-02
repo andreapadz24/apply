@@ -6,7 +6,7 @@ Run `npm run audit:privacy` prior to creating any distributable. Build artifacts
 
 ## Desktop Edition verification
 
-Run the HTTP and MCP suite against each extracted runtime and the portable ZIP. Version 0.8.0 exercises 197 calls including approved uploads, stale profile and logo revisions, restricted file names, MIME mismatch and read-only rejection. Verify all 25 tools and the workflow resource in the isolated plugin. The native smoke checks are described in [RELEASE.md](RELEASE.md).
+Run the HTTP and MCP suite against each extracted runtime and the portable ZIP. Version 0.8.0 exercises 200 calls including approved uploads, stale profile and logo revisions, restricted file names, MIME mismatch and read-only rejection. Verify all 25 tools and the workflow resource in the isolated plugin. The native smoke checks are described in [RELEASE.md](RELEASE.md).
 
 ## Earlier candidate verification
 

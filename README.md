@@ -253,7 +253,7 @@ Choose your installer above or use the links below. The download includes Node.j
 
 Windows is unsigned and the Mac build is not notarized. Respect OS warnings. [Release notes, checksums and portable ZIP](https://github.com/andreapadz24/apply/releases/tag/v0.8.0)
 
-Open Apply from your applications menu. Apply opens in its own window. Choose **Apply → Check for updates** to check GitHub for a newer release. Choose a language, then **New application**. No Apply account or AI subscription is required.
+Open Apply from your applications menu. Apply opens in its own window. Choose **Apply → Check for updates** to check GitHub for a newer release. Choose your language once. Add your first and last name, optionally include a photo, headline, LinkedIn and introduction, or select **Later**. Change languages from the flag in the header or **Settings**. Then choose **New application**. No Apply account or AI subscription is required.
 
 ### Upgrading from a browser launcher?
 

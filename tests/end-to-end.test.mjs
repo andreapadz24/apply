@@ -257,7 +257,11 @@ test("Standalone HTTP + actual MCP stdio share one private database safely",{tim
   const isolatedAnswer=await add(otherId,isolated.application.revision,"Question","Isolated draft");
   assert.equal(isolatedAnswer.answers.length,1);await req("applications/"+otherId,"DELETE");
   await req("applications/"+otherId+"/answers","GET",undefined,404);
+  await req("language","PUT",{language:"bad"},400);
+  await req("language","PUT",{language:"fr"},403,{origin:"https://example.invalid"});
+  assert.equal((await req("language","PUT",{language:"de"})).language,"de");
   await stop(child);await start();
+  assert.match(await (await fetch(base)).text(),/<meta name="apply-language" content="de">/);
   assert.deepEqual((await app(id)).answers.map(a=>a.id),[a2,a1]);
   assert.equal((await app(id)).answers[0].answer,"From April");
   assert.equal((await read("apply_get_profile")).profile.name,"Sample User");

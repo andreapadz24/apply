@@ -2,6 +2,7 @@
 
 ## 0.8.0 — Desktop Edition
 
+- Remember the desktop language across restarts. Switch languages from the header and optionally create a profile at first launch.
 - Open Apply in a sandboxed Electron window on Windows, macOS and Linux. Keep the existing local database, file storage and personal cloud configuration.
 - Check for updates from the Apply menu. Downloads stay on GitHub.
 - Add six opt-in MCP tools for profile edits, verified descriptions, profile photos, company logos, document versions and letters.

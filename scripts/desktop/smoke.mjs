@@ -49,5 +49,11 @@ export async function smoke(tmp,installer){
   const workspace=await (await fetch(base+'/api/workspace',{headers})).json();
   assert.equal(workspace.applications.length,0);
   console.log('Packaged '+(linux?'Debian service':'Electron app')+' and MCP setup verified.');
- }finally{child.kill();}
+ }finally{
+  child.kill();
+  // A graphical session may keep Electron alive while the runner tears down.
+  const limit=setTimeout(()=>{if(child.exitCode===null&&child.signalCode===null)child.kill('SIGKILL');},5000);
+  child.once("exit",()=>clearTimeout(limit));
+  limit.unref();
+ }
 }
