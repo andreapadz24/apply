@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0 — Connect an assistant
+
+- Choose Dot, Codex, Claude Desktop, Claude Code or Gemini CLI in Apply Desktop and click Connect. The app verifies the local server and saves the client configuration without a terminal.
+- Start in read-only mode, change permissions or disconnect in Settings. Dot shares the Codex entry and requires separate computer authorization in ChatGPT.
+- Keep manual setup for custom clients and preserve unrelated configuration. No new public endpoint or database migration.
+
 ## 0.8.0 — Desktop Edition
 
 - Remember the desktop language across restarts. Switch languages from the header and optionally create a profile at first launch.

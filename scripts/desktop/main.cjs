@@ -1,5 +1,5 @@
 'use strict';
-const {app,BrowserWindow,dialog,Menu,shell,session}=require('electron');
+const {app,ipcMain,BrowserWindow,dialog,Menu,shell,session}=require('electron');
 const {join,resolve}=require('node:path');
 const {spawn}=require('node:child_process');
 const {homepage}=require('./package.json');
@@ -41,6 +41,23 @@ function launchServer(){
   openWindow().catch(failed);
  });
 }
+let sequence=0;
+ipcMain.handle('apply-agent',(event,action,client,write,expected)=>{
+ const frame=event.senderFrame,url=frame?.url;
+ const error={state:'error'};
+ if(!server?.connected||closing||!win||win.isDestroyed()||event.sender!==win.webContents||
+    !frame||frame!==event.sender.mainFrame||!(url===origin+'/'||url?.startsWith(origin+'/#'))||
+    !['status','connect','disconnect'].includes(action)||!['codex','dot','claude','claude-code','gemini'].includes(client)||
+    typeof write!=='boolean'||(expected!==null&&typeof expected!=='boolean'))return error;
+ const id=++sequence;
+ return new Promise(resolve=>{
+  function finish(state){clearTimeout(timer);server.off('message',receive);resolve(state);}
+  function receive(message){if(message?.type==='agent'&&message.id===id)finish(message.result);}
+  const timer=setTimeout(()=>finish(error),25000);
+  server.on('message',receive);
+  server.send({type:'agent',id,action,client,write,expected},err=>{if(err)finish(error);});
+ });
+});
 async function checkUpdates(){
  const url=new URL(homepage);
  if(url.origin!=='https://github.com'||!/^\/[a-z0-9-]+\/apply$/i.test(url.pathname))return;
@@ -73,7 +90,7 @@ async function openWindow(){
  });
  win=new BrowserWindow({title:'Apply',width:1320,height:880,minWidth:380,minHeight:520,show:false,
   icon:join(runtime,'dist/client/pwa/icon-512.png'),backgroundColor:'#f6f7fb',
-  webPreferences:{sandbox:true,contextIsolation:true,nodeIntegration:false,webSecurity:true,webviewTag:false,devTools:false,backgroundThrottling:false}});
+  webPreferences:{preload:join(__dirname,"preload.cjs"),sandbox:true,contextIsolation:true,nodeIntegration:false,webSecurity:true,webviewTag:false,devTools:false,backgroundThrottling:false}});
  const view=win.webContents;
  view.setWindowOpenHandler(({url})=>{external(url);return {action:'deny'};});
  view.on('will-navigate',(e,url)=>{if(url!==origin+'/'&&!url.startsWith(origin+'/#')){e.preventDefault();external(url);}});

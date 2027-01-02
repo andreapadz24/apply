@@ -9,13 +9,13 @@
 </p>
 
 <p align="center">
-  <strong>Scarica Apply</strong> · <a href="https://github.com/andreapadz24/apply/releases/tag/v0.8.0">0.8.0</a><br>
+  <strong>Scarica Apply</strong> · <a href="https://github.com/andreapadz24/apply/releases/tag/v0.9.0">0.9.0</a><br>
   <sub>Desktop Edition · Senza firma digitale · Usa solo dati fittizi</sub>
 </p>
 <p align="center">
-  <a href="https://github.com/andreapadz24/apply/releases/download/v0.8.0/Apply-0.8.0-win32-x64-Setup.exe"><img src="docs/download/windows.svg" width="202" alt="Scarica Apply per Windows x64"></a>
-  <a href="https://github.com/andreapadz24/apply/releases/download/v0.8.0/Apply-0.8.0-darwin-arm64.dmg"><img src="docs/download/mac.svg" width="202" alt="Scarica Apply per macOS · Apple silicon"></a>
-  <a href="https://github.com/andreapadz24/apply/releases/download/v0.8.0/Apply-0.8.0-linux-x64.deb"><img src="docs/download/linux.svg" width="202" alt="Scarica Apply per Linux · Debian / Ubuntu x64"></a>
+  <a href="https://github.com/andreapadz24/apply/releases/download/v0.9.0/Apply-0.9.0-win32-x64-Setup.exe"><img src="docs/download/windows.svg" width="202" alt="Scarica Apply per Windows x64"></a>
+  <a href="https://github.com/andreapadz24/apply/releases/download/v0.9.0/Apply-0.9.0-darwin-arm64.dmg"><img src="docs/download/mac.svg" width="202" alt="Scarica Apply per macOS · Apple silicon"></a>
+  <a href="https://github.com/andreapadz24/apply/releases/download/v0.9.0/Apply-0.9.0-linux-x64.deb"><img src="docs/download/linux.svg" width="202" alt="Scarica Apply per Linux · Debian / Ubuntu x64"></a>
 </p>
 <p align="center">
   <sub>Download standard · Scambio manuale con il telefono · <a href="docs/PERSONAL.md">Attiva la sincronizzazione automatica</a></sub>
@@ -79,7 +79,7 @@ Usa il pacchetto standard e Safari sull’iPhone. Per aggiornare le due copie, a
 
 **Computer e iPhone con sincronizzazione automatica**
 
-Con la **0.8.0** puoi [configurare Cloudflare da Apply](docs/PERSONAL.md) con un account Workers Free. Colleghi i dispositivi una sola volta. Dopo ogni invio, l’altro dispositivo può restare spento fino alla prossima apertura online.
+Con la **0.9.0** puoi [configurare Cloudflare da Apply](docs/PERSONAL.md) con un account Workers Free. Colleghi i dispositivi una sola volta. Dopo ogni invio, l’altro dispositivo può restare spento fino alla prossima apertura online.
 
 Hai già usato Apply? Fai un backup su ogni dispositivo prima di installare la nuova icona sul telefono. L’AI e la posta sono facoltative in tutti e tre i casi.
 
@@ -203,9 +203,11 @@ Puoi fare tutto a mano. Un agente diventa particolarmente utile quando iniziano 
 
 Il programma desktop include un server locale **Model Context Protocol (MCP)** con 25 strumenti. Si avvia sul computer quando lo richiede il tuo agente. Basta installare Apply una volta.
 
-1. Apri **Impostazioni → Connessioni → Assistente AI**. Seleziona il tuo programma e lascia attivo **Solo lettura**.
-2. **Codex, Claude Code o Gemini CLI** · Installa prima il programma scelto. Premi **Copia comando** ed eseguilo in PowerShell su Windows o nel Terminale su macOS e Linux. **Claude Desktop** · Premi **Copia configurazione** e aggiungi la voce `apply` alla sezione `mcpServers` della configurazione, conservando gli altri server.
-3. Riavvia l’agente. Copia il messaggio di verifica da Apply oppure scrivigli questo.
+1. Installa l’assistente sul computer. In Apply Desktop apri **Impostazioni → Connessioni → Assistente AI**.
+2. Scegli **Dot**, **Codex**, **Claude Desktop**, **Claude Code** o **Gemini CLI**. Lascia **Solo lettura** e premi **Collega**. Apply verifica il proprio server e salva la configurazione sul computer. Non serve il terminale.
+3. Riavvia l’assistente e apri una conversazione. Se vuoi consentire modifiche a candidature, profilo e documenti, torna qui e scegli **Gestisci candidature → Aggiorna permessi**. Riavvia l’assistente anche dopo averlo scollegato.
+
+**Usi Dot?** Apply configura Codex anche per Dot. Condividono lo stesso collegamento e gli stessi permessi. In ChatGPT Desktop apri il profilo di Dot e scegli **Computers → Your computer → Allow access**. Leggi la conferma prima di accettare. [Questa autorizzazione riguarda l’intero computer](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot), anche con Apply in sola lettura. Lascia ChatGPT aperto e il computer online. Chiedi a Dot di fare la prova seguente in un’attività Codex locale.
 
 > Chiama apply_policy e apply_dashboard. Dimmi la versione di Apply, se puoi modificare i dati e quante candidature sono attive. Non aprire la posta e non modificare nulla.
 
@@ -235,7 +237,7 @@ Per salvare gli aggiornamenti approvati, seleziona **Gestisci candidature**, agg
 | --- | --- |
 | [OpenAI Codex](https://developers.openai.com/codex/mcp/), [Claude Code](https://code.claude.com/docs/en/mcp), Claude Desktop o [Gemini CLI](https://geminicli.com/docs/tools/mcp-server/) | Usa le opzioni guidate e verifica i due strumenti nel programma che hai scelto. |
 | [Claude Cowork](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile), [Grok Build](https://x.ai/build) o altri client MCP locali | Scegli **Altro client MCP** se il programma può avviare un server locale `stdio`. Adatta la configurazione al formato richiesto. |
-| [Dot di OpenAI](https://openai.com/index/introducing-dots/), [Muse di Meta](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/), Grok Bot o altri agenti personali | Controlla gli strumenti disponibili nella sessione. Un agente nel cloud ha bisogno di un collegamento compatibile al computer che esegue Apply. Se non può chiamare i due strumenti, chiedigli un riepilogo e inserisci a mano gli aggiornamenti. |
+| [Muse di Meta](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/), Grok Bot o altri agenti personali | Controlla gli strumenti disponibili nella sessione. Un agente nel cloud ha bisogno di un collegamento compatibile al computer che esegue Apply. Se non può chiamare i due strumenti, chiedigli un riepilogo e inserisci a mano gli aggiornamenti. |
 
 L’accesso alla posta da solo non collega l’agente ad Apply. Tieni il server locale fuori da Internet. Il fornitore dell’AI può elaborare messaggi e dati che scegli di condividere.
 
@@ -247,11 +249,11 @@ Scegli il pulsante in alto oppure usa i link qui sotto. Il programma include gi�
 
 | Computer | Scarica | Come installare |
 | --- | --- | --- |
-| Windows x64 | [Setup.exe](https://github.com/andreapadz24/apply/releases/download/v0.8.0/Apply-0.8.0-win32-x64-Setup.exe) | Apri il file, conferma l’installazione e avvia Apply dal menu Start. |
-| Mac · Apple silicon | [DMG](https://github.com/andreapadz24/apply/releases/download/v0.8.0/Apply-0.8.0-darwin-arm64.dmg) | Apri il file e trascina Apply nella cartella Applicazioni. |
-| Ubuntu / Debian x64 | [DEB](https://github.com/andreapadz24/apply/releases/download/v0.8.0/Apply-0.8.0-linux-x64.deb) | Apri il file con il gestore dei pacchetti e scegli Installa. |
+| Windows x64 | [Setup.exe](https://github.com/andreapadz24/apply/releases/download/v0.9.0/Apply-0.9.0-win32-x64-Setup.exe) | Apri il file, conferma l’installazione e avvia Apply dal menu Start. |
+| Mac · Apple silicon | [DMG](https://github.com/andreapadz24/apply/releases/download/v0.9.0/Apply-0.9.0-darwin-arm64.dmg) | Apri il file e trascina Apply nella cartella Applicazioni. |
+| Ubuntu / Debian x64 | [DEB](https://github.com/andreapadz24/apply/releases/download/v0.9.0/Apply-0.9.0-linux-x64.deb) | Apri il file con il gestore dei pacchetti e scegli Installa. |
 
-Windows è senza firma digitale e il pacchetto Mac non è autenticato da Apple. Rispetta gli avvisi di sicurezza. [Note della versione, codici di verifica e ZIP portatile](https://github.com/andreapadz24/apply/releases/tag/v0.8.0)
+Windows è senza firma digitale e il pacchetto Mac non è autenticato da Apple. Rispetta gli avvisi di sicurezza. [Note della versione, codici di verifica e ZIP portatile](https://github.com/andreapadz24/apply/releases/tag/v0.9.0)
 
 Apri Apply dal menu delle applicazioni. Apply si apre nella sua finestra. Per cercare nuove versioni seleziona **Apply → Cerca aggiornamenti**. Al primo avvio scegli la lingua. Inserisci nome e cognome, aggiungi se vuoi foto, titolo, LinkedIn e presentazione oppure premi **Più tardi**. Per cambiare lingua usa la bandierina in alto a destra o **Impostazioni**. Per iniziare scegli **Nuova candidatura**. Puoi usarlo senza un account Apply e senza abbonamenti AI.
 

@@ -1,7 +1,7 @@
 {
   "name": "apply-desktop-tools",
   "private": true,
-  "version": "0.8.0",
+  "version": "0.9.0",
   "devDependencies": {
     "electron": "45.8.3",
     "electron-builder": "26.18.0"

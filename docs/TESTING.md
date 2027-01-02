@@ -6,7 +6,7 @@ Run `npm run audit:privacy` prior to creating any distributable. Build artifacts
 
 ## Desktop Edition verification
 
-Run the HTTP and MCP suite against each extracted runtime and the portable ZIP. Version 0.8.0 exercises 200 calls including approved uploads, stale profile and logo revisions, restricted file names, MIME mismatch and read-only rejection. Verify all 25 tools and the workflow resource in the isolated plugin. The native smoke checks are described in [RELEASE.md](RELEASE.md).
+Run the HTTP and MCP suite against each extracted runtime and the portable ZIP. Version 0.9.0 exercises 200 calls including approved uploads, stale profile and logo revisions, restricted file names, MIME mismatch and read-only rejection. Verify all 25 tools and the workflow resource in the isolated plugin. The native smoke checks are described in [RELEASE.md](RELEASE.md).
 
 ## Earlier candidate verification
 
@@ -55,3 +55,5 @@ First disable camera access on the computer. Choose Show QR code, scan once via 
 4. Save on the other device while both are open. Check the change propagates and unchanged archives do not generate repeated writes. Introduce inconsistent edits to the same record and check both copies remain untouched.
 5. Confirm unlinking on either device and reopen both. Verify later edits stay local and both local archives are intact.
 6. Repeat on physical iOS and desktop over Wi-Fi before treating the preview as suitable for personal data. Rebuild without the test flag before any release.
+
+For desktop connections, isolate the OS profile and all client configuration directories in temporary storage. Check Dot and Codex against one shared entry, verify read-only and write policy, then disconnect and restart. Exercise malformed files, unrelated servers and concurrent edits. Never use a personal client profile in automation.

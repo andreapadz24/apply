@@ -6,6 +6,7 @@ import {appUrl,desktopDownload,mobileEdition,githubRepo} from '../../lib/apply/m
 import {agentConfiguration,codexConfiguration,agentSetupCommand,type AgentSetup} from '../../lib/apply/agent-setup';
 import {ConnectionNotice,ConnectionProgress} from './connection-elements';
 
+import {AssistantConnect,automatic} from './assistant-connect';
 import {currentBuild} from "../../lib/apply/pwa-update";
 
 const agents=[
@@ -41,12 +42,13 @@ function AgentCheck(){
  </>;
 }
 export function AgentConnectionSettings(){
+ const [manual,setManual]=useState(false);
  const [selected,setSelected]=useState<AgentId|null>(null),[setup,setSetup]=useState<AgentSetup|null>(null),[loading,setLoading]=useState(false),[error,setError]=useState(''),[write,setWrite]=useState(false),[copied,setCopied]=useState(''),[showConfig,setShowConfig]=useState(false),[retry,setRetry]=useState(0),[fallback,setFallback]=useState<CopyFallback|null>(null);
  const agent=agents.find(a=>a.id===selected),copyAttempt=useRef(0),detail=useRef<HTMLDivElement>(null),requestedProvider=useRef<AgentId|null>(null);
- useEffect(()=>{if(!selected||guided(selected)||mobileEdition||setup)return;let active=true;setLoading(true);setError('');void api<AgentSetup>('agent/setup').then(x=>{if(active)setSetup(x);},e=>{if(active)setError(errorText(e));}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};},[selected,setup,retry]);
+ useEffect(()=>{if(!selected||guided(selected)||(automatic(selected)&&!manual)||mobileEdition||setup)return;let active=true;setLoading(true);setError('');void api<AgentSetup>('agent/setup').then(x=>{if(active)setSetup(x);},e=>{if(active)setError(errorText(e));}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};},[selected,setup,retry,manual]);
  useEffect(()=>{if(!selected||!detail.current||!requestedProvider.current)return;requestedProvider.current=null;const panel=detail.current;const frame=requestAnimationFrame(()=>{const box=panel.getBoundingClientRect();if(box.top>window.innerHeight-180)panel.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});return()=>cancelAnimationFrame(frame);},[selected]);
  const clearCopy=()=>{copyAttempt.current++;setCopied('');setFallback(null);};
- const select=(id:AgentId|null)=>{requestedProvider.current=id;clearCopy();setWrite(false);setSelected(id===selected?null:id);setShowConfig(false);setError('');};
+ const select=(id:AgentId|null)=>{setManual(false);requestedProvider.current=id;clearCopy();setWrite(false);setSelected(id===selected?null:id);setShowConfig(false);setError('');};
  const permission=(allow:boolean)=>{if(write===allow)return;clearCopy();setWrite(allow);};
  const copy=async(value:string,key:string,label:string)=>{const attempt=++copyAttempt.current;setFallback(null);setCopied('');try{if(!navigator.clipboard?.writeText)throw Error('clipboard');await navigator.clipboard.writeText(value);if(copyAttempt.current===attempt)setCopied(key);}catch{if(copyAttempt.current===attempt)setFallback({key,label,value});}};
  const command=setup&&agent?agentSetupCommand(setup,agent.id,write):null;
@@ -63,7 +65,7 @@ export function AgentConnectionSettings(){
  {agent&&<div className="connection-detail connection-agent-detail" ref={detail}>
  <div className="connection-detail-head"><div className="connection-detail-title"><span className={'connection-provider-icon provider-tone-'+agent.tone}><AgentLogo icon={agent.icon}/></span><div><strong>{tr(agent.name)}</strong><small>{guided(agent.id)?tr(agent.detail):tr(agent.local?'Configurazione locale':'Verifica supporto MCP locale')}</small></div></div><button className="button secondary connection-close" type="button" onClick={()=>select(null)}><X size={15}/><span>{tr('Chiudi')}</span></button></div>
  {agent.id==='other'&&<ConnectionNotice>{tr('Compatibile se il client supporta MCP locale (stdio). Un servizio solo cloud richiede un collegamento autorizzato separato.')}</ConnectionNotice>}{mobileEdition?<><div className="connection-step"><span className="connection-mini-icon"><Laptop size={18}/></span><div><strong>{tr('Continua sul computer')}</strong><p>{tr('Apri Apply sul PC e torna in Connessioni → Assistente AI. Il telefono non deve configurare un server MCP.')}</p></div></div>
- <a href={desktopDownload} target="_blank" rel="noreferrer" className="button primary connection-wide"><Laptop size={17}/>{tr('Versione desktop')}</a><ConnectionNotice>{tr('La sincronizzazione richiede una versione desktop compatibile. Le app solo cloud non accedono direttamente al tuo archivio locale.')}</ConnectionNotice></>:guided(agent.id)?<>
+ <a href={desktopDownload} target="_blank" rel="noreferrer" className="button primary connection-wide"><Laptop size={17}/>{tr('Versione desktop')}</a><ConnectionNotice>{tr('La sincronizzazione richiede una versione desktop compatibile. Le app solo cloud non accedono direttamente al tuo archivio locale.')}</ConnectionNotice></>:automatic(agent.id)&&!manual?<AssistantConnect key={agent.id} client={agent.id} name={agent.name} manual={()=>{if(agent.id==='dot')select('codex');setManual(true);}}/>:guided(agent.id)?<>
  {agent.id==='chatgpt'&&<>
   <ConnectionNotice>{tr("In ChatGPT Desktop puoi usare un plugin MCP locale se il tuo account lo consente. La chat web e il telefono non ereditano il collegamento.")}</ConnectionNotice>
   <p className="connection-caption">{tr("Il plugin richiede Node.js 24 e un client che accetti plugin locali. Parte in sola lettura.")}</p>

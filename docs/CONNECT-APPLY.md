@@ -47,7 +47,16 @@ Deploy both modules in `server/pair-service.mjs` and `server/cloud-store.mjs` wi
 
 ## Connect an AI assistant
 
-Use the local desktop package for MCP. The web edition in a desktop browser has its own archive. On the computer, open **Settings → Connections → AI assistant**. Choose a compatible client. The setup shows the correct command and explicit archive path for that computer, so the agent and the desktop app operate on the same archive.
+Use the local desktop package for MCP. The web edition in a desktop browser has its own archive. On the computer, open **Settings → Connections → AI assistant**. Choose a compatible client. Install your client first and close it while saving its settings.
+
+1. Choose **Dot**, **Codex**, **Claude Desktop**, **Claude Code** or **Gemini CLI**. Keep **Read only** for a first test. Click **Connect**. Apply checks its server, tools and permission policy, then saves the entry for your current OS user. This check cannot confirm your account, installed client or workspace permissions.
+2. Restart your client and ask it to call apply_policy and apply_dashboard. Check the version and permission level. Gemini CLI requires a trusted project.
+3. For Dot, choose **Dot** in Apply and restart Codex. In ChatGPT Desktop open the dot’s profile, then **Computers → Your computer → Allow access**. Review the scope before confirming. This grants access to the computer beyond Apply. Keep ChatGPT open and online. Ask Dot to run the check in a local Codex task.
+4. Choose **Update permissions** to change access. **Disconnect** removes the matching Apply entry. Restart the assistant to end existing sessions. Dot and Codex share that entry. To revoke access to the computer itself, choose **Revoke access** in ChatGPT.
+
+Apply checks the standard user configuration. It stops on conflicting entries, unsupported formats such as JSON with comments, or linked files. If you have custom settings or use another profile, use **Manual setup**. Keep your configuration private and preserve existing entries. Desktop browsers and portable builds use the manual instructions below.
+
+### Manual configuration
 
 - **Codex CLI / IDE** with local stdio support. Copy the generated command, run it in a terminal on that computer, and refresh the MCP server list. See the [official configuration documentation](https://developers.openai.com/codex/mcp/).
 - **Claude Desktop / Claude Code**: add the generated MCP JSON in Desktop's developer settings, or copy the generated Claude Code command. Merge the entry into existing configuration, do not overwrite other servers. See [local MCP connections](https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers) and [Claude Code MCP setup](https://code.claude.com/docs/en/mcp-quickstart).
@@ -63,9 +72,9 @@ Keep your archive on the computer and sync the phone only when you choose. Do no
 The same direct connection can be completed using an image of the other device's QR. In the scan step choose **Open QR image** and select that QR photo or screenshot; decoding takes place locally on your device. If neither camera nor an image is available, use **Copy code** and **Use a code manually**. No central signalling service is introduced. Invalid images/codes are rejected without changing your archive. During final confirmation keep Apply open on both devices; if the other device does not confirm, Apply stops waiting instead of applying changes indefinitely. The encrypted backup remains available under Settings → Backup.
 
 ### Agent permissions
-Each new agent selection starts in read-only mode. Choose write access explicitly if you want to let that local client manage your applications. If automatic clipboard access is unavailable, the exact requested command, configuration, or verification message is shown so you can select and copy it manually. Copying a command is not proof of connection: verify it in your client.
+New connections start in read-only mode. Existing connections show the saved permission. Choose write access explicitly if you want to let that local client manage your applications. If automatic clipboard access is unavailable, the exact requested command, configuration, or verification message is shown so you can select and copy it manually. Copying a command is not proof of connection: verify it in your client.
 
-**Italiano — senza fotocamera e con connessioni lente:** apri un’immagine del QR o il codice testuale. Il riconoscimento del QR avviene sul tuo dispositivo; non carica immagini online. Entrambi i dispositivi devono restare aperti. Se manca la seconda conferma finale, la sincronizzazione si interrompe senza iniziare l’applicazione delle modifiche; se la rete cade dopo la conferma di entrambi, controlla il risultato su entrambi i dispositivi prima di riprovare. Ogni nuova scelta di assistente AI parte in sola lettura; in caso di copia automatica non disponibile mostriamo il testo esatto da copiare. I client disponibili solo nel cloud non sono collegati direttamente al server MCP locale.
+**Italiano — senza fotocamera e con connessioni lente:** apri un’immagine del QR o il codice testuale. Il riconoscimento del QR avviene sul tuo dispositivo; non carica immagini online. Entrambi i dispositivi devono restare aperti. Se manca la seconda conferma finale, la sincronizzazione si interrompe senza iniziare l’applicazione delle modifiche; se la rete cade dopo la conferma di entrambi, controlla il risultato su entrambi i dispositivi prima di riprovare. Ogni nuovo collegamento parte in sola lettura. Le connessioni esistenti mostrano i permessi salvati. In caso di copia automatica non disponibile mostriamo il testo esatto da copiare. I client disponibili solo nel cloud non sono collegati direttamente al server MCP locale.
 
 ### Desktop Edition
 
@@ -86,7 +95,7 @@ Files require a plain filename and canonical base64 content, never a path. Apply
 
 ### Test a desktop assistant
 
-Choose **Test Apply’s MCP server**. Apply launches its bundled stdio server with read-only permissions, checks the tool list and reads the policy. This verifies the local installation only. Paste the verification message in the chosen client to check that it can reach the same server.
+Choose **Check configuration** after setup or **Test Apply’s MCP server** in manual mode. Apply launches its bundled stdio server with the selected permissions (read only for manual checks), checks the tool list and reads the policy. This verifies the local installation only. Paste the verification message in the chosen client to check that it can reach the same server.
 
 - [Codex](https://developers.openai.com/codex/mcp/) supports the generated CLI command or TOML in config.toml. Check the entry with `codex mcp get apply`.
 - [Claude Desktop](https://modelcontextprotocol.io/docs/develop/connect-local-servers) uses JSON. Merge the apply entry under mcpServers in claude_desktop_config.json and restart the app.
@@ -99,7 +108,7 @@ On Windows the generated commands use PowerShell quoting. If an Apply entry alre
 ### Choosing a chat assistant
 
 - [ChatGPT Desktop](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt) can use local MCP plugins where supported. The optional Apply plugin ZIP requires a compatible plugin host and Node.js 24. Installation availability varies. Check the policy and dashboard before using it. Local tools do not follow your account into web chat.
-- [OpenAI Dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot) can delegate to a local Codex task if you enable computer access. This is a separate, broad permission. Configure Codex first and verify the actual tools in that task.
+- [OpenAI Dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot) can delegate to a local Codex task if you enable computer access. This is a separate, broad permission. Select Dot in Apply to configure Codex and verify the actual tools in that task.
 - [Claude web and mobile](https://support.claude.com/en/articles/11725091-when-to-use-desktop-and-web-connectors) require remote connectors. Choose Claude Desktop for local configuration.
 - [Grok Bot](https://docs.grok.com/grok-bot/mcp) runs stdio on its own cloud computer. Local access from [Meta Muse](https://ai.meta.com/muse) is unverified. For either, ask for a draft based on a public posting and copy only reviewed details into Apply.
 

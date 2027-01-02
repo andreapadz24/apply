@@ -1576,5 +1576,20 @@
   "Grok Bot esegue i comandi sul suo computer cloud. Il tuo archivio è sul PC e non è collegato.": "Grok Bot führt Befehle auf seinem Cloud-Computer aus. Dein Archiv liegt auf deinem PC und ist nicht verbunden.",
   "Il collegamento diretto di Muse all’archivio locale non è verificato.": "Der direkte Zugriff von Muse auf dein lokales Archiv wurde nicht bestätigt.",
   "Puoi anche far preparare una scheda da un annuncio pubblico. Controllala e copiala in Apply senza condividere l’archivio.": "Du kannst aus einer öffentlichen Stellenanzeige einen Entwurf erstellen lassen. Prüfe ihn und kopiere ihn in Apply, ohne dein Archiv zu teilen.",
-  "Copia richiesta per una bozza": "Anfrage für Entwurf kopieren"
+  "Copia richiesta per una bozza": "Anfrage für Entwurf kopieren",
+  "Dot usa Codex sul computer. Le due opzioni condividono permessi e collegamento.": "Dot nutzt Codex auf diesem Computer. Beide Optionen teilen sich Verbindung und Berechtigungen.",
+  "Installa prima {0} sul computer. Apply configura il collegamento per il tuo utente.": "Installiere zuerst {0} auf diesem Computer. Apply richtet die Verbindung für dein Benutzerkonto ein.",
+  "Non posso aggiornare le impostazioni in sicurezza. Chiudi l’assistente e riprova. Se esiste già una voce apply diversa, controllala manualmente.": "Die Einstellungen lassen sich nicht sicher aktualisieren. Schließe den Assistenten und versuche es erneut. Prüfe abweichende Einträge für apply manuell.",
+  "Configurazione rimossa. Chiudi e riapri {0} per interrompere le sessioni attive.": "Konfiguration entfernt. Starte {0} neu, um aktive Sitzungen zu beenden.",
+  "{0} configurato. Apply ha risposto con {1} strumenti.": "{0} eingerichtet. Apply hat {1} Werkzeuge gemeldet.",
+  "Configurazione salvata per {0}.": "Konfiguration für {0} gespeichert.",
+  "Riavvia {0} e apri una nuova conversazione.": "Starte {0} neu und öffne einen neuen Chat.",
+  "In ChatGPT apri Dot → Computers → Your computer → Allow access. Conferma solo se vuoi dare a Dot accesso al computer. Poi chiedigli di usare Apply in un’attività Codex locale.": "Öffne in ChatGPT Dot → Computers → Your computer → Allow access. Bestätige nur, wenn Dot auf den Computer zugreifen darf. Bitte Dot dann, Apply in einer lokalen Codex-Aufgabe zu nutzen.",
+  "Chiedi all’assistente «Quante candidature ho in Apply?» per verificare l’accesso.": "Frage zur Prüfung „Wie viele Bewerbungen habe ich in Apply?“",
+  "Consenti anche modifiche a candidature, profilo e documenti.": "Erlaube auch Änderungen an Bewerbungen, Profil und Dokumenten.",
+  "L’assistente può leggere i dati di Apply senza modificarli.": "Der Assistent kann deine Apply-Daten lesen, aber nicht ändern.",
+  "Aggiorna permessi": "Berechtigungen aktualisieren",
+  "Verifica configurazione": "Konfiguration prüfen",
+  "Scollega": "Trennen",
+  "Configurazione manuale": "Manuell einrichten"
 }

@@ -30,7 +30,7 @@ const bytes=gzipSync(JSON.stringify(kit));
 await writeFile(resolve(out,'cloud-kit.bin'),bytes);
 await rm(template,{recursive:true,force:true});
 const options={absWorkingDir:root,define:{...pairDefine,__CLOUD_DIGEST__:JSON.stringify(createHash("sha256").update(bytes).digest("hex"))},bundle:true,platform:"node",format:"esm",target:"node24",banner:{js:"import {createRequire} from 'node:module'; const require=createRequire(import.meta.url);"},legalComments:"linked"};
-await build({...options,entryPoints:["server/index.ts"],outfile:"dist/server.mjs"});
+await build({...options,alias:{"jsonc-parser":"jsonc-parser/lib/esm/main.js"},entryPoints:["server/index.ts"],outfile:"dist/server.mjs"});
 const workflow=await readFile(resolve(root,"skills/apply-workflow/SKILL.md"),"utf8");
 await build({...options,define:{...pairDefine,__APPLY_WORKFLOW__:JSON.stringify(workflow)},entryPoints:["server/mcp.ts"],outfile:"dist/mcp.mjs"});
 console.log("Apply built in dist/ (local app and MCP)");
