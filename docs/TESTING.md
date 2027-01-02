@@ -4,7 +4,11 @@ Use `npm run check` to compile the manual UI and MCP, then exercise the actual l
 
 Run `npm run audit:privacy` prior to creating any distributable. Build artifacts contain neither personal documents nor live database. The standalone app and its browser UI are tested independently; all runs use synthetic data. This is a release candidate, not an assurance of zero defects. Test the desired desktop client and optional Gmail connector on the user's own computer before any public plugin catalog submission.
 
-## Candidate verification
+## Desktop Edition verification
+
+Run the HTTP and MCP suite against each extracted runtime and the portable ZIP. Version 0.8.0 exercises 197 calls including approved uploads, stale profile and logo revisions, restricted file names, MIME mismatch and read-only rejection. Verify all 25 tools and the workflow resource in the isolated plugin. The native smoke checks are described in [RELEASE.md](RELEASE.md).
+
+## Earlier candidate verification
 
 - Linux: typecheck and production bundling, 83 HTTP/MCP calls, plus state, byte equality, revision and persistence assertions.
 - Binary-free portable distribution: the same runtime tests can be repeated after copying only `dist/` outside the source tree. No `node_modules` required for running the prebuilt HTTP and MCP servers.

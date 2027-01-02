@@ -75,7 +75,7 @@ async function openWindow(){
   webPreferences:{sandbox:true,contextIsolation:true,nodeIntegration:false,webSecurity:true,webviewTag:false,devTools:false,backgroundThrottling:false}});
  const view=win.webContents;
  view.setWindowOpenHandler(({url})=>{external(url);return {action:'deny'};});
- view.on('will-navigate',(e,url)=>{if(url!==origin+'/'){e.preventDefault();external(url);}});
+ view.on('will-navigate',(e,url)=>{if(url!==origin+'/'&&!url.startsWith(origin+'/#')){e.preventDefault();external(url);}});
  view.on('will-redirect',e=>e.preventDefault());
  view.on('will-attach-webview',e=>e.preventDefault());
  view.on('will-prevent-unload',e=>{

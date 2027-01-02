@@ -1,5 +1,5 @@
 import {spawn,execFileSync} from 'node:child_process';
-import {mkdtemp,access,readdir} from 'node:fs/promises';
+import {mkdtemp,access,readdir,realpath} from 'node:fs/promises';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {setTimeout as delay} from 'node:timers/promises';
@@ -41,7 +41,9 @@ export async function smoke(tmp,installer){
   const headers={cookie:res.headers.get('set-cookie').split(';')[0]};
   const config=await (await fetch(base+'/api/agent/setup',{headers})).json();
   assert.equal(config.env.APPLY_MCP_WRITE,'0');
-  assert.equal(config.args[0],join(runtime,'dist','mcp.mjs'));
+  // macOS may canonicalize /var under /private/var when Node loads the entry point.
+  assert.equal(await realpath(config.args[0]),await realpath(join(runtime,'dist','mcp.mjs')));
+  assert.equal(await realpath(config.env.APPLY_DATA_DIR),await realpath(env.APPLY_DATA_DIR));
   await access(config.command);
   await access(config.args[0]);
   const workspace=await (await fetch(base+'/api/workspace',{headers})).json();
