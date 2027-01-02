@@ -26,6 +26,9 @@ export async function smoke(tmp,installer){
  const resources=join(dir,win||linux?'resources':'Resources');
  await access(join(resources,'app.asar'));
  const runtime=join(resources,'runtime');
+ const notices=linux||win?dir:runtime;
+ await access(join(notices,'LICENSE.electron.txt'));
+ await access(join(notices,'LICENSES.chromium.html'));
  const executable=win?join(dir,'Apply.exe'):linux?join(runtime,'node'):join(dir,'MacOS','Apply');
  const env={...process.env,APPLY_DATA_DIR:join(root,'archive'),APPLY_PORT:port};
  const child=spawn(executable,linux?[join(runtime,'dist','server.mjs')]:[],{env,stdio:'ignore'});

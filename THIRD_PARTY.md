@@ -2,12 +2,13 @@
 
 The MIT license in the root covers original Apply code, not third-party materials.
 
+- Native installers include Node.js, Electron and Chromium. Their notices ship with the application as NODE-LICENSE.txt, LICENSE.electron.txt and LICENSES.chromium.html.
 - Package dependencies and transitive dependencies are locked in `package-lock.json`. Build output includes `dist/THIRD_PARTY_NOTICES.txt`, generated from the installed package licenses.
 - PDF.js and its bundled resources retain the respective upstream license notices in `public/vendor/pdfjs/`, including the notices accompanying standard fonts, maps and WebAssembly resources.
 - Inter and Newsreader retain their font notices in `public/fonts/`.
 - Offline location suggestions contain adapted GeoNames geographic data, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Attribution, source and modifications are recorded in `geo/README.md` (included in the portable distribution).
 - The original Apply icon and styling are distributed with Apply. Names of tools and companies are used for identification. The catalog uses neutral monograms rather than redistributing unverified third-party logos.
-- The AI assistant settings include five identification marks from [Lobe Icons](https://github.com/lobehub/lobe-icons) via @lobehub/icons-static-svg 1.107.0, MIT, copyright 2023 LobeHub. See [the bundled license](public/vendor/lobe-icons/LICENSE.txt). Brand rights remain with their respective owners.
+- The AI assistant settings include eight identification marks from [Lobe Icons](https://github.com/lobehub/lobe-icons) via @lobehub/icons-static-svg 1.107.0, MIT, copyright 2023 LobeHub. See [the bundled license](public/vendor/lobe-icons/LICENSE.txt). Brand rights remain with their respective owners.
 - No affiliation with or endorsement by OpenAI, Google, GitHub or other named providers is implied. Their services and marks are subject to their own terms.
 
 When adding a dependency, font, icon, dataset or other content, verify its redistribution terms and keep the required notices. Do not copy restricted or unverified assets into the project.

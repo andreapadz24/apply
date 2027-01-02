@@ -1567,5 +1567,14 @@
   "Il server MCP non risponde. Riavvia Apply e riprova.": "Der MCP-Server antwortet nicht. Starte Apply neu und versuche es erneut.",
   "Apply {0} risponde con {1} strumenti. Verifica ora il collegamento nel tuo assistente.": "Apply {0} hat mit {1} Tools geantwortet. Prüfe nun die Verbindung in deinem Assistenten.",
   "Apri PowerShell e incolla il comando. Il client deve essere già installato.": "Installiere zuerst den Client und füge dann den Befehl in PowerShell ein.",
-  "Gemini disattiva MCP nelle cartelle non attendibili. Aprilo in un progetto di cui ti fidi.": "Gemini deaktiviert MCP in nicht vertrauenswürdigen Ordnern. Öffne es in einem vertrauenswürdigen Projekt."
+  "Gemini disattiva MCP nelle cartelle non attendibili. Aprilo in un progetto di cui ti fidi.": "Gemini deaktiviert MCP in nicht vertrauenswürdigen Ordnern. Öffne es in einem vertrauenswürdigen Projekt.",
+  "In ChatGPT Desktop puoi usare un plugin MCP locale se il tuo account lo consente. La chat web e il telefono non ereditano il collegamento.": "ChatGPT Desktop kann ein lokales MCP-Plugin nutzen, wenn dein Konto dies zulässt. Die Verbindung gilt nicht für Web oder Mobilgeräte.",
+  "Il plugin richiede Node.js 24 e un client che accetti plugin locali. Parte in sola lettura.": "Das Plugin benötigt Node.js 24 und einen Client mit Unterstützung für lokale Plugins. Es startet im Lesemodus.",
+  "Scarica il plugin Apply": "Apply-Plugin herunterladen",
+  "Configura prima Codex. Se hai autorizzato Dot a usare questo computer, chiedigli di eseguire la verifica in un’attività Codex locale.": "Richte zuerst Codex ein. Wenn Dot auf diesen Computer zugreifen darf, bitte Dot, die Prüfung als lokale Codex-Aufgabe auszuführen.",
+  "Claude sul web o sul telefono richiede un connettore remoto. Per usare l’archivio sul computer scegli Claude Desktop.": "Claude im Web oder auf dem Smartphone benötigt einen Remote-Konnektor. Wähle Claude Desktop für dein lokales Archiv.",
+  "Grok Bot esegue i comandi sul suo computer cloud. Il tuo archivio è sul PC e non è collegato.": "Grok Bot führt Befehle auf seinem Cloud-Computer aus. Dein Archiv liegt auf deinem PC und ist nicht verbunden.",
+  "Il collegamento diretto di Muse all’archivio locale non è verificato.": "Der direkte Zugriff von Muse auf dein lokales Archiv wurde nicht bestätigt.",
+  "Puoi anche far preparare una scheda da un annuncio pubblico. Controllala e copiala in Apply senza condividere l’archivio.": "Du kannst aus einer öffentlichen Stellenanzeige einen Entwurf erstellen lassen. Prüfe ihn und kopiere ihn in Apply, ohne dein Archiv zu teilen.",
+  "Copia richiesta per una bozza": "Anfrage für Entwurf kopieren"
 }
